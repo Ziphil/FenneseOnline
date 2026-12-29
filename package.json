@@ -1,0 +1,67 @@
+{
+  "name": "fennese-online",
+  "version": "0.0.0",
+  "author": "Ziphil",
+  "description": "",
+  "private": true,
+  "scripts": {
+    "develop": "webpack-dev-server --mode development --devtool inline-source-map --config webpack-client.ts --hot",
+    "build": "webpack --mode production --config webpack-client.ts",
+    "lint": "eslint source/**/*.ts source/**/*.tsx",
+    "lint:fix": "eslint --fix source/**/*.ts source/**/*.tsx"
+  },
+  "engines": {
+    "node": "26.x",
+    "npm": "12.x"
+  },
+  "eslintConfig": {
+    "extends": [
+      "ziphil",
+      "plugin:react-hooks/recommended"
+    ],
+    "ignorePatterns": [
+      "webpack-*.ts",
+      "!.claude",
+      "!.claude/skills",
+      "!.claude/skills/**"
+    ],
+    "rules": {
+      "object-shorthand": "off",
+      "quote-props": "off",
+      "@typescript-eslint/no-namespace": "off"
+    }
+  },
+  "dependencies": {
+    "multi-env-injector": "^1.1.1",
+    "react": "^19.3.1",
+    "react-css-modules": "^4.7.11",
+    "react-dom": "^19.3.1",
+    "react-router": "^7.18.7"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "@types/react-css-modules": "^4.6.4",
+    "@types/react-dom": "^19.3.0",
+    "@typescript-eslint/eslint-plugin": "^5.27.1",
+    "@typescript-eslint/eslint-plugin-tslint": "^5.27.1",
+    "@typescript-eslint/parser": "^5.27.1",
+    "css-loader": "^6.6.0",
+    "eslint": "^8.17.0",
+    "eslint-config-ziphil": "^1.7.0",
+    "eslint-plugin-import": "^2.26.0",
+    "eslint-plugin-jsdoc": "^39.3.2",
+    "eslint-plugin-react": "^7.30.0",
+    "eslint-plugin-react-hooks": "^4.5.0",
+    "eslint-plugin-unused-imports": "^2.0.0",
+    "html-webpack-plugin": "^5.5.0",
+    "sass": "^1.69.5",
+    "sass-loader": "^13.3.2",
+    "style-loader": "^3.3.1",
+    "ts-loader": "^9.5.1",
+    "ts-node": "^10.9.1",
+    "typescript": "^5.9.3",
+    "webpack": "^5.89.0",
+    "webpack-cli": "^5.1.4",
+    "webpack-dev-server": "^5.2.5"
+  }
+}

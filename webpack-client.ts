@@ -1,0 +1,96 @@
+//
+
+import HtmlWebpackPlugin from "html-webpack-plugin";
+import {fromEnv, fromFile, injectEnv} from "multi-env-injector";
+import path from "path";
+import {EnvironmentPlugin} from "webpack";
+
+
+injectEnv([{
+  kind: "dotenv",
+  path: path.join(__dirname, "variable.env")
+}, {
+  kind: "keepass",
+  group: "FenneseOnline",
+  path: fromEnv("VAULT_DATABASE_PATH"),
+  password: fromFile(fromEnv("VAULT_SECRET_PATH"))
+}]);
+
+const config = {
+  entry: ["./source/index.tsx"],
+  output: {
+    path: path.join(__dirname, "dist"),
+    publicPath: "/",
+    filename: "./bundle.js",
+    chunkFilename: "./chunk-[name].js"
+  },
+  devtool: "source-map",
+  stats: "errors-only",
+  module: {
+    rules: [
+      {
+        test: /\.tsx?$/,
+        exclude: /node_modules/,
+        use: {
+          loader: "ts-loader"
+        }
+      },
+      {
+        test: /\.scss$/,
+        exclude: /node_modules/,
+        use: [
+          {
+            loader: "style-loader"
+          },
+          {
+            loader: "css-loader",
+            options: {modules: {localIdentName: "[name]_[local]_[hash:base64:5]"}, url: false}
+          },
+          {
+            loader: "sass-loader"
+          }
+        ]
+      },
+      {
+        test: /\.css$/,
+        use: [
+          {
+            loader: "style-loader"
+          },
+          {
+            loader: "css-loader"
+          }
+        ]
+      }
+    ]
+  },
+  resolve: {
+    extensions: [".tsx", ".ts", ".jsx", ".js", ".scss", ".css"],
+    alias: {
+      "/source": path.resolve(__dirname, "source"),
+      "react": path.resolve(__dirname, "node_modules/react"),
+      "react-dom": path.resolve(__dirname, "node_modules/react-dom")
+    }
+  },
+  devServer: {
+    port: 3000,
+    historyApiFallback: true,
+    static: {
+      directory: path.join(__dirname, "dist")
+    }
+  },
+  plugins: [
+    new HtmlWebpackPlugin({
+      template: "./source/public/index.html",
+      title: "Fennese Online"
+    }),
+    new EnvironmentPlugin({
+      "npm_package_version": "",
+      "RECAPTCHA_KEY": "",
+      "AWS_STORAGE_BUCKET": "",
+      "ANALYTICS_ID": ""
+    })
+  ]
+};
+
+export default config;

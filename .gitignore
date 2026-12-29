@@ -1,0 +1,8 @@
+node_modules
+dist
+*.code-workspace
+*.env
+.vscode
+.cursor
+desktop.ini
+Thumbs.db
