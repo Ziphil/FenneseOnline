@@ -1,7 +1,9 @@
 //
 
 import {ReactElement} from "react";
+import {SingleLineText} from "/source/component/atom/single-line-text";
 import {create} from "/source/component/create";
+import {useTrans} from "/source/hook/translation";
 
 
 export const TopPage = create(
@@ -10,8 +12,12 @@ export const TopPage = create(
   }: {
   }): ReactElement {
 
+    const {trans} = useTrans("topPage");
+
     return (
-      <div>hello, world</div>
+      <SingleLineText>
+        {trans("hello")}
+      </SingleLineText>
     );
 
   }

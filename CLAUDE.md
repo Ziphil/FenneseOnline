@@ -7,8 +7,8 @@
 ## コーディング規約
 詳細な規約は `.claude/rules/` に定義されており、**Claude Code はこれらを必ず守る**こと:
 - @.claude/rules/typescript.md — 命名規則・TypeScript 共通スタイル (`*.ts`, `*.tsx`)
-- @.claude/rules/react.md — React 関連スタイル (`client/**/*.tsx`, `client/**/*.yml`)
-- @.claude/rules/css.md — SCSS スタイル (`client/**/*.scss`)
+- @.claude/rules/react.md — React 関連スタイル (`source/**/*.tsx`, `source/**/*.yml`)
+- @.claude/rules/css.md — SCSS スタイル (`source/**/*.scss`)
 
 上記に加えてリポジトリ固有の慣習:
 - ESLint は `eslint-config-ziphil`。コミット前に `npm run lint` で確認。

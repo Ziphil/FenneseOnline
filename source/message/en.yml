@@ -1,0 +1,16 @@
+# common
+common:
+  dateFormat:
+    datetime: "DD/MMM/YYYY HH:mm"
+    date: "DD/MMM/YYYY"
+    shortDate: "DD/MMM"
+    time: "HH:mm"
+  dateUndefined: "?"
+  numberUndefined: "?"
+
+# page
+topPage:
+  hello: "hello, world"
+
+errorPage:
+  message: "An error occurred."

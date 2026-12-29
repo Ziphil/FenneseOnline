@@ -52,6 +52,17 @@ const config = {
         ]
       },
       {
+        test: /\.yml$/,
+        use: [
+          {
+            loader: "json-loader"
+          },
+          {
+            loader: "yaml-flat-loader"
+          }
+        ]
+      },
+      {
         test: /\.css$/,
         use: [
           {
@@ -65,7 +76,7 @@ const config = {
     ]
   },
   resolve: {
-    extensions: [".tsx", ".ts", ".jsx", ".js", ".scss", ".css"],
+    extensions: [".tsx", ".ts", ".jsx", ".js", ".scss", ".css", ".yml"],
     alias: {
       "/source": path.resolve(__dirname, "source"),
       "react": path.resolve(__dirname, "node_modules/react"),

@@ -1,0 +1,16 @@
+# common
+common:
+  dateFormat:
+    datetime: "YYYY/MM/DD HH:mm"
+    date: "YYYY/MM/DD"
+    shortDate: "MM/DD"
+    time: "HH:mm"
+  dateUndefined: "?"
+  numberUndefined: "?"
+
+# page
+topPage:
+  hello: "hello, world"
+
+errorPage:
+  message: "エラーが発生しました。"

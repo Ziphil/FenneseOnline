@@ -1,10 +1,12 @@
 //
 
 import {ReactElement} from "react";
+import {LocaleRoot} from "/source/component/core/locale-root";
 import {Routing} from "/source/component/core/routing";
 import {create} from "/source/component/create";
 
 
+require("./token.scss");
 require("./root.scss");
 
 
@@ -15,7 +17,9 @@ export const Root = create(
   }): ReactElement {
 
     return (
-      <Routing/>
+      <LocaleRoot>
+        <Routing/>
+      </LocaleRoot>
     );
 
   }
