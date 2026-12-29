@@ -12,8 +12,9 @@
 }
 
 .label {
+  padding-block-start: 0.125rem;
   padding-inline-end: 1rem;
-  font-size: 2rem;
+  font-size: 1.75rem;
   font-family: font-family("special");
   font-weight: 300;
   font-style: italic;
@@ -28,9 +29,9 @@
 }
 
 .separator {
-  inset-block: 0;
-  inset-inline-end: 0;
-  border-inline-end: 1px solid color("border-muted");
+  inset-block: 0rem;
+  inset-inline-start: 0rem;
+  border-inline-start: 1px solid color("border-gray-muted");
   position: absolute;
-  grid-column: 1 / span 1;
+  grid-column: 2 / span 1;
 }
