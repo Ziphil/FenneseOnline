@@ -23,5 +23,8 @@ wordTypeSelect:
     regular: "Regex"
 
 # page
+loadingPage:
+  message: "Loading…"
+
 errorPage:
   message: "An error occurred."

@@ -23,5 +23,8 @@ wordTypeSelect:
     regular: "Regesp"
 
 # page
+loadingPage:
+  message: "Ŝargante…"
+
 errorPage:
   message: "Eraro okazis."

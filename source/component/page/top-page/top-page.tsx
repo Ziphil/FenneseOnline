@@ -3,9 +3,13 @@
 import {NormalWordParameter, WORD_MODES, WORD_TYPES, WordMode, WordType} from "ogorasso";
 import {ReactElement, useCallback} from "react";
 import {SearchWordForm} from "/source/component/compound/search-word-form";
+import {WordList} from "/source/component/compound/word-list";
 import {create} from "/source/component/create";
+import {useSearchWords} from "/source/hook/dictionary";
 import {Search, useSearchQuery} from "/source/hook/search";
+import {useTrans} from "/source/hook/translation";
 import {DEFAULT_WORD_IGNORE_OPTIONS} from "/source/module/word-parameter";
+import {calcOffsetSpec} from "/source/util/misc";
 
 
 export const TopPage = create(
@@ -14,7 +18,10 @@ export const TopPage = create(
   }: {
   }): ReactElement {
 
+    const {transNumber} = useTrans("topPage");
+
     const [query, setQuery] = useSearchQuery({serializeQuery, deserializeQuery});
+    const [results, total] = useSearchWords(query.parameter, calcOffsetSpec(query.page, 50));
 
     const handleParameterCommit = useCallback(function (parameter: NormalWordParameter): void {
       setQuery({parameter, page: 0});
@@ -23,6 +30,8 @@ export const TopPage = create(
     return (
       <div>
         <SearchWordForm parameter={query.parameter} onParameterCommit={handleParameterCommit}/>
+        <div>{transNumber(total)}</div>
+        <WordList results={results}/>
       </div>
     );
 

@@ -93,9 +93,10 @@ const config = {
   devServer: {
     port: 3000,
     historyApiFallback: true,
-    static: {
-      directory: path.join(__dirname, "dist")
-    }
+    static: [
+      {directory: path.join(__dirname, "dist")},
+      {directory: path.join(__dirname, "file"), publicPath: "/file"}
+    ]
   },
   plugins: [
     new HtmlWebpackPlugin({
@@ -106,7 +107,8 @@ const config = {
       "npm_package_version": "",
       "RECAPTCHA_KEY": "",
       "AWS_STORAGE_BUCKET": "",
-      "ANALYTICS_ID": ""
+      "ANALYTICS_ID": "",
+      "DICTIONARY_URL": ""
     })
   ]
 };
