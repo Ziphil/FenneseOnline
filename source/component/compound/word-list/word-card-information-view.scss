@@ -1,0 +1,25 @@
+@charset "utf-8";
+
+@use "/source/component/function.scss" as *;
+
+
+.root {
+  margin-block-start: 1rem;
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-column: 1 / -1;
+  grid-row: span 1;
+}
+
+.title {
+  padding-block-start: 0.25rem;
+  padding-inline-end: 1rem;
+  font-size: 0.75rem;
+  color: color("text-primary");
+  text-align: end;
+}
+
+.content {
+  padding-inline-start: 1rem;
+  text-align: justify;
+}

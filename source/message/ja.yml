@@ -21,6 +21,9 @@ wordTypeSelect:
     part: "部分"
     exact: "完全"
     regular: "正規"
+wordList:
+  kind:
+    word: "語基"
 
 # page
 loadingPage:

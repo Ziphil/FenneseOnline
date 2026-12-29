@@ -2,8 +2,9 @@
 
 import {Word, WordMatch} from "ogorasso";
 import {ReactElement} from "react";
-import {SingleLineText} from "/source/component/atom/single-line-text";
 import {create} from "/source/component/create";
+import {useTrans} from "/source/hook/translation";
+import {WordCardSectionView} from "./word-card-section-view";
 
 
 export const WordCard = create(
@@ -18,9 +19,28 @@ export const WordCard = create(
     className?: string
   }): ReactElement {
 
+    const {trans} = useTrans("wordList");
+
     return (
       <article styleName="root" {...rest}>
-        <SingleLineText>{word.spelling}</SingleLineText>
+        <div styleName="spine">
+          <div styleName="kind">
+            {trans(`kind.${word.kind}`)}
+          </div>
+          <div styleName="number">
+            {word.number}
+          </div>
+        </div>
+        <div styleName="main">
+          <div styleName="top">
+            <h2 styleName="spelling">{word.spelling}</h2>
+          </div>
+          <div styleName="content">
+            {word.sections.map((section, index) => (
+              <WordCardSectionView key={index} section={section} index={index}/>
+            ))}
+          </div>
+        </div>
       </article>
     );
 

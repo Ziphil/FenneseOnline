@@ -9,7 +9,7 @@ import {useSearchWords} from "/source/hook/dictionary";
 import {Search, useSearchQuery} from "/source/hook/search";
 import {useTrans} from "/source/hook/translation";
 import {DEFAULT_WORD_IGNORE_OPTIONS} from "/source/module/word-parameter";
-import {calcOffsetSpec} from "/source/util/misc";
+import {calcRange} from "/source/util/misc";
 
 
 export const TopPage = create(
@@ -21,7 +21,7 @@ export const TopPage = create(
     const {transNumber} = useTrans("topPage");
 
     const [query, setQuery] = useSearchQuery({serializeQuery, deserializeQuery});
-    const [results, total] = useSearchWords(query.parameter, calcOffsetSpec(query.page, 50));
+    const [results, total] = useSearchWords(query.parameter, calcRange(query.page, 50));
 
     const handleParameterCommit = useCallback(function (parameter: NormalWordParameter): void {
       setQuery({parameter, page: 0});

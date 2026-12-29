@@ -1,16 +1,25 @@
 @charset "utf-8";
 
+@use "/source/component/function.scss" as *;
+
 
 :root {
   // 色
   --fo-color-background: hsl(240, 6%, 25%);
   --fo-color-background-dark: hsl(240, 6%, 17%);
+  --fo-color-background-ornament: #{alpha(hsl(25, 35%, 65%), 0.025)};
   --fo-color-text: hsl(25, 3%, 80%);
-  --fo-color-primary: hsl(25, 35%, 65%);
+  --fo-color-text-primary: hsl(25, 35%, 65%);
+  --fo-color-text-muted: #{alpha(hsl(25, 3%, 80%), 0.5)};
+  --fo-color-surface-card-light: #{alpha(hsl(240, 6%, 50%), 0.125)};
+  --fo-color-surface-card-dark: #{alpha(black, 0.125)};
+  --fo-color-border-primary-solid: #{alpha(hsl(25, 35%, 65%), 0.5)};
+  --fo-color-border-primary-pale: #{alpha(hsl(25, 35%, 65%), 0.25)};
+  --fo-color-border-muted: #{alpha(white, 0.125)};
   // フォント
   --fo-font-family-main: "Noto Serif", "Times New Roman", "源ノ明朝", "Yu Mincho", "YuMincho";
   --fo-font-family-sans: "Noto Sans", "Arial", "源ノ角ゴシック", "Yu Gothic Medium", "Yu Gothic";
   --fo-font-family-special: "Ysabeau";
   // 行間
-  --fo-line-height-normal: 1.75;
+  --fo-line-height-normal: 1.875;
 }
