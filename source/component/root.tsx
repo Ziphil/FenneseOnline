@@ -6,6 +6,7 @@ import {Routing} from "/source/component/core/routing";
 import {create} from "/source/component/create";
 
 
+require("./reset.scss");
 require("./token.scss");
 require("./root.scss");
 
