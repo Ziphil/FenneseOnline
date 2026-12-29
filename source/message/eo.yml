@@ -8,9 +8,20 @@ common:
   dateUndefined: "?"
   numberUndefined: "?"
 
-# page
-topPage:
-  hello: "hello, world"
+# compound
+wordModeSelect:
+  label:
+    spelling: "Kapvorto"
+    term: "Tradukaĵo"
+    both: "Ambaŭ"
+wordTypeSelect:
+  label:
+    prefix: "Prefiksa"
+    suffix: "Sufiksa"
+    part: "Parta"
+    exact: "Ekzakta"
+    regular: "Regesp"
 
+# page
 errorPage:
   message: "Eraro okazis."

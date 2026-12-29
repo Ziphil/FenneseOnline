@@ -1,9 +1,9 @@
 //
 
-import {ReactElement} from "react";
-import {SingleLineText} from "/source/component/atom/single-line-text";
+import {ReactElement, useState} from "react";
+import {SearchWordForm} from "/source/component/compound/search-word-form";
 import {create} from "/source/component/create";
-import {useTrans} from "/source/hook/translation";
+import {createDefaultWordParameter} from "/source/module/word-parameter";
 
 
 export const TopPage = create(
@@ -12,12 +12,12 @@ export const TopPage = create(
   }: {
   }): ReactElement {
 
-    const {trans} = useTrans("topPage");
+    const [parameter, setParameter] = useState(createDefaultWordParameter);
 
     return (
-      <SingleLineText>
-        {trans("hello")}
-      </SingleLineText>
+      <div>
+        <SearchWordForm parameter={parameter} onParameterCommit={setParameter}/>
+      </div>
     );
 
   }

@@ -8,9 +8,20 @@ common:
   dateUndefined: "?"
   numberUndefined: "?"
 
-# page
-topPage:
-  hello: "hello, world"
+# compound
+wordModeSelect:
+  label:
+    spelling: "Headword"
+    term: "Translation"
+    both: "Both"
+wordTypeSelect:
+  label:
+    prefix: "Prefix"
+    suffix: "Suffix"
+    part: "Partial"
+    exact: "Exact"
+    regular: "Regex"
 
+# page
 errorPage:
   message: "An error occurred."
