@@ -1,6 +1,6 @@
 //
 
-import {NormalWordParameter, WORD_MODES, WORD_TYPES, WordMode, WordType} from "ogorasso";
+import {ExactWordParameter, NormalWordParameter, WORD_MODES, WORD_TYPES, WordMode, WordParameter, WordType} from "ogorasso";
 import {ReactElement, useCallback} from "react";
 import {SearchWordForm} from "/source/component/compound/search-word-form";
 import {WordList} from "/source/component/compound/word-list";
@@ -23,7 +23,7 @@ export const TopPage = create(
     const [query, setQuery] = useSearchQuery({serializeQuery, deserializeQuery});
     const [results, total] = useSearchWords(query.parameter, calcRange(query.page, 50));
 
-    const handleParameterCommit = useCallback(function (parameter: NormalWordParameter): void {
+    const handleParameterCommit = useCallback(function (parameter: WordParameter): void {
       setQuery({parameter, page: 0});
     }, [setQuery]);
 
@@ -42,20 +42,31 @@ export const TopPage = create(
 
 function serializeQuery(query: WordQuery): Search {
   const search = new URLSearchParams();
-  search.set("text", query.parameter.text);
-  search.set("mode", query.parameter.mode);
-  search.set("type", query.parameter.type);
-  search.set("page", query.page.toString());
+  if (query.parameter.kind === "normal") {
+    search.set("text", query.parameter.text);
+    search.set("mode", query.parameter.mode);
+    search.set("type", query.parameter.type);
+    search.set("page", query.page.toString());
+  } else {
+    search.set("kind", query.parameter.kind);
+    search.set("number", query.parameter.number.toString());
+  }
   return search;
 }
 
 function deserializeQuery(search: Search): WordQuery {
-  const text = search.get("text") ?? "";
-  const mode = castWordMode(search.get("mode")) ?? "both";
-  const type = castWordType(search.get("type")) ?? "prefix";
-  const parameter = new NormalWordParameter(text, mode, type, DEFAULT_WORD_IGNORE_OPTIONS);
-  const page = castPage(search.get("page")) ?? 0;
-  return {parameter, page};
+  const number = castWordNumber(search.get("number"));
+  if (search.get("kind") === "exact" && number !== null) {
+    const parameter = new ExactWordParameter(number);
+    return {parameter, page: 0};
+  } else {
+    const text = search.get("text") ?? "";
+    const mode = castWordMode(search.get("mode")) ?? "both";
+    const type = castWordType(search.get("type")) ?? "prefix";
+    const parameter = new NormalWordParameter(text, mode, type, DEFAULT_WORD_IGNORE_OPTIONS);
+    const page = castPage(search.get("page")) ?? 0;
+    return {parameter, page};
+  }
 }
 
 function castWordMode(value: string | null): WordMode | null {
@@ -68,9 +79,14 @@ function castWordType(value: string | null): WordType | null {
   return type ?? null;
 }
 
+function castWordNumber(value: string | null): number | null {
+  const number = (value !== null) ? Number(value) : NaN;
+  return (Number.isInteger(number) && number >= 0) ? number : null;
+}
+
 function castPage(value: string | null): number | null {
   const page = (value !== null) ? Number(value) : NaN;
   return (Number.isInteger(page) && page >= 0) ? page : null;
 }
 
-export type WordQuery = {parameter: NormalWordParameter, page: number};
+export type WordQuery = {parameter: WordParameter, page: number};

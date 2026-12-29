@@ -1,6 +1,6 @@
 //
 
-import {Dictionary, NormalWordParameter, SearchResult, Word, WordMatch, readDictionary} from "ogorasso";
+import {Dictionary, SearchResult, Word, WordMatch, WordParameter, readDictionary} from "ogorasso";
 import {SearchRange, WithSize} from "/source/api/type";
 import {DICTIONARY_URL} from "/source/variable";
 
@@ -19,7 +19,7 @@ export async function loadDictionary(): Promise<void> {
   }
 }
 
-export async function searchWords(parameter: NormalWordParameter, range: SearchRange): Promise<WithSize<SearchResult<Word, WordMatch>>> {
+export async function searchWords(parameter: WordParameter, range: SearchRange): Promise<WithSize<SearchResult<Word, WordMatch>>> {
   if (dictionary !== null) {
     const allResults = dictionary.searchWords(parameter);
     const results = allResults.slice(range.offset, range.offset + range.size);

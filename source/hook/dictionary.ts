@@ -1,7 +1,7 @@
 //
 
 import {useSuspenseQuery} from "@tanstack/react-query";
-import {NormalWordParameter, SearchResult, Word, WordMatch} from "ogorasso";
+import {SearchResult, Word, WordMatch, WordParameter} from "ogorasso";
 import {SearchRange, WithSize, loadDictionary, searchWords} from "/source/api";
 
 
@@ -15,10 +15,18 @@ export function useLoadDictionary(): void {
   });
 }
 
-export function useSearchWords(parameter: NormalWordParameter, range: SearchRange): WithSize<SearchResult<Word, WordMatch>> {
+export function useSearchWords(parameter: WordParameter, range: SearchRange): WithSize<SearchResult<Word, WordMatch>> {
   const {data} = useSuspenseQuery({
-    queryKey: ["searchWords", parameter.text, parameter.mode, parameter.type, parameter.ignoreOptions, range.offset, range.size],
+    queryKey: ["searchWords", ...getWordParameterKey(parameter), range.offset, range.size],
     queryFn: () => searchWords(parameter, range)
   });
   return data;
+}
+
+function getWordParameterKey(parameter: WordParameter): Array<unknown> {
+  if (parameter.kind === "normal") {
+    return [parameter.kind, parameter.text, parameter.mode, parameter.type, parameter.ignoreOptions];
+  } else {
+    return [parameter.kind, parameter.number];
+  }
 }

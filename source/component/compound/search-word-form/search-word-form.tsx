@@ -1,6 +1,6 @@
 /* eslint-disable react/jsx-closing-bracket-location */
 
-import {NormalWordParameter, WORD_MODES, WORD_TYPES, WordMode, WordType} from "ogorasso";
+import {NormalWordParameter, WORD_MODES, WORD_TYPES, WordMode, WordParameter, WordType} from "ogorasso";
 import {ReactElement} from "react";
 import {Controller} from "react-hook-form";
 import {WordModeSelect} from "/source/component/compound/word-mode-select";
@@ -8,7 +8,7 @@ import {WordTypeSelect} from "/source/component/compound/word-type-select";
 import {create} from "/source/component/create";
 import {useSearchForm} from "/source/hook/search-form";
 import {AdditionalProps} from "/source/module/data";
-import {DEFAULT_WORD_IGNORE_OPTIONS} from "/source/module/word-parameter";
+import {DEFAULT_WORD_IGNORE_OPTIONS, toNormalWordParameter} from "/source/module/word-parameter";
 import {preventDefault} from "/source/util/form";
 
 
@@ -19,8 +19,8 @@ export const SearchWordForm = create(
     onParameterCommit,
     ...rest
   }: {
-    parameter: NormalWordParameter,
-    onParameterCommit: (parameter: NormalWordParameter) => void,
+    parameter: WordParameter,
+    onParameterCommit: (parameter: WordParameter) => void,
     className?: string
   } & AdditionalProps): ReactElement {
 
@@ -45,11 +45,12 @@ export const SearchWordForm = create(
 );
 
 
-function toFormValue(parameter: NormalWordParameter): SearchWordFormValue {
+function toFormValue(parameter: WordParameter): SearchWordFormValue {
+  const normalParameter = toNormalWordParameter(parameter);
   const value = {
-    text: parameter.text,
-    mode: parameter.mode,
-    type: parameter.type
+    text: normalParameter.text,
+    mode: normalParameter.mode,
+    type: normalParameter.type
   } satisfies SearchWordFormValue;
   return value;
 }
