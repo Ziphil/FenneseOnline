@@ -1,3 +1,3 @@
 //
 
-export {TopPage as Component} from "./top-page";
+export * from "./top-page";

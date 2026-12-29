@@ -1,6 +1,6 @@
 //
 
-import {ReactElement, Suspense} from "react";
+import {ReactElement} from "react";
 import {Outlet} from "react-router";
 import {create} from "/source/component/create";
 
@@ -12,9 +12,7 @@ export const ToplevelRoute = create(
   }): ReactElement {
 
     return (
-      <Suspense fallback={null}>
-        <Outlet/>
-      </Suspense>
+      <Outlet/>
     );
 
   }
