@@ -5,7 +5,7 @@ import {create} from "/source/component/create";
 
 
 export const Page = create(
-  null, "Page",
+  require("./page.scss"), "Page",
   function ({
     children
   }: {
@@ -13,9 +13,11 @@ export const Page = create(
   }): ReactElement {
 
     return (
-      <div>
-        {children}
-      </div>
+      <main styleName="root">
+        <div styleName="inner">
+          {children}
+        </div>
+      </main>
     );
 
   }

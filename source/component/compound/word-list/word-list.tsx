@@ -2,12 +2,12 @@
 
 import {SearchResult, Word, WordMatch} from "ogorasso";
 import {ReactElement} from "react";
-import {SingleLineText} from "/source/component/atom/single-line-text";
 import {create} from "/source/component/create";
+import {WordCard} from "./word-card";
 
 
 export const WordList = create(
-  null, "WordList",
+  require("./word-list.scss"), "WordList",
   function ({
     results,
     ...rest
@@ -17,10 +17,10 @@ export const WordList = create(
   }): ReactElement {
 
     return (
-      <ul {...rest}>
-        {results.map(([word]) => (
-          <li key={word.number}>
-            <SingleLineText>{word.spelling}</SingleLineText>
+      <ul styleName="root" {...rest}>
+        {results.map(([word, matches]) => (
+          <li styleName="item" key={word.number}>
+            <WordCard word={word} matches={matches}/>
           </li>
         ))}
       </ul>

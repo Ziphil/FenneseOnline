@@ -13,7 +13,7 @@ import {calcOffsetSpec} from "/source/util/misc";
 
 
 export const TopPage = create(
-  null, "TopPage",
+  require("./top-page.scss"), "TopPage",
   function ({
   }: {
   }): ReactElement {
@@ -30,8 +30,9 @@ export const TopPage = create(
     return (
       <div>
         <SearchWordForm parameter={query.parameter} onParameterCommit={handleParameterCommit}/>
-        <div>{transNumber(total)}</div>
-        <WordList results={results}/>
+        <div styleName="main">
+          <WordList results={results}/>
+        </div>
       </div>
     );
 
