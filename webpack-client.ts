@@ -3,6 +3,7 @@
 import HtmlWebpackPlugin from "html-webpack-plugin";
 import {fromEnv, fromFile, injectEnv} from "multi-env-injector";
 import path from "path";
+import {pathToFileURL} from "url";
 import {EnvironmentPlugin} from "webpack";
 
 
@@ -47,7 +48,13 @@ const config = {
             options: {modules: {localIdentName: "[name]_[local]_[hash:base64:5]"}, url: false}
           },
           {
-            loader: "sass-loader"
+            loader: "sass-loader",
+            options: {
+              api: "modern",
+              sassOptions: {
+                importers: [{findFileUrl: (url: string) => (url.startsWith("/source/")) ? pathToFileURL(path.join(__dirname, url)) : null}]
+              }
+            }
           }
         ]
       },
