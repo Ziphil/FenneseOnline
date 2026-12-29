@@ -1,9 +1,11 @@
 //
 
-import {ReactElement, useState} from "react";
+import {NormalWordParameter, WORD_MODES, WORD_TYPES, WordMode, WordType} from "ogorasso";
+import {ReactElement, useCallback} from "react";
 import {SearchWordForm} from "/source/component/compound/search-word-form";
 import {create} from "/source/component/create";
-import {createDefaultWordParameter} from "/source/module/word-parameter";
+import {Search, useSearchQuery} from "/source/hook/search";
+import {DEFAULT_WORD_IGNORE_OPTIONS} from "/source/module/word-parameter";
 
 
 export const TopPage = create(
@@ -12,13 +14,53 @@ export const TopPage = create(
   }: {
   }): ReactElement {
 
-    const [parameter, setParameter] = useState(createDefaultWordParameter);
+    const [query, setQuery] = useSearchQuery({serializeQuery, deserializeQuery});
+
+    const handleParameterCommit = useCallback(function (parameter: NormalWordParameter): void {
+      setQuery({parameter, page: 0});
+    }, [setQuery]);
 
     return (
       <div>
-        <SearchWordForm parameter={parameter} onParameterCommit={setParameter}/>
+        <SearchWordForm parameter={query.parameter} onParameterCommit={handleParameterCommit}/>
       </div>
     );
 
   }
 );
+
+
+function serializeQuery(query: WordQuery): Search {
+  const search = new URLSearchParams();
+  search.set("text", query.parameter.text);
+  search.set("mode", query.parameter.mode);
+  search.set("type", query.parameter.type);
+  search.set("page", query.page.toString());
+  return search;
+}
+
+function deserializeQuery(search: Search): WordQuery {
+  const text = search.get("text") ?? "";
+  const mode = castWordMode(search.get("mode")) ?? "both";
+  const type = castWordType(search.get("type")) ?? "prefix";
+  const parameter = new NormalWordParameter(text, mode, type, DEFAULT_WORD_IGNORE_OPTIONS);
+  const page = castPage(search.get("page")) ?? 0;
+  return {parameter, page};
+}
+
+function castWordMode(value: string | null): WordMode | null {
+  const mode = WORD_MODES.find((candidate) => candidate === value);
+  return mode ?? null;
+}
+
+function castWordType(value: string | null): WordType | null {
+  const type = WORD_TYPES.find((candidate) => candidate === value);
+  return type ?? null;
+}
+
+function castPage(value: string | null): number | null {
+  const page = (value !== null) ? Number(value) : NaN;
+  return (Number.isInteger(page) && page >= 0) ? page : null;
+}
+
+export type WordQuery = {parameter: NormalWordParameter, page: number};

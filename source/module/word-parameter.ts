@@ -1,6 +1,6 @@
 //
 
-import {NormalWordParameter, WordIgnoreOptions} from "ogorasso";
+import {WordIgnoreOptions} from "ogorasso";
 
 
 export const DEFAULT_WORD_IGNORE_OPTIONS = {
@@ -9,7 +9,3 @@ export const DEFAULT_WORD_IGNORE_OPTIONS = {
   space: true,
   wave: true
 } as const satisfies WordIgnoreOptions;
-
-export function createDefaultWordParameter(): NormalWordParameter {
-  return new NormalWordParameter("", "both", "prefix", DEFAULT_WORD_IGNORE_OPTIONS);
-}
