@@ -9,6 +9,7 @@ import {queryClient} from "/source/hook/request";
 
 
 require("./reset.scss");
+require("./function.scss");
 require("./token.scss");
 require("./root.scss");
 

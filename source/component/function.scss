@@ -1,8 +1,20 @@
 @charset "utf-8";
 
 
+@function color($scheme) {
+  @return var(#{"--fo-color-" + $scheme});
+}
+
 @function line-height($kind) {
   @return var(#{"--fo-line-height-" + $kind});
+}
+
+@function font-family($kind) {
+  @return var(#{"--fo-font-family-" + $kind});
+}
+
+@function alpha($color, $alpha) {
+  @return color-mix(in srgb, #{$color}, transparent calc((1 - #{$alpha}) * 100%));
 }
 
 

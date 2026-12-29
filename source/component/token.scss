@@ -2,10 +2,15 @@
 
 
 :root {
+  // 色
+  --fo-color-background: hsl(240, 6%, 25%);
+  --fo-color-background-dark: hsl(240, 6%, 17%);
+  --fo-color-text: hsl(25, 3%, 80%);
+  --fo-color-primary: hsl(25, 35%, 65%);
+  // フォント
+  --fo-font-family-main: "Noto Serif", "Times New Roman", "源ノ明朝", "Yu Mincho", "YuMincho";
+  --fo-font-family-sans: "Noto Sans", "Arial", "源ノ角ゴシック", "Yu Gothic Medium", "Yu Gothic";
+  --fo-font-family-special: "Ysabeau";
   // 行間
-  --fo-line-height-narrowest: 1.25;
-  --fo-line-height-narrow: 1.375;
-  --fo-line-height-normal: 1.5;
-  --fo-line-height-wide: 1.625;
-  --fo-line-height-widest: 1.75;
+  --fo-line-height-normal: 1.75;
 }
