@@ -2,6 +2,7 @@
 
 import {Information} from "ogorasso";
 import {ReactElement} from "react";
+import {Markdown} from "/source/component/atom/markdown";
 import {create} from "/source/component/create";
 import {useTrans} from "/source/hook/translation";
 
@@ -23,11 +24,23 @@ export const WordCardInformationView = create(
     return (
       <section styleName="root" {...rest}>
         <h4 styleName="title">{information.title}</h4>
-        <p styleName="content">
-          {information.text}
-        </p>
+        <Markdown styleName="content">
+          {convertText(information.text)}
+        </Markdown>
       </section>
     );
 
   }
 );
+
+
+function convertText(text: string): string {
+  text = text.replace(/(、|。|」|』|〉)/g, (match) => match + " ");
+  text = text.replace(/(「|『|〈)/g, (match) => " " + match);
+  text = text.replace(/(、|。)\s+(」|』|〉)/g, (match, before, after) => before + after);
+  text = text.replace(/(」|』|〉)\s+(、|。|,|\.)/g, (match, before, after) => before + after);
+  text = text.replace(/(\(|「|『|〈)\s+(「|『|〈)/g, (match, before, after) => before + after);
+  text = text.replace(/^\s+(「|『|〈)/g, (match, paren) => paren);
+  text = text.replace(/(」|』|〉)\s+$/g, (match, paren) => paren);
+  return text;
+}

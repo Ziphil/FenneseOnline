@@ -33,7 +33,7 @@ export const WordCardEquivalentView = create(
 );
 
 
-export function createTermNode(termString: string): ReactNode {
+function createTermNode(termString: string): ReactNode {
   try {
     const regexp = new RegExp(/\[(.*?)\]\s*|⟨(.*?)⟩\s*|\((.*?)\)|～/, "g");
     const nodes = [];

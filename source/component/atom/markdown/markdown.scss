@@ -1,0 +1,36 @@
+@charset "utf-8";
+
+@use "/source/component/function.scss" as *;
+
+
+.root {
+  text-align: justify;
+}
+
+.root em,
+.root strong {
+  font-weight: normal;
+  font-style: italic;
+}
+
+.root del {
+  font-weight: inherit;
+  font-style: inherit;
+  text-decoration: line-through;
+}
+
+.root sup {
+  font-size: 80%;
+  vertical-align: 0.3906em;
+  line-height: 0;
+}
+
+.root sub {
+  font-size: 80%;
+  vertical-align: -0.2969em;
+  line-height: 0;
+}
+
+.root :global(.sans) {
+  font-family: font-family("sans");
+}

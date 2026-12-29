@@ -14,6 +14,8 @@
   --fo-color-text-primary: #{hsl(25deg 35% 65%)};
   --fo-color-text-primary-muted: #{alpha(color("text-primary"), 0.625)};
   --fo-color-text-gray: #{color-mix(in oklab, color("text"), color("background"))};
+  --fo-color-text-link: #{hsl(190deg 55% 80%)};
+  --fo-color-text-link-hover: #{hsl(190deg 50% 70%)};
   --fo-color-border-primary: #{alpha(color("text-primary"), 0.5)};
   --fo-color-border-primary-muted: #{alpha(color("text-primary"), 0.25)};
   --fo-color-border-gray: #{alpha(color("text-gray"), 0.5)};
