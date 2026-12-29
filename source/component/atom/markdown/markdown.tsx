@@ -8,7 +8,7 @@ import type {Pluggable} from "unified";
 import {create} from "/source/component/create";
 import {AdditionalProps} from "/source/module/data";
 import {remarkCustomFont} from "/source/util/markdown";
-import {PUBLIC_PATH} from "/source/variable";
+import {MarkdownAnchor} from "./markdown-anchor";
 
 
 export const Markdown = create(
@@ -39,7 +39,7 @@ export const Markdown = create(
           allowedElements={allowedElements}
           disallowedElements={disallowedElements}
           skipHtml={skipHtml}
-          components={components}
+          components={{a: MarkdownAnchor, ...components}}
           urlTransform={transformUrl}
           rehypePlugins={rehypePlugins}
           remarkPlugins={[[remarkGfm, {singleTilde: false}], remarkSupsub, remarkCustomFont, ...remarkPlugins]}
@@ -59,9 +59,9 @@ function transformUrl(url: string): string {
     const name = nextUrl.substring(1);
     if (name.startsWith("#")) {
       const number = name.substring(1);
-      return `${PUBLIC_PATH}?kind=exact&number=${encodeURIComponent(number)}`;
+      return `/?kind=exact&number=${encodeURIComponent(number)}`;
     } else {
-      return `${PUBLIC_PATH}?text=${encodeURIComponent(name)}&mode=spelling&type=exact`;
+      return `/?text=${encodeURIComponent(name)}&mode=spelling&type=exact`;
     }
   } else {
     return nextUrl;

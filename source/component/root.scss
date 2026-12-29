@@ -9,7 +9,8 @@ html {
   font-feature-settings: "lnum" 1, "palt" 1, "pkna" 1, "ss04" 1;
   line-height: line-height("normal");
   text-decoration-skip-ink: none;
-  text-decoration-thickness: 0.003em;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
   color-scheme: dark;
 }
 

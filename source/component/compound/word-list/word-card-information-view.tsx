@@ -5,6 +5,7 @@ import {ReactElement} from "react";
 import {Markdown} from "/source/component/atom/markdown";
 import {create} from "/source/component/create";
 import {useTrans} from "/source/hook/translation";
+import {WordCardAnchor} from "./word-card-anchor";
 
 
 export const WordCardInformationView = create(
@@ -24,7 +25,7 @@ export const WordCardInformationView = create(
     return (
       <section styleName="root" {...rest}>
         <h4 styleName="title">{information.title}</h4>
-        <Markdown styleName="content">
+        <Markdown styleName="content" components={{a: WordCardAnchor}}>
           {convertText(information.text)}
         </Markdown>
       </section>
