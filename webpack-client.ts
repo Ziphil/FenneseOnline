@@ -17,11 +17,13 @@ injectEnv([{
   password: fromFile(fromEnv("VAULT_SECRET_PATH"))
 }]);
 
+const PUBLIC_PATH = process.env["PUBLIC_PATH"] || "/";
+
 const config = {
   entry: ["./source/index.tsx"],
   output: {
     path: path.join(__dirname, "dist"),
-    publicPath: "/",
+    publicPath: PUBLIC_PATH,
     filename: "./bundle.js",
     chunkFilename: "./chunk-[name].js"
   },
@@ -105,6 +107,7 @@ const config = {
     }),
     new EnvironmentPlugin({
       "npm_package_version": "",
+      "PUBLIC_PATH": PUBLIC_PATH,
       "RECAPTCHA_KEY": "",
       "AWS_STORAGE_BUCKET": "",
       "ANALYTICS_ID": "",
