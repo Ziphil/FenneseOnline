@@ -48,6 +48,7 @@ export const WordCardAnatomyView = create(
                   <Fragment key={affix}>
                     <div styleName="list-plus">+</div>
                     <div styleName="list-item" key={affix}>
+                      <span styleName="affix-mark">⁎</span>
                       <span styleName="affix">{affix}</span>
                     </div>
                   </Fragment>

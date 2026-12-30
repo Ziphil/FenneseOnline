@@ -37,6 +37,13 @@
   margin-inline: 0.125rem;
 }
 
+.affix-mark {
+  font-size: 75%;
+  vertical-align: 0.3906em;
+  line-height: 0;
+  color: color("text-gray");  
+}
+
 .radical,
 .affix,
 .theme {
