@@ -8,6 +8,7 @@ import {aria} from "/source/module/data";
 import {toLatinNumeral} from "/source/util/misc";
 import {WordCardEquivalentView} from "./word-card-equivalent-view";
 import {WordCardInformationView} from "./word-card-information-view";
+import {WordCardItem} from "./word-card-item";
 import {WordCardRelationView} from "./word-card-relation-view";
 
 
@@ -39,14 +40,13 @@ export const WordCardSectionView = create(
           <WordCardInformationView key={index} information={information} index={index}/>
         ))}
         {groupedRelations.length > 0 && (
-          <section styleName="relation">
-            <h4 styleName="relation-title">{trans("information.relation")}</h4>
-            <dl styleName="relation-content">
+          <WordCardItem title={trans("information.relation")}>
+            <dl styleName="relation">
               {groupedRelations.map(([title, relations], index) => (
                 <WordCardRelationView key={title} title={title} relations={relations} index={index}/>
               ))}
             </dl>
-          </section>
+          </WordCardItem>
         )}
         <div styleName="separator" {...aria({hidden: true})}/>
       </article>

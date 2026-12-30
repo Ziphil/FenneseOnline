@@ -12,8 +12,8 @@
   --fo-color-surface-card-dark: #{hsla(240deg 10% 5% / 0.25)};
   --fo-color-text: #{hsl(25deg 3% 80%)};
   --fo-color-text-primary: #{hsl(25deg 35% 65%)};
-  --fo-color-text-primary-muted: #{alpha(color("text-primary"), 0.625)};
-  --fo-color-text-gray: #{color-mix(in oklab, color("text") 67.5%, color("background") 32.5%)};
+  --fo-color-text-primary-muted: #{alpha(color("text-primary"), 0.675)};
+  --fo-color-text-gray: #{color-mix(in oklab, color("text") 67.5%, color("background"))};
   --fo-color-text-link: #{hsl(190deg 55% 80%)};
   --fo-color-text-link-hover: #{hsl(190deg 50% 70%)};
   --fo-color-border-primary: #{alpha(color("text-primary"), 0.5)};

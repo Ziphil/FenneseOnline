@@ -6,6 +6,7 @@ import {Markdown} from "/source/component/atom/markdown";
 import {create} from "/source/component/create";
 import {useTrans} from "/source/hook/translation";
 import {WordCardAnchor} from "./word-card-anchor";
+import {WordCardItem} from "./word-card-item";
 
 
 export const WordCardInformationView = create(
@@ -23,14 +24,11 @@ export const WordCardInformationView = create(
     const {trans} = useTrans("wordList");
 
     return (
-      <section styleName="root" {...rest}>
-        <h4 styleName="title">
-          {(information.title === "類義比較") ? trans("information.comparison") : information.title}
-        </h4>
+      <WordCardItem title={(information.title === "類義比較") ? trans("information.comparison") : information.title} {...rest}>
         <Markdown styleName="content" components={{a: WordCardAnchor}}>
           {convertText(information.text)}
         </Markdown>
-      </section>
+      </WordCardItem>
     );
 
   }
