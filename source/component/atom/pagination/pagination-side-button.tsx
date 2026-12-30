@@ -1,5 +1,7 @@
 //
 
+import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
+import {faEllipsis} from "@fortawesome/sharp-light-svg-icons";
 import {ReactElement} from "react";
 import {create} from "/source/component/create";
 import {AdditionalProps, aria} from "/source/module/data";
@@ -23,11 +25,15 @@ export const PaginationSideButton = create(
     return (
       <div styleName="root" {...rest}>
         {(position === "last") && (
-          <div styleName="ellipsis" {...aria({hidden: true})}>…</div>
+          <div styleName="ellipsis" {...aria({hidden: true})}>
+            <FontAwesomeIcon icon={faEllipsis}/>
+          </div>
         )}
         <PaginationButton page={page} onClick={onClick}/>
         {(position === "first") && (
-          <div styleName="ellipsis" {...aria({hidden: true})}>…</div>
+          <div styleName="ellipsis" {...aria({hidden: true})}>
+            <FontAwesomeIcon icon={faEllipsis}/>
+          </div>
         )}
       </div>
     );

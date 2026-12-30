@@ -25,7 +25,7 @@ export const WordCardAnatomyView = create(
     return (
       <div styleName="root" {...rest}>
         <div styleName="label">
-          {trans(`anatomy.${anatomy?.kind ?? "unknown"}`)}
+          {trans(`anatomy.${anatomyRelation?.kind ?? "unknown"}`)}
         </div>
         {(anatomy?.kind === "simplex") ? (
           <div styleName="list">

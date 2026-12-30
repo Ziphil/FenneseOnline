@@ -1,7 +1,7 @@
 //
 
 import {Word, WordMatch} from "ogorasso";
-import {ReactElement} from "react";
+import {Fragment, ReactElement} from "react";
 import {create} from "/source/component/create";
 import {useTrans} from "/source/hook/translation";
 import {aria} from "/source/module/data";
@@ -30,9 +30,19 @@ export const WordCard = create(
           <div styleName="number">{word.number}</div>
         </div>
         <div styleName="cover">
-          <div styleName="top">
+          <hgroup styleName="top">
             <h2 styleName="spelling">{word.spelling}</h2>
-          </div>
+            {word.alternativeSpellings.length > 0 && (
+              <div styleName="alternative">
+                {word.alternativeSpellings.map((spelling, index) => (
+                  <Fragment key={index}>
+                    {(index > 0) && <span>,</span>}
+                    <span styleName="alternative-spelling">{spelling}</span>
+                  </Fragment>
+                ))}
+              </div>
+            )}
+          </hgroup>
           <div styleName="main">
             <div styleName="anatomy">
               <WordCardAnatomyView word={word}/>
