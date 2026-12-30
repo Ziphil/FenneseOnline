@@ -68,7 +68,7 @@ function createTermNode(termString: string): ReactNode {
 
 function createStructureTermNode(structureString: string): ReactNode {
   try {
-    const regexp = new RegExp(/[ЕХСМТИ]/, "g");
+    const regexp = new RegExp(/(В?)[ЕХСМТИ](′?)/, "g");
     const nodes = [];
     let index = 0;
     let matchCount = 0;

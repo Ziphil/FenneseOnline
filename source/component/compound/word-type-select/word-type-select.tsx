@@ -2,6 +2,7 @@
 
 import {WordType} from "ogorasso";
 import {ChangeEvent, ReactElement, useCallback, useId} from "react";
+import {Radio} from "/source/component/atom/radio";
 import {create} from "/source/component/create";
 import {useTrans} from "/source/hook/translation";
 
@@ -33,8 +34,8 @@ export const WordTypeSelect = create(
     return (kind === "radio") ? (
       <div styleName="group" role="radiogroup" {...rest}>
         {optionTypes.map((optionType) => (
-          <label key={optionType}>
-            <input type="radio" name={name} value={optionType} checked={optionType === type} onChange={handleChange}/>
+          <label styleName="item" key={optionType}>
+            <Radio name={name} value={optionType} checked={optionType === type} onChange={handleChange}/>
             {trans(`label.${optionType}`)}
           </label>
         ))}

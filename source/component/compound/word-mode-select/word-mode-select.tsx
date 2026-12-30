@@ -2,6 +2,7 @@
 
 import {WordMode} from "ogorasso";
 import {ChangeEvent, ReactElement, useCallback, useId} from "react";
+import {Radio} from "/source/component/atom/radio";
 import {create} from "/source/component/create";
 import {useTrans} from "/source/hook/translation";
 
@@ -33,8 +34,8 @@ export const WordModeSelect = create(
     return (kind === "radio") ? (
       <div styleName="group" role="radiogroup" {...rest}>
         {optionModes.map((optionMode) => (
-          <label key={optionMode}>
-            <input type="radio" name={name} value={optionMode} checked={optionMode === mode} onChange={handleChange}/>
+          <label styleName="item" key={optionMode}>
+            <Radio name={name} value={optionMode} checked={optionMode === mode} onChange={handleChange}/>
             {trans(`label.${optionMode}`)}
           </label>
         ))}

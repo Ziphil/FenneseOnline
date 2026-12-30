@@ -9,4 +9,11 @@
   color: color("text");
   background-color: color("surface-control");
   border: 1px solid color("border-control");
+  transition: 0.1s border-color;
+  &:focus {
+    border-color: color("border-primary");
+  }
+  &::-webkit-search-cancel-button {
+    appearance: none;
+  }
 }
