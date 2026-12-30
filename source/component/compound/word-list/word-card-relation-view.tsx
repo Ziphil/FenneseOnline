@@ -30,7 +30,7 @@ export const WordCardRelationView = create(
           {relations.map((relation, index) => (
             <Fragment key={index}>
               {(index > 0) && <span styleName="separator">, </span>}
-              <WordCardAnchor styleName="link" href={`#@${relation.word.number}`}>
+              <WordCardAnchor styleName="link" href={`/?kind=exact&number=${relation.word.number}`}>
                 {relation.word.spelling}
               </WordCardAnchor>
             </Fragment>
