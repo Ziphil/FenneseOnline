@@ -29,9 +29,12 @@
   margin-inline-end: 0.0625rem;
 }
 
-.radical-separator,
-.pattern-separator {
+.radical-separator {
   margin-inline: 0.0625rem;
+}
+
+.pattern-separator {
+  margin-inline: 0.125rem;
 }
 
 .radical,

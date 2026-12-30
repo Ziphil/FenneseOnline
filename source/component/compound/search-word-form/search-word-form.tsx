@@ -1,8 +1,9 @@
 /* eslint-disable react/jsx-closing-bracket-location */
 
-import {NormalWordParameter, WORD_MODES, WORD_TYPES, WordMode, WordParameter, WordType} from "ogorasso";
+import {NormalWordParameter, WordMode, WordParameter, WordType} from "ogorasso";
 import {ReactElement} from "react";
 import {Controller} from "react-hook-form";
+import {Input} from "/source/component/atom/input";
 import {WordModeSelect} from "/source/component/compound/word-mode-select";
 import {WordTypeSelect} from "/source/component/compound/word-type-select";
 import {create} from "/source/component/create";
@@ -13,7 +14,7 @@ import {preventDefault} from "/source/util/form";
 
 
 export const SearchWordForm = create(
-  null, "SearchWordForm",
+  require("./search-word-form.scss"), "SearchWordForm",
   function ({
     parameter,
     onParameterCommit,
@@ -28,14 +29,14 @@ export const SearchWordForm = create(
     const {register, control} = form;
 
     return (
-      <form onSubmit={preventDefault} {...rest}>
-        <input type="search" {...register("text")}/>
-        <div>
+      <form styleName="root" onSubmit={preventDefault} {...rest}>
+        <Input type="search" {...register("text")}/>
+        <div styleName="select">
           <Controller name="mode" control={control} render={({field}) => (
-            <WordModeSelect optionModes={WORD_MODES} kind="radio" mode={field.value} onSet={field.onChange}/>
+            <WordModeSelect optionModes={OPTION_WORD_MODES} kind="radio" mode={field.value} onSet={field.onChange}/>
           )}/>
           <Controller name="type" control={control} render={({field}) => (
-            <WordTypeSelect optionTypes={WORD_TYPES} kind="radio" type={field.value} onSet={field.onChange}/>
+            <WordTypeSelect optionTypes={OPTION_WORD_TYPES} kind="radio" type={field.value} onSet={field.onChange}/>
           )}/>
         </div>
       </form>
@@ -44,6 +45,9 @@ export const SearchWordForm = create(
   }
 );
 
+
+const OPTION_WORD_MODES = ["both", "spelling", "term"] as const;
+const OPTION_WORD_TYPES = ["prefix", "exact", "part", "regular"] as const;
 
 function toFormValue(parameter: WordParameter): SearchWordFormValue {
   const normalParameter = toNormalWordParameter(parameter);

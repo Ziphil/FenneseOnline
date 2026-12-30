@@ -7,18 +7,18 @@ import {useTrans} from "/source/hook/translation";
 
 
 export const WordTypeSelect = create(
-  null, "WordTypeSelect",
+  require("./word-type-select.scss"), "WordTypeSelect",
   function <T extends WordType>({
     type,
     optionTypes,
-    kind,
     onSet,
+    kind,
     ...rest
   }: {
     type: T,
     optionTypes: ReadonlyArray<T>,
-    kind: "radio" | "select",
     onSet: (type: T) => void,
+    kind: "radio" | "select",
     className?: string
   }): ReactElement {
 
@@ -31,7 +31,7 @@ export const WordTypeSelect = create(
     }, [onSet]);
 
     return (kind === "radio") ? (
-      <div role="radiogroup" {...rest}>
+      <div styleName="group" role="radiogroup" {...rest}>
         {optionTypes.map((optionType) => (
           <label key={optionType}>
             <input type="radio" name={name} value={optionType} checked={optionType === type} onChange={handleChange}/>

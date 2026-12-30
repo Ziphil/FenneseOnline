@@ -28,7 +28,7 @@ export const TopPage = create(
     }, [setQuery]);
 
     return (
-      <div>
+      <div styleName="root">
         <SearchWordForm parameter={query.parameter} onParameterCommit={handleParameterCommit}/>
         <div styleName="main">
           <WordList results={results}/>

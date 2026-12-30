@@ -1,0 +1,10 @@
+@charset "utf-8";
+
+@use "/source/component/function.scss" as *;
+
+
+.group {
+  column-gap: 1rem;
+  display: flex;
+  flex-direction: row;
+}

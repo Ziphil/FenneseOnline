@@ -10,6 +10,7 @@
   --fo-color-background-ornament: #{alpha(hsl(25deg 35% 65%), 0.025)};
   --fo-color-surface-card-light: #{hsl(25deg 10% 15% / 0.25)};
   --fo-color-surface-card-dark: #{hsla(240deg 10% 5% / 0.25)};
+  --fo-color-surface-control: #{hsla(240deg 10% 5% / 0.25)};
   --fo-color-text: #{hsl(25deg 3% 80%)};
   --fo-color-text-primary: #{hsl(25deg 35% 65%)};
   --fo-color-text-primary-muted: #{alpha(color("text-primary"), 0.675)};
@@ -21,6 +22,7 @@
   --fo-color-border-gray: #{alpha(color("text-gray"), 0.5)};
   --fo-color-border-gray-muted: #{alpha(color("text-gray"), 0.25)};
   --fo-color-border-card: #{alpha(color("text"), 0.125)};
+  --fo-color-border-control: #{alpha(color("text"), 0.25)};
   // フォント
   --fo-font-family-main: "Noto Serif", "Times New Roman", "源ノ明朝", "Yu Mincho", "YuMincho";
   --fo-font-family-sans: "Noto Sans", "Arial", "源ノ角ゴシック", "Yu Gothic Medium", "Yu Gothic";
