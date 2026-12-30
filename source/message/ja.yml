@@ -35,9 +35,9 @@ wordList:
   anatomy:
     simplex: "単純語形成"
     compound: "複合語形成"
-    exceptional: "例外語形成"
-    preposition: "離辞形成"
-    particle: "離辞形成"
+    exceptional: "例外語幹"
+    preposition: "離辞語幹"
+    particle: "離辞語幹"
     unknown: "不明"
 
 # page
