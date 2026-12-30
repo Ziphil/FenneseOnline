@@ -31,6 +31,12 @@ jobs:
           node-version: 26.x
       - name: Setup npm 12.x
         run: npm install --global npm@12
+      - name: Setup FontAwesome registry
+        uses: healthplace/npmrc-registry-login-action@ce8f579b4800f2eacb3077d11c53a697bf79375f  # v1.0
+        with:
+          scope: "@fortawesome"
+          registry: https://npm.fontawesome.com
+          auth-token: ${{ secrets.FONTAWESOME_KEY }}
       - name: Install packages
         run: npm ci
       - name: Build
