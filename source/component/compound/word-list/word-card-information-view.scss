@@ -13,10 +13,12 @@
 
 .title {
   padding-block-start: var(--padding-block-start);
-  padding-inline-end: 1rem;
+  padding-inline-end: calc(1rem - 0.25em);
   font-size: 0.75rem;
+  letter-spacing: 0.25em;
   color: color("text-primary-muted");
   text-align: end;
+  white-space: nowrap;
   position: relative;
   --ornament-size: 0.375rem;
   --padding-block-start: 0.25rem;

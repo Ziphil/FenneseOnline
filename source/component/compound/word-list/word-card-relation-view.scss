@@ -1,0 +1,33 @@
+@charset "utf-8";
+
+@use "/source/component/function.scss" as *;
+
+
+.root {
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-column: 1 / -1;
+  align-items: baseline;
+}
+
+.title {
+  margin-inline-end: -0.125rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.125em;
+  color: color("text-gray");
+}
+
+.content {
+}
+
+.link {
+  font-family: font-family("sans");
+  color: color("text-link");
+  text-decoration-color: color("text-link");
+  text-decoration: underline;
+  cursor: pointer;
+  &:hover {
+    color: color("text-link-hover");
+    text-decoration-color: color("text-link-hover");
+  }
+}

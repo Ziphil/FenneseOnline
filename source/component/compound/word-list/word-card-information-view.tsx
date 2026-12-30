@@ -24,7 +24,9 @@ export const WordCardInformationView = create(
 
     return (
       <section styleName="root" {...rest}>
-        <h4 styleName="title">{information.title}</h4>
+        <h4 styleName="title">
+          {(information.title === "類義比較") ? trans("information.comparison") : information.title}
+        </h4>
         <Markdown styleName="content" components={{a: WordCardAnchor}}>
           {convertText(information.text)}
         </Markdown>

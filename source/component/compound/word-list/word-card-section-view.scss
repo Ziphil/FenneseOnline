@@ -12,24 +12,76 @@
 }
 
 .label {
-  padding-block-start: 0.125rem;
+  padding-block-start: var(--padding-block-start);
   padding-inline-end: 1rem;
   font-size: 1.75rem;
+  color: color("text-primary");
   font-family: font-family("special");
   font-weight: 300;
   font-style: italic;
   line-height: 1;
-  color: color("text-primary");
   text-align: end;
   grid-column: 1 / span 1;
+  position: relative;
+  --ornament-size: 0.5rem;
+  --padding-block-start: 0.25rem;
+  &::before {
+    width: var(--ornament-size);
+    height: var(--ornament-size);
+    inset-block-start: calc(0.5lh + var(--padding-block-start) - var(--ornament-size) / 2 + 0.125rem);
+    inset-inline-end: calc(0rem - var(--ornament-size) / sqrt(2) + 1px);
+    background-color: color("text-primary");
+    rotate: 45deg;
+    position: absolute;
+    content: "";
+  }
 }
 
 .equivalent {
+  padding-inline-start: 1.125rem;
+}
+
+.relation {
+  margin-block-start: 1rem;
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-column: 1 / -1;
+  grid-row: span 1;
+}
+
+.relation-title {
+  padding-block-start: var(--padding-block-start);
+  padding-inline-end: calc(1rem - 0.25em);
+  font-size: 0.75rem;
+  letter-spacing: 0.25em;
+  color: color("text-primary-muted");
+  text-align: end;
+  white-space: nowrap;
+  position: relative;
+  --ornament-size: 0.375rem;
+  --padding-block-start: 0.25rem;
+  &::before {
+    width: var(--ornament-size);
+    height: var(--ornament-size);
+    inset-block-start: calc(0.5lh + var(--padding-block-start) - var(--ornament-size) / 2);
+    inset-inline-end: calc(0rem - var(--ornament-size) / sqrt(2) + 1px);
+    background-color: color("text-primary-muted");
+    rotate: 45deg;
+    position: absolute;
+    content: "";
+  }
+}
+
+.relation-content {
   padding-inline-start: 1rem;
+  column-gap: 1rem;
+  display: grid;
+  grid-template-columns: max-content 1fr;
 }
 
 .separator {
-  inset-block: 0rem;
+  inset-block-start: 1.5rem;
+  inset-block-end: 0rem;
   inset-inline-start: 0rem;
   border-inline-start: 1px solid color("border-gray-muted");
   position: absolute;

@@ -24,6 +24,9 @@ wordTypeSelect:
 wordList:
   kind:
     word: "語基"
+  information:
+    comparison: "比較"
+    relation: "関連"
 
 # page
 loadingPage:
