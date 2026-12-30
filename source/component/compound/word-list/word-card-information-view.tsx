@@ -1,8 +1,9 @@
 //
 
 import {Information} from "ogorasso";
-import {ReactElement} from "react";
+import {Fragment, ReactElement} from "react";
 import {Markdown} from "/source/component/atom/markdown";
+import {WordLink} from "/source/component/compound/word-link";
 import {create} from "/source/component/create";
 import {useTrans} from "/source/hook/translation";
 import {WordCardAnchor} from "./word-card-anchor";
@@ -24,7 +25,19 @@ export const WordCardInformationView = create(
     const {trans} = useTrans("wordList");
 
     return (
-      <WordCardItem title={(information.title === "類義比較") ? trans("information.comparison") : information.title} {...rest}>
+      <WordCardItem title={(information.kind !== "other") ? trans(`information.${information.kind}`) : ""} {...rest}>
+        {(information.kind === "comparison") && (
+          <div styleName="comparison">
+            {information.comparedWords.map((word, index) => (
+              <Fragment key={index}>
+                {(index > 0) && <span styleName="comparison-separator">or</span>}
+                <WordLink word={word}>
+                  {word.spelling}
+                </WordLink>
+              </Fragment>
+            ))}
+          </div>
+        )}
         <Markdown styleName="content" components={{a: WordCardAnchor}}>
           {convertText(information.text)}
         </Markdown>

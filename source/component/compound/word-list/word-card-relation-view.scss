@@ -19,15 +19,3 @@
 
 .content {
 }
-
-.link {
-  font-family: font-family("sans");
-  color: color("text-link");
-  text-decoration-color: color("text-link");
-  text-decoration: underline;
-  cursor: pointer;
-  &:hover {
-    color: color("text-link-hover");
-    text-decoration-color: color("text-link-hover");
-  }
-}

@@ -6,3 +6,11 @@
 .content {
   text-align: justify;
 }
+
+.comparison-separator {
+  margin-inline: 0.25rem;
+  font-size: 0.75rem;
+  font-family: font-family("special");
+  color: color("text-gray");
+  font-variant: small-caps;
+}

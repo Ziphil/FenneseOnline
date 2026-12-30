@@ -2,9 +2,9 @@
 
 import {Relation} from "ogorasso";
 import {Fragment, ReactElement} from "react";
+import {WordLink} from "/source/component/compound/word-link";
 import {create} from "/source/component/create";
 import {useTrans} from "/source/hook/translation";
-import {WordCardAnchor} from "./word-card-anchor";
 
 
 export const WordCardRelationView = create(
@@ -30,9 +30,9 @@ export const WordCardRelationView = create(
           {relations.map((relation, index) => (
             <Fragment key={index}>
               {(index > 0) && <span styleName="separator">, </span>}
-              <WordCardAnchor styleName="link" href={`/?kind=exact&number=${relation.word.number}`}>
+              <WordLink word={relation.word}>
                 {relation.word.spelling}
-              </WordCardAnchor>
+              </WordLink>
             </Fragment>
           ))}
         </dd>

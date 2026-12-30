@@ -32,11 +32,15 @@
 }
 
 .root a {
-  text-decoration-line: underline;
-  text-decoration-color: color("text-link");
+  text-decoration: underline;
   cursor: pointer;
+  transition: 0.1s color, 0.1s text-decoration-color;
+  &:not(:hover) {
+    text-decoration-color: alpha(color("text-link"), 0.5);
+  }
   &:hover {
     color: color("text-link");
+    text-decoration-color: alpha(color("text-link"), 0.5);
   }
 }
 

@@ -25,6 +25,10 @@ wordList:
   kind:
     word: "語基"
   information:
+    meaning: "語義"
+    usage: "語法"
+    etymology: "語源"
+    note: "備考"
     comparison: "比較"
     relation: "関連"
   pattern:

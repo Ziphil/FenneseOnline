@@ -2,6 +2,7 @@
 
 import {Word} from "ogorasso";
 import {Fragment, ReactElement} from "react";
+import {WordLink} from "/source/component/compound/word-link";
 import {create} from "/source/component/create";
 import {useTrans} from "/source/hook/translation";
 
@@ -66,7 +67,9 @@ export const WordCardAnatomyView = create(
               <Fragment key={index}>
                 {(index > 0) && <div styleName="list-plus">+</div>}
                 <div styleName="list-item" key={index}>
-                  <span styleName="spelling">{constituent.spelling}</span>
+                  <WordLink word={constituent} variant="subtle">
+                    {constituent.spelling}
+                  </WordLink>
                 </div>
               </Fragment>
             ))}
