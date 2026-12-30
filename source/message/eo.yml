@@ -30,7 +30,7 @@ wordTypeSelect:
 
 # page
 loadingPage:
-  message: "Ŝargante…"
+  message: "Ŝargante"
 
 errorPage:
   message: "Eraro okazis."

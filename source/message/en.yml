@@ -30,7 +30,7 @@ wordTypeSelect:
 
 # page
 loadingPage:
-  message: "Loading…"
+  message: "Loading"
 
 errorPage:
   message: "An error occurred."
