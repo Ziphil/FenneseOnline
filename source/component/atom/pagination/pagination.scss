@@ -1,0 +1,33 @@
+@charset "utf-8";
+
+@use "/source/component/function.scss" as *;
+
+
+.root {
+  color: color("text-gray");
+  display: flex;
+  align-items: center;
+}
+
+.leftmost,
+.rightmost,
+.center {
+  flex: 0 0 auto;
+}
+
+.left,
+.right {
+  display: flex;
+  align-items: center;
+  position: relative;
+  flex: 1 1 0rem;
+  z-index: 0;
+}
+
+.left {
+  justify-content: flex-end;
+}
+
+.right {
+  justify-content: flex-start;
+}

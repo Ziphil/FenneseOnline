@@ -2,6 +2,7 @@
 
 import {ExactWordParameter, NormalWordParameter, WORD_MODES, WORD_TYPES, WordMode, WordParameter, WordType} from "ogorasso";
 import {ReactElement, useCallback} from "react";
+import {Pagination} from "/source/component/atom/pagination";
 import {SearchWordForm} from "/source/component/compound/search-word-form";
 import {WordList} from "/source/component/compound/word-list";
 import {create} from "/source/component/create";
@@ -21,11 +22,16 @@ export const TopPage = create(
     const {transNumber} = useTrans("topPage");
 
     const [query, setQuery] = useSearchQuery({serializeQuery, deserializeQuery});
-    const [results, total] = useSearchWords(query.parameter, calcRange(query.page, 50));
+    const [results, total] = useSearchWords(query.parameter, calcRange(query.page, PAGE_SIZE));
 
     const handleParameterCommit = useCallback(function (parameter: WordParameter): void {
       setQuery({parameter, page: 0});
     }, [setQuery]);
+
+    const handlePageSet = useCallback(function (page: number): void {
+      setQuery({parameter: query.parameter, page});
+      window.scrollTo({top: 0});
+    }, [query.parameter, setQuery]);
 
     return (
       <div styleName="root">
@@ -33,12 +39,15 @@ export const TopPage = create(
         <div styleName="main">
           <WordList results={results}/>
         </div>
+        <Pagination styleName="pagination" page={query.page} maxPage={Math.max(Math.ceil(total / PAGE_SIZE) - 1, 0)} onSet={handlePageSet}/>
       </div>
     );
 
   }
 );
 
+
+const PAGE_SIZE = 50;
 
 function serializeQuery(query: WordQuery): Search {
   const search = new URLSearchParams();

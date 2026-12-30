@@ -1,0 +1,45 @@
+@charset "utf-8";
+
+@use "/source/component/function.scss" as *;
+
+
+.root {
+  padding-block: 0.25rem;
+  padding-inline: 0.5rem;
+  font-family: font-family("special");
+  border: 1px solid transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  cursor: pointer;
+  transition: 0.1s color, 0.1s border-color, 0.1s background-color;
+  &[data-numeric] {
+    min-width: 1.75rem;
+  }
+  &:not([data-numeric]) {
+    min-width: 1.75rem;
+    border-color: color("border-gray-muted");
+  }
+  &[data-current] {
+    color: color("text-primary");
+    border-color: color("border-primary-muted");
+    background-color: alpha(color("text-primary"), 0.0625);
+    cursor: default;
+  }
+  &:not([data-current]) {
+    color: color("text-gray");
+  }
+  &:hover:not(:disabled, [data-current]) {
+    background-color: color("surface-gray");
+  }
+  &:disabled {
+    cursor: default;
+    opacity: 0.5;
+  }
+  &:focus-visible {
+    outline: 2px solid alpha(color("text-primary"), 0.5);
+    outline-offset: 0px;
+    z-index: 1;
+  }
+}

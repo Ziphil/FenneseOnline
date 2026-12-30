@@ -8,6 +8,12 @@ common:
   dateUndefined: "?"
   numberUndefined: "?"
 
+# atom
+pagination:
+  previous: "Antaŭa paĝo"
+  next: "Sekva paĝo"
+  page: "Paĝo {number, number}"
+
 # compound
 wordModeSelect:
   label:

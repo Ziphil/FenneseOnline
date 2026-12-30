@@ -8,6 +8,12 @@ common:
   dateUndefined: "?"
   numberUndefined: "?"
 
+# atom
+pagination:
+  previous: "Previous page"
+  next: "Next page"
+  page: "Page {number, number}"
+
 # compound
 wordModeSelect:
   label:
