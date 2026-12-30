@@ -24,7 +24,7 @@
   &[data-current] {
     color: color("text-primary");
     border-color: color("border-primary-muted");
-    background-color: alpha(color("text-primary"), 0.0625);
+    background-color: color("surface-primary");
     cursor: default;
   }
   &:not([data-current]) {
