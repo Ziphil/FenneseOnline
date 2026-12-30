@@ -8,8 +8,11 @@
   padding-inline: 0.75rem;
   color: color("text");
   background-color: color("surface-control");
-  border: 1px solid color("border-control");
+  border: 1px solid;
   transition: 0.1s border-color;
+  &:not(:focus) {
+    border-color: color("border-control");
+  }
   &:focus {
     border-color: color("border-primary");
   }

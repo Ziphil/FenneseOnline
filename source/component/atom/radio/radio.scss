@@ -8,23 +8,34 @@
   height: 1rem;
   margin: 0rem;
   border-radius: 50%;
-  border: 1px solid color("border-control");
+  border: 1px solid;
   background-color: color("surface-control");
-  appearance: none;
+  background-image: radial-gradient(circle, var(--dot-color) 0% 35%, transparent calc(35% + 1px));
   display: inline-block;
-  flex: 0 0 auto;
+  appearance: none;
   cursor: pointer;
-  transition: 0.1s border-color, 0.1s background-image;
-  &:checked {
-    border-color: color("border-primary");
-    background-image: radial-gradient(circle, color("text-primary") 0% 35%, transparent calc(35% + 0.0625rem));
+  flex: 0 0 auto;
+  transition: 0.1s border-color, 0.1s --dot-color;
+  &:not(:checked) {
+    --dot-color: transparent;
+    border-color: color("border-control");
   }
-  &:focus-visible {
-    outline: 2px solid color("border-primary");
-    outline-offset: 1px;
+  &:checked {
+    --dot-color: #{color("text-primary")};
+    border-color: color("border-primary");
   }
   &:disabled {
     cursor: inherit;
     opacity: 0.5;
   }
+  &:focus-visible {
+    outline: 2px solid color("border-primary");
+    outline-offset: 1px;
+  }
+}
+
+@property --dot-color {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: transparent;
 }
