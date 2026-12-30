@@ -1,0 +1,41 @@
+@charset "utf-8";
+
+@use "/source/component/function.scss" as *;
+
+
+.root {
+  font-size: 0.875rem;
+  display: flex;
+  align-items: baseline;
+}
+
+.label {
+  margin-inline-end: calc(0.75rem - 0.125em);
+  font-size: 0.75rem;
+  letter-spacing: 0.125em;
+  color: color("text-gray");
+}
+
+.list {
+  display: flex;
+}
+
+.list-plus {
+  margin-inline: 0.25rem;
+  color: color("text-gray");
+}
+
+.radical-symbol {
+  margin-inline-end: 0.0625rem;
+}
+
+.radical-separator,
+.pattern-separator {
+  margin-inline: 0.0625rem;
+}
+
+.radical,
+.affix,
+.theme {
+  font-family: font-family("sans");
+}

@@ -21,7 +21,7 @@
   grid-template-rows: subgrid;
 }
 
-.main {
+.cover {
   padding-block-start: 2rem;
   padding-block-end: 2rem;
   padding-inline-start: 2rem;
@@ -80,8 +80,12 @@
   color: color("text-primary");
 }
 
+.anatomy {
+  margin-block-start: 0.375rem;
+}
+
 .content {
-  margin-block-start: 2rem;
+  margin-block-start: 1.5rem;
   row-gap: 1.25rem;
   display: grid;
   grid-template-columns: 2.75rem 1fr;

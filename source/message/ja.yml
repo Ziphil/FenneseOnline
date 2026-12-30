@@ -27,6 +27,18 @@ wordList:
   information:
     comparison: "比較"
     relation: "関連"
+  pattern:
+    ground: "G"
+    doubleMedial: "Dm"
+    doubleFinal: "Df"
+    doubleInitial: "Di"
+  anatomy:
+    simplex: "単純語形成"
+    compound: "複合語形成"
+    exceptional: "例外語形成"
+    preposition: "離辞形成"
+    particle: "離辞形成"
+    unknown: "不明"
 
 # page
 loadingPage:

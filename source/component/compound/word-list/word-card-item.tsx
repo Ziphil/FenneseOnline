@@ -18,9 +18,7 @@ export const WordCardItem = create(
 
     return (
       <section styleName="root" {...rest}>
-        <h4 styleName="title">
-          {title}
-        </h4>
+        <h4 styleName="title">{title}</h4>
         <div styleName="content">
           {children}
         </div>

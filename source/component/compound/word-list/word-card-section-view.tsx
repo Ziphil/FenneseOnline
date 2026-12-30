@@ -29,9 +29,10 @@ export const WordCardSectionView = create(
     const groupedRelations = useMemo(() => getGroupedRelations(section), [section]);
 
     return (
-      <article styleName="root" {...rest}>
+      <section styleName="root" {...rest}>
         <h3 styleName="label">{toLatinNumeral(index + 1)}</h3>
         <section styleName="equivalent">
+          <h4 styleName="equivalent-title" {...aria({hidden: true})}>{trans("section.equivalent")}</h4>
           {section.equivalents.map((equivalent, index) => !equivalent.hidden && (
             <WordCardEquivalentView key={index} equivalent={equivalent} index={index}/>
           ))}
@@ -49,7 +50,7 @@ export const WordCardSectionView = create(
           </WordCardItem>
         )}
         <div styleName="separator" {...aria({hidden: true})}/>
-      </article>
+      </section>
     );
 
   }
