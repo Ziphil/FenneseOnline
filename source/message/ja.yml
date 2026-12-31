@@ -87,7 +87,10 @@ wordList:
     exceptional: "例外語幹"
     preposition: "離辞語幹"
     particle: "離辞語幹"
-    unknown: "不明"
+    unknown: "例外語幹"
+  inflection: 
+    show: "活用表を見る"
+    hide: "活用表を隠す"
 
 # page
 loadingPage:

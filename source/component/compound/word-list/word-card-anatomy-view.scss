@@ -11,6 +11,12 @@
 .top {
   font-size: 0.875rem;
   display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.information {
+  display: flex;
   align-items: baseline;
 }
 
@@ -20,6 +26,21 @@
   letter-spacing: 0.125em;
   color: color("text-gray");
   flex: 0 0 auto;
+}
+
+.button {
+  cursor: pointer;
+  transition: 0.1s color;
+  &:not(:hover) {
+    color: color("text-secondary-muted");
+  }
+  &:hover {
+    color: color("text-secondary-muted-hover");
+  }
+  &:focus-visible {
+    outline: 2px solid color("ring");
+    outline-offset: 0px;
+  }
 }
 
 .list {
