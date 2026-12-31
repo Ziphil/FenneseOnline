@@ -10,21 +10,21 @@
   transition: 0.1s color, 0.1s text-decoration-color;
   &[data-variant="normal"] {
     &:not(:hover) {
-      color: color("text-link");
-      text-decoration-color: alpha(color("text-link"), 0.5);
+      color: color("text-secondary");
+      text-decoration-color: alpha(color("text-secondary"), 0.5);
     }
     &:hover {
-      color: color("text-link-hover");
-      text-decoration-color: alpha(color("text-link-hover"), 0.5);
+      color: color("text-secondary-hover");
+      text-decoration-color: alpha(color("text-secondary-hover"), 0.5);
     }
   }
   &[data-variant="subtle"] {
     &:not(:hover) {
-      text-decoration-color: alpha(color("text-link"), 0.5);
+      text-decoration-color: alpha(color("text-secondary"), 0.5);
     }
     &:hover {
-      color: color("text-link");
-      text-decoration-color: alpha(color("text-link"), 0.5);
+      color: color("text-secondary");
+      text-decoration-color: alpha(color("text-secondary"), 0.5);
     }
   }
   &:focus-visible {
