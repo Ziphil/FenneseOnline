@@ -22,7 +22,7 @@ export const InflectionViewVerbantView = create(
 
     const [shownCategory, setShownCategory] = useState<(typeof SELECT_CATEGORIES)[number]>("base");
     const [shownVoice, setShownVoice] = useState<(typeof SELECT_VOICES)[number]>("active");
-    const [shownDefiniteness, setShowDefiniteness] = useState<(typeof SELECT_DEFINITENESS)[number]>("definite");
+    const [shownDefiniteness, setShowDefiniteness] = useState<(typeof SELECT_DEFINITENESSES)[number]>("indefinite");
 
     return (
       <Fragment>
@@ -48,7 +48,7 @@ export const InflectionViewVerbantView = create(
               <dt styleName="select-label">{trans("definiteness.label")}</dt>
               <dd>
                 <SegmentGroup value={shownDefiniteness} onSet={setShowDefiniteness}>
-                  {SELECT_DEFINITENESS.map((definiteness) => (
+                  {SELECT_DEFINITENESSES.map((definiteness) => (
                     <Segment value={definiteness} key={definiteness}>{trans(`definiteness.${definiteness}`)}</Segment>
                   ))}
                 </SegmentGroup>
@@ -62,7 +62,7 @@ export const InflectionViewVerbantView = create(
               <div styleName="page" key={`${category}-${voice}`} {...data({shown: category === shownCategory && voice === shownVoice})}>
                 <InflectionViewVerbantTable anatomy={anatomy} baseInflection={{sort: "verbant", category: "base", voice}}/>
               </div>
-            ) : SELECT_DEFINITENESS.map((definiteness) => (
+            ) : SELECT_DEFINITENESSES.map((definiteness) => (
               <div styleName="page" key={`${category}-${voice}-${definiteness}`} {...data({shown: category === shownCategory && voice === shownVoice && definiteness === shownDefiniteness})}>
                 <InflectionViewSubstantTable anatomy={anatomy} baseInflection={{sort: "verbant", category, voice, definiteness}}/>
               </div>
@@ -78,4 +78,4 @@ export const InflectionViewVerbantView = create(
 
 const SELECT_CATEGORIES = ["base", "noun", "adjective"] as const;
 const SELECT_VOICES = ["active", "passive"] as const;
-const SELECT_DEFINITENESS = ["definite", "indefinite"] as const;
+const SELECT_DEFINITENESSES = ["indefinite", "definite"] as const;

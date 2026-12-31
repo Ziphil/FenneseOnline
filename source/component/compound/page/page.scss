@@ -3,8 +3,52 @@
 @use "/source/component/function.scss" as *;
 
 
-.root {
-  padding-block: 64rpx;
+.header {
+  padding-block: 8rpx;
+  inset-block-start: 0rpx;
+  background-color: color("surface-header");
+  border-block-end: 1px solid color("border-card");
+  backdrop-filter: blur(8rpx);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  z-index: 10;
+  @include device("desktop") {
+    padding-inline: 48rpx;
+  }
+  @include device("mobile") {
+    padding-inline: 16rpx;
+  }
+}
+
+.header-left {
+  column-gap: 12rpx;
+  color: color("text-primary");
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  &:focus-visible {
+    outline: 2px solid color("ring");
+    outline-offset: 0px;
+  }
+}
+
+.logo {
+  height: 32rpx;
+}
+
+.title {
+  font-size: 24rpx;
+  font-weight: 600;
+  font-family: font-family("special");
+  letter-spacing: 0.075em;
+  text-transform: uppercase;
+}
+
+.main {
+  padding-block-start: 64rpx;
+  padding-block-end: 96rpx;
   @include device("desktop") {
     padding-inline: 48rpx;
   }

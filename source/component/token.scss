@@ -12,6 +12,7 @@
   --fo-color-surface-dark: #{hsla(25deg 10% 5% / 0.125)};
   --fo-color-surface-solid: #{hsla(240deg 10% 5% / 0.25)};
   --fo-color-surface-control: #{hsla(240deg 10% 5% / 0.25)};
+  --fo-color-surface-header: #{hsla(240deg 10% 5% / 0.5)};
   --fo-color-surface-primary: #{alpha(color("text-primary"), 0.0625)};
   --fo-color-surface-secondary: #{alpha(color("text-secondary"), 0.0625)};
   --fo-color-surface-gray: #{alpha(color("text-gray"), 0.0625)};

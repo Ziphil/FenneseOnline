@@ -8,7 +8,6 @@ import {WordList} from "/source/component/compound/word-list";
 import {create} from "/source/component/create";
 import {useSearchWords} from "/source/hook/dictionary";
 import {Search, useSearchQuery} from "/source/hook/search";
-import {useTrans} from "/source/hook/translation";
 import {DEFAULT_WORD_IGNORE_OPTIONS} from "/source/module/word-parameter";
 import {calcRange} from "/source/util/misc";
 
@@ -18,8 +17,6 @@ export const TopPage = create(
   function ({
   }: {
   }): ReactElement {
-
-    const {transNumber} = useTrans("topPage");
 
     const [query, setQuery] = useSearchQuery({serializeQuery, deserializeQuery});
     const [results, total] = useSearchWords(query.parameter, calcRange(query.page, PAGE_SIZE));
