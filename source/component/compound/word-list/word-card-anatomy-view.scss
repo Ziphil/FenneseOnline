@@ -4,6 +4,11 @@
 
 
 .root {
+  display: flex;
+  flex-direction: column;
+}
+
+.top {
   font-size: 0.875rem;
   display: flex;
   align-items: baseline;
@@ -53,4 +58,10 @@
 .theme,
 .spelling {
   font-family: font-family("sans");
+}
+
+.table {
+  padding-block-start: 1.5rem;
+  padding-block-end: 1.5rem;
+  border-block-end: 2px solid color("border-primary-muted");
 }

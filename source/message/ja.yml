@@ -15,6 +15,23 @@ pagination:
   page: "ページ {number, number}"
 
 # compound
+inflectionView:
+  definiteness:
+    indefinite: "不定"
+    definite: "定"
+  phoricity:
+    verbophoric: "連用"
+    substophoric: "連体"
+  gender:
+    water: "水類"
+    fire: "火類"
+  case:
+    nominative: "主格"
+    accusative: "対格"
+    dative: "与格"
+    ablative: "奪格"
+    instrumental: "具格"
+    locative: "処格"
 wordModeSelect:
   label:
     spelling: "単語"
