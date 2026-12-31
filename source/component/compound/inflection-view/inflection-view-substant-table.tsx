@@ -22,7 +22,7 @@ export const InflectionViewSubstantTable = create(
       <Fragment>
         {(["indefinite", "definite"] as const).map((definiteness) => (
           <table styleName="table" key={definiteness}>
-            <caption styleName="corner-label">
+            <caption styleName="side-label">
               {trans(`definiteness.${definiteness}`)}
             </caption>
             <thead>
@@ -46,7 +46,7 @@ export const InflectionViewSubstantTable = create(
             <tbody>
               {TABLE_CASES.map((caze) => (
                 <tr key={caze}>
-                  <th styleName="label">{trans(`case.${caze}`)}</th>
+                  <th styleName="side-label">{trans(`case.${caze}`)}</th>
                   {TABLE_PHORICITIES.map((phoricity) => (
                     TABLE_GENDERS.map((gender) => (
                       <td styleName="form" key={`${phoricity}-${gender}`}>

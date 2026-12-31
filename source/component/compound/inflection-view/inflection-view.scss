@@ -7,7 +7,7 @@
 }
 
 .column {
-  row-gap: 1rem;
+  row-gap: 1.5rem;
   display: flex;
   flex-direction: column;
 }
@@ -36,9 +36,12 @@
 
 .header {
   &:nth-child(1) {
+    padding-block-start: 0.125rem;
     grid-row: 1;
   }
   &:nth-child(2) {
+    padding-block-end: 0.125rem;
+    border-block-end: 1px solid color("border-gray-muted");
     grid-row: 2;
   }
 }
@@ -59,11 +62,14 @@
   }
 }
 
-.corner-label {
+.side-label {
+  padding-inline: 1rem;
   font-size: 0.75rem;
   letter-spacing: 0.125em;
   color: color("text-gray");
+  border-inline-end: 1px solid color("border-gray-muted");
   display: flex;
+  align-self: stretch;
   align-items: center;
   justify-content: center;
 }
