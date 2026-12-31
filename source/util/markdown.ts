@@ -23,21 +23,6 @@ export function remarkCustomFont(): (tree: Root) => void {
   return plugin;
 }
 
-/** 文末の空白による強制改行を、通常の改行として扱います。
- * バックスラッシュによる強制改行はそのまま残します。*/
-export function remarkIgnoreSpaceBreak(): (tree: Root, file: VFile) => void {
-  const plugin = function (tree: Root, file: VFile): void {
-    const source = String(file.value);
-    visit(tree, "break", (node, index, parent) => {
-      const offset = node.position?.start.offset;
-      if (parent !== undefined && index !== undefined && offset !== undefined && source.charAt(offset) !== "\\") {
-        parent.children.splice(index, 1, {type: "text", value: "\n"});
-      }
-    });
-  };
-  return plugin;
-}
-
 function wrapCustomSpan(children: Array<RootContent>): Array<RootContent> {
   const headChildren = [] as Array<RootContent>;
   let inside = false;
@@ -107,6 +92,21 @@ function wrapCustomSpan(children: Array<RootContent>): Array<RootContent> {
     capturedContents = [];
   }
   return headChildren;
+}
+
+/** 文末の空白による強制改行を、通常の改行として扱います。
+ * バックスラッシュによる強制改行はそのまま残します。*/
+export function remarkIgnoreSpaceBreak(): (tree: Root, file: VFile) => void {
+  const plugin = function (tree: Root, file: VFile): void {
+    const source = String(file.value);
+    visit(tree, "break", (node, index, parent) => {
+      const offset = node.position?.start.offset;
+      if (parent !== undefined && index !== undefined && offset !== undefined && source.charAt(offset) !== "\\") {
+        parent.children.splice(index, 1, {type: "text", value: "\n"});
+      }
+    });
+  };
+  return plugin;
 }
 
 function isParent(node: Node): node is Parent {
