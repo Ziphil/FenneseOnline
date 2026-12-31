@@ -1,6 +1,6 @@
 //
 
-import {Anatomy} from "ogorasso";
+import {Anatomy, Definiteness} from "ogorasso";
 import {Fragment, ReactElement, useState} from "react";
 import {Segment, SegmentGroup} from "/source/component/atom/segment-group";
 import {create} from "/source/component/create";
@@ -23,6 +23,7 @@ export const InflectionViewVerbantView = create(
     const {trans} = useTrans("inflectionView");
 
     const [category, setCategory] = useState<"base" | "noun" | "adjective">("base");
+    const [definiteness, setDefiniteness] = useState<Definiteness>("definite");
 
     return (
       <Fragment>
@@ -38,12 +39,12 @@ export const InflectionViewVerbantView = create(
             <InflectionViewVerbantTable anatomy={anatomy} baseInflection={{sort: "verbant", category: "base"}}/>
           </div>
           <div styleName="page" {...data({shown: category === "noun"})}>
-            <InflectionViewSubstantTable anatomy={anatomy} baseInflection={{sort: "verbant", category: "noun", voice: "active"}}/>
-            <InflectionViewSubstantTable anatomy={anatomy} baseInflection={{sort: "verbant", category: "noun", voice: "passive"}}/>
+            <InflectionViewSubstantTable anatomy={anatomy} baseInflection={{sort: "verbant", category: "noun", voice: "active", definiteness}}/>
+            <InflectionViewSubstantTable anatomy={anatomy} baseInflection={{sort: "verbant", category: "noun", voice: "passive", definiteness}}/>
           </div>
           <div styleName="page" {...data({shown: category === "adjective"})}>
-            <InflectionViewSubstantTable anatomy={anatomy} baseInflection={{sort: "verbant", category: "adjective", voice: "active"}}/>
-            <InflectionViewSubstantTable anatomy={anatomy} baseInflection={{sort: "verbant", category: "adjective", voice: "passive"}}/>
+            <InflectionViewSubstantTable anatomy={anatomy} baseInflection={{sort: "verbant", category: "adjective", voice: "active", definiteness}}/>
+            <InflectionViewSubstantTable anatomy={anatomy} baseInflection={{sort: "verbant", category: "adjective", voice: "passive", definiteness}}/>
           </div>
         </div>
       </Fragment>

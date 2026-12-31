@@ -1,6 +1,6 @@
 //
 
-import {Anatomy} from "ogorasso";
+import {Anatomy, Definiteness} from "ogorasso";
 import {Fragment, ReactElement, useState} from "react";
 import {Segment, SegmentGroup} from "/source/component/atom/segment-group";
 import {create} from "/source/component/create";
@@ -22,6 +22,7 @@ export const InflectionViewSubstantView = create(
     const {trans} = useTrans("inflectionView");
 
     const [category, setCategory] = useState<"base" | "adjective">("base");
+    const [definiteness, setDefiniteness] = useState<Definiteness>("definite");
 
     return (
       <Fragment>
@@ -33,10 +34,10 @@ export const InflectionViewSubstantView = create(
         </div>
         <div styleName="page-list">
           <div styleName="page" {...data({shown: category === "base"})}>
-            <InflectionViewSubstantTable anatomy={anatomy} baseInflection={{sort: "substant", category: "base"}}/>
+            <InflectionViewSubstantTable anatomy={anatomy} baseInflection={{sort: "substant", category: "base", definiteness}}/>
           </div>
           <div styleName="page" {...data({shown: category === "adjective"})}>
-            <InflectionViewSubstantTable anatomy={anatomy} baseInflection={{sort: "substant", category: "adjective"}}/>
+            <InflectionViewSubstantTable anatomy={anatomy} baseInflection={{sort: "substant", category: "adjective", definiteness}}/>
           </div>
         </div>
       </Fragment>

@@ -1,7 +1,7 @@
 //
 
-import {Anatomy, Voice, getForm} from "ogorasso";
-import {Fragment, ReactElement} from "react";
+import {Anatomy, Definiteness, Voice, getForm} from "ogorasso";
+import {ReactElement} from "react";
 import {create} from "/source/component/create";
 import {useTrans} from "/source/hook/translation";
 
@@ -13,61 +13,52 @@ export const InflectionViewSubstantTable = create(
     baseInflection
   }: {
     anatomy: Anatomy,
-    baseInflection: {sort: "substant", category: "base"} | {sort: "substant", category: "adjective"} | {sort: "verbant", category: "noun" | "adjective", voice: Voice}
+    baseInflection: {sort: "substant", category: "base", definiteness: Definiteness} | {sort: "substant", category: "adjective", definiteness: Definiteness} | {sort: "verbant", category: "noun" | "adjective", voice: Voice, definiteness: Definiteness}
   }): ReactElement {
 
     const {trans} = useTrans("inflectionView");
 
     return (
-      <Fragment>
-        {TABLE_DEFINITENESS.map((definiteness) => (
-          <table styleName="table" key={definiteness}>
-            <caption styleName="side-label">
-              {("voice" in baseInflection) && <>{trans(`voice.${baseInflection.voice}`)}<br/></>}
-              {trans(`definiteness.${definiteness}`)}
-            </caption>
-            <thead>
-              <tr styleName="header">
-                <td/>
-                {TABLE_PHORICITIES.map((phoricity) => (
-                  <th styleName="label" colSpan={2} key={phoricity}>
-                    {trans(`phoricity.${phoricity}`)}
-                  </th>
-                ))}
-              </tr>
-              <tr styleName="header">
-                <td/>
-                {TABLE_PHORICITIES.map((phoricity) => TABLE_GENDERS.map((gender) => (
-                  <th styleName="label" key={gender}>
-                    {trans(`gender.${gender}`)}
-                  </th>
-                )))}
-              </tr>
-            </thead>
-            <tbody>
-              {TABLE_CASES.map((caze) => (
-                <tr key={caze}>
-                  <th styleName="side-label">{trans(`case.${caze}`)}</th>
-                  {TABLE_PHORICITIES.map((phoricity) => (
-                    TABLE_GENDERS.map((gender) => (
-                      <td styleName="form" key={`${phoricity}-${gender}`}>
-                        {getForm(anatomy, {...baseInflection, phoricity, gender, case: caze, definiteness})}
-                      </td>
-                    ))
-                  ))}
-                </tr>
+      <table styleName="table">
+        <thead>
+          <tr styleName="header">
+            <td styleName="corner"/>
+            {TABLE_PHORICITIES.map((phoricity) => (
+              <th styleName="label" colSpan={2} key={phoricity}>
+                {trans(`phoricity.${phoricity}`)}
+              </th>
+            ))}
+          </tr>
+          <tr styleName="header">
+            <td styleName="corner"/>
+            {TABLE_PHORICITIES.map((phoricity) => TABLE_GENDERS.map((gender) => (
+              <th styleName="label" key={gender}>
+                {trans(`gender.${gender}`)}
+              </th>
+            )))}
+          </tr>
+        </thead>
+        <tbody>
+          {TABLE_CASES.map((caze) => (
+            <tr key={caze}>
+              <th styleName="side-label">{trans(`case.${caze}`)}</th>
+              {TABLE_PHORICITIES.map((phoricity) => (
+                TABLE_GENDERS.map((gender) => (
+                  <td styleName="form" key={`${phoricity}-${gender}`}>
+                    {getForm(anatomy, {...baseInflection, phoricity, gender, case: caze})}
+                  </td>
+                ))
               ))}
-            </tbody>
-          </table>
-        ))}
-      </Fragment>
+            </tr>
+          ))}
+        </tbody>
+      </table>
     );
 
   }
 );
 
 
-const TABLE_DEFINITENESS = ["indefinite", "definite"] as const;
 const TABLE_CASES = ["nominative", "accusative", "dative", "ablative", "instrumental", "locative"] as const;
 const TABLE_PHORICITIES = ["verbophoric", "substophoric"] as const;
 const TABLE_GENDERS = ["water", "fire"] as const;

@@ -53,10 +53,7 @@
   grid-template-columns: max-content repeat(4, 1fr);
 }
 
-.table thead {
-  display: contents;
-}
-
+.table thead,
 .table tbody {
   display: contents;
 }
@@ -68,29 +65,26 @@
   align-items: center;
 }
 
-.header {
-  &:nth-child(1) {
-    padding-block-start: 2rpx;
-    grid-row: 1;
-  }
-  &:nth-child(2) {
-    padding-block-end: 2rpx;
-    border-block-end: 1px solid color("border-gray-muted");
-    grid-row: 2;
-  }
+.table tr :is(th, td):first-child {
+  border-inline-end: 1px solid color("border-gray-muted");
+  align-self: stretch;
 }
 
-.table caption {
-  grid-column: 1 / span 1;
-  grid-row: 1 / span 2;
+.table thead tr:last-child :is(th, td) {
+  border-block-end: 1px solid color("border-gray-muted");
+}
+
+.table :is(thead, tbody) tr:first-child :is(th, td) {
+  padding-block-start: 2rpx;
+}
+
+.table :is(thead, tbody) tr:last-child :is(th, td) {
+  padding-block-end: 2rpx;
 }
 
 .table th,
 .table td {
   text-align: center;
-  &[rowspan="2"] {
-    grid-row: span 2;
-  }
   &[colspan="2"] {
     grid-column: span 2;
   }
@@ -101,7 +95,6 @@
   font-size: 12rpx;
   letter-spacing: 0.125em;
   color: color("text-gray");
-  border-inline-end: 1px solid color("border-gray-muted");
   display: flex;
   align-items: center;
   justify-content: center;

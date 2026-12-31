@@ -22,12 +22,9 @@ export const InflectionViewVerbantTable = create(
       <Fragment>
         {TABLE_VOICES.map((voice) => (
           <table styleName="table" key={voice}>
-            <caption styleName="side-label">
-              {trans(`voice.${voice}`)}
-            </caption>
             <thead>
               <tr styleName="header">
-                <td/>
+                <td styleName="corner"/>
                 {TABLE_TENSES.map((tense) => (
                   <th styleName="label" colSpan={2} key={tense}>
                     {trans(`tense.${tense}`)}
@@ -35,7 +32,7 @@ export const InflectionViewVerbantTable = create(
                 ))}
               </tr>
               <tr styleName="header">
-                <td/>
+                <td styleName="corner"/>
                 {TABLE_TENSES.map((tense) => TABLE_GENDERS.map((gender) => (
                   <th styleName="label" key={gender}>
                     {trans(`gender.${gender}`)}
