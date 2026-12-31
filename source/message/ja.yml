@@ -89,8 +89,8 @@ wordList:
     particle: "離辞語幹"
     unknown: "例外語幹"
   inflection: 
-    show: "活用表を見る"
-    hide: "活用表を隠す"
+    show: "屈折表を見る"
+    hide: "屈折表を隠す"
 
 # page
 loadingPage:
