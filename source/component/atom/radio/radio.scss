@@ -18,7 +18,7 @@
   transition: 0.1s border-color, 0.1s --dot-color;
   &:not(:checked) {
     --dot-color: transparent;
-    border-color: color("border-control");
+    border-color: color("border-gray-muted");
   }
   &:checked {
     --dot-color: #{color("text-primary")};
@@ -29,7 +29,7 @@
     opacity: 0.5;
   }
   &:focus-visible {
-    outline: 2px solid alpha(color("text-primary"), 0.5);
+    outline: 2px solid color("ring");
     outline-offset: 0px;
   }
 }

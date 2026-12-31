@@ -11,7 +11,7 @@
   border: 1px solid;
   transition: 0.1s border-color;
   &:not(:focus) {
-    border-color: color("border-control");
+    border-color: color("border-gray-muted");
   }
   &:focus {
     border-color: color("border-primary");

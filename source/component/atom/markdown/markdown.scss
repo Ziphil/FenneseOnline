@@ -45,7 +45,7 @@
     text-decoration-color: alpha(color("text-link"), 0.5);
   }
   &:focus-visible {
-    outline: 2px solid alpha(color("text-link"), 0.5);
+    outline: 2px solid color("ring");
     outline-offset: 0px;
   }
 }

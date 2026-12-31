@@ -7,7 +7,7 @@
   display: grid;
   grid-template-rows: max-content max-content;
   border: 1px solid color("border-card");
-  box-shadow: 0rem 0rem 2rem 0rem alpha(color("text-primary"), 0.0625);
+  box-shadow: 0rem 0rem 2rem 0rem color("shadow-card");
   @include device("desktop") {
     grid-template-columns: 5rem 1fr;
   }
