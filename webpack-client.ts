@@ -1,6 +1,7 @@
 //
 
 import HtmlWebpackPlugin from "html-webpack-plugin";
+import MinimizerPlugin from "minimizer-webpack-plugin";
 import {fromEnv, fromFile, injectEnv} from "multi-env-injector";
 import path from "path";
 import {pathToFileURL} from "url";
@@ -99,6 +100,9 @@ const config = {
       "react": path.resolve(__dirname, "node_modules/react"),
       "react-dom": path.resolve(__dirname, "node_modules/react-dom")
     }
+  },
+  optimization: {
+    minimizer: [new MinimizerPlugin({minify: MinimizerPlugin.terserMinify})]
   },
   devServer: {
     port: 3000,
