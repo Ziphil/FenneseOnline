@@ -31,9 +31,9 @@
   --fo-color-border-card: #{alpha(color("text"), 0.125)};
   --fo-color-border-control: #{alpha(color("text"), 0.25)};
   // フォント
-  --fo-font-family-main: "Noto Serif", "Times New Roman", "源ノ明朝", "Yu Mincho", "YuMincho";
-  --fo-font-family-sans: "Noto Sans", "Arial", "源ノ角ゴシック", "Yu Gothic Medium", "Yu Gothic";
-  --fo-font-family-special: "Ysabeau", "Noto Sans", "Arial";
+  --fo-font-family-main: "Noto Serif", "Times New Roman", "源ノ明朝", "Yu Mincho", "YuMincho", serif;
+  --fo-font-family-sans: "Noto Sans", "Arial", "源ノ角ゴシック", "Yu Gothic Medium", "Yu Gothic", sans-serif;
+  --fo-font-family-special: "Ysabeau", "Noto Sans", "Arial", sans-serif;
   // 行間
   --fo-line-height-normal: 1.875;
   --fo-line-height-narrow: 1.75;  // 1.25rem
