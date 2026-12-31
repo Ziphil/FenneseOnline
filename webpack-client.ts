@@ -47,7 +47,7 @@ const config = {
           },
           {
             loader: "css-loader",
-            options: {modules: {localIdentName: "[name]_[local]_[hash:base64:5]"}, url: false}
+            options: {modules: {localIdentName: "[name]_[local]_[hash:base64:5]"}, url: {filter: (url: string) => url.startsWith("/source/")}}
           },
           {
             loader: "sass-loader",
@@ -70,6 +70,11 @@ const config = {
             loader: "yaml-flat-loader"
           }
         ]
+      },
+      {
+        test: /\.woff2$/,
+        type: "asset/resource",
+        generator: {filename: "font/[name]-[contenthash:8][ext]"}
       },
       {
         test: /\.css$/,
