@@ -19,18 +19,18 @@ export const InflectionViewSubstantTable = create(
     const {trans} = useTrans("inflectionView");
 
     return (
-      <table styleName="table">
+      <table styleName="root">
         <thead>
-          <tr styleName="header">
-            <td styleName="corner"/>
+          <tr>
+            <td/>
             {TABLE_PHORICITIES.map((phoricity) => (
               <th styleName="label" colSpan={2} key={phoricity}>
                 {trans(`phoricity.${phoricity}`)}
               </th>
             ))}
           </tr>
-          <tr styleName="header">
-            <td styleName="corner"/>
+          <tr>
+            <td/>
             {TABLE_PHORICITIES.map((phoricity) => TABLE_GENDERS.map((gender) => (
               <th styleName="label" key={gender}>
                 {trans(`gender.${gender}`)}

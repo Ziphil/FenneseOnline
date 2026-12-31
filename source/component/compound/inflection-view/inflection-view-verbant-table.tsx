@@ -19,18 +19,18 @@ export const InflectionViewVerbantTable = create(
     const {trans} = useTrans("inflectionView");
 
     return (
-      <table styleName="table">
+      <table styleName="root">
         <thead>
-          <tr styleName="header">
-            <td styleName="corner"/>
+          <tr>
+            <td/>
             {TABLE_TENSES.map((tense) => (
               <th styleName="label" colSpan={2} key={tense}>
                 {trans(`tense.${tense}`)}
               </th>
             ))}
           </tr>
-          <tr styleName="header">
-            <td styleName="corner"/>
+          <tr>
+            <td/>
             {TABLE_TENSES.map((tense) => TABLE_GENDERS.map((gender) => (
               <th styleName="label" key={gender}>
                 {trans(`gender.${gender}`)}

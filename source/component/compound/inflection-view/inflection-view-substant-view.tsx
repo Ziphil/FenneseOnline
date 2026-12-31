@@ -26,7 +26,7 @@ export const InflectionViewSubstantView = create(
       <Fragment>
         <dl styleName="select-table">
           <dt styleName="select-label">{trans("substantCategory.label")}</dt>
-          <dd styleName="select-value">
+          <dd>
             <SegmentGroup value={shownCategory} onSet={setShownCategory}>
               {SELECT_CATEGORIES.map((category) => (
                 <Segment value={category} key={category}>{trans(`substantCategory.${category}`)}</Segment>
@@ -34,7 +34,7 @@ export const InflectionViewSubstantView = create(
             </SegmentGroup>
           </dd>
           <dt styleName="select-label">{trans("definiteness.label")}</dt>
-          <dd styleName="select-value">
+          <dd>
             <SegmentGroup value={shownDefiniteness} onSet={setShowDefiniteness}>
               {SELECT_DEFINITENESS.map((definiteness) => (
                 <Segment value={definiteness} key={definiteness}>{trans(`definiteness.${definiteness}`)}</Segment>

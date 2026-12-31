@@ -3,44 +3,44 @@
 @use "/source/component/function.scss" as *;
 
 
-.table {
+.root {
   border-block-start: 1px solid color("border-gray-muted");
   border-block-end: 1px solid color("border-gray-muted");
   display: grid;
   grid-template-columns: 6rem repeat(4, 1fr);
 }
 
-.table thead,
-.table tbody {
+.root thead,
+.root tbody {
   display: contents;
 }
 
-.table tr {
+.root tr {
   display: grid;
   grid-template-columns: subgrid;
   grid-column: 1 / -1;
   align-items: center;
 }
 
-.table tr :is(th, td):first-child {
+.root tr :is(th, td):first-child {
   border-inline-end: 1px solid color("border-gray-muted");
   align-self: stretch;
 }
 
-.table thead tr:last-child :is(th, td) {
+.root thead tr:last-child :is(th, td) {
   border-block-end: 1px solid color("border-gray-muted");
 }
 
-.table :is(thead, tbody) tr:first-child :is(th, td) {
+.root :is(thead, tbody) tr:first-child :is(th, td) {
   padding-block-start: 2rpx;
 }
 
-.table :is(thead, tbody) tr:last-child :is(th, td) {
+.root :is(thead, tbody) tr:last-child :is(th, td) {
   padding-block-end: 2rpx;
 }
 
-.table th,
-.table td {
+.root th,
+.root td {
   text-align: center;
   &[colspan="2"] {
     grid-column: span 2;

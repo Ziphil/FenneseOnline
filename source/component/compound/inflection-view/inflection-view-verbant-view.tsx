@@ -28,7 +28,7 @@ export const InflectionViewVerbantView = create(
       <Fragment>
         <dl styleName="select-table">
           <dt styleName="select-label">{trans("varbantCategory.label")}</dt>
-          <dd styleName="select-value">
+          <dd>
             <SegmentGroup value={shownCategory} onSet={setShownCategory}>
               {SELECT_CATEGORIES.map((category) => (
                 <Segment value={category} key={category}>{trans(`varbantCategory.${category}`)}</Segment>
@@ -36,7 +36,7 @@ export const InflectionViewVerbantView = create(
             </SegmentGroup>
           </dd>
           <dt styleName="select-label">{trans("voice.label")}</dt>
-          <dd styleName="select-value">
+          <dd>
             <SegmentGroup value={shownVoice} onSet={setShownVoice}>
               {SELECT_VOICES.map((voice) => (
                 <Segment value={voice} key={voice}>{trans(`voice.${voice}`)}</Segment>
@@ -46,7 +46,7 @@ export const InflectionViewVerbantView = create(
           {(shownCategory !== "base") && (
             <>
               <dt styleName="select-label">{trans("definiteness.label")}</dt>
-              <dd styleName="select-value">
+              <dd>
                 <SegmentGroup value={shownDefiniteness} onSet={setShowDefiniteness}>
                   {SELECT_DEFINITENESS.map((definiteness) => (
                     <Segment value={definiteness} key={definiteness}>{trans(`definiteness.${definiteness}`)}</Segment>
