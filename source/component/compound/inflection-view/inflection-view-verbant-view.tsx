@@ -5,7 +5,7 @@ import {Fragment, ReactElement, useState} from "react";
 import {Segment, SegmentGroup} from "/source/component/atom/segment-group";
 import {create} from "/source/component/create";
 import {useTrans} from "/source/hook/translation";
-import {aria, data} from "/source/module/data";
+import {data} from "/source/module/data";
 import {InflectionViewSubstantTable} from "./inflection-view-substant-table";
 import {InflectionViewVerbantTable} from "./inflection-view-verbant-table";
 
@@ -26,7 +26,7 @@ export const InflectionViewVerbantView = create(
 
     return (
       <Fragment>
-        <div styleName="select" {...aria({hidden: true})}>
+        <div styleName="select">
           <SegmentGroup value={category} onSet={setCategory}>
             <Segment value="base">{trans("varbantCategory.base")}</Segment>
             <Segment value="noun">{trans("varbantCategory.noun")}</Segment>

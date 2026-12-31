@@ -7,30 +7,32 @@
 }
 
 .select {
+  margin-block: 1.5rem;
   padding-inline: 1.5rem;
 }
 
 .page-list {
-  margin-block-start: 1.5rem;
-  padding-inline: 1.5rem;
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0rem, 1fr);
   grid-template-rows: max-content;
 }
 
 .page {
+  padding-inline: 1.5rem;
+  padding-block-end: 1.5rem;
   row-gap: 1.5rem;
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: minmax(max-content, 1fr);
   grid-row: 1 / -1;
   grid-column: 1 / -1;
+  overflow-x: auto;
+  scrollbar-width: thin;
   &[data-shown] {
     opacity: 1;
-    pointer-events: auto;
   }
   &:not([data-shown]) {
+    visibility: hidden;
     opacity: 0;
-    pointer-events: none;
   }
 }
 
@@ -106,4 +108,5 @@
 .form {
   padding-inline: 0.75rem;
   font-family: font-family("sans");
+  white-space: nowrap;
 }

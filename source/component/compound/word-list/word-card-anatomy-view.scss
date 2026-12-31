@@ -98,6 +98,7 @@
 }
 
 .table-pane {
-  padding-block: 1.5rem;
   background-color: color("surface-card-dark");
+  display: flex;
+  flex-direction: column;
 }
