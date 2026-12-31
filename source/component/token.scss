@@ -9,7 +9,8 @@
   --fo-color-background-dark: #{hsl(240deg 6% 17%)};
   --fo-color-background-ornament: #{alpha(hsl(25deg 35% 65%), 0.025)};
   --fo-color-surface-card: #{hsl(25deg 10% 15% / 0.25)};
-  --fo-color-surface-card-dark: #{hsla(240deg 10% 5% / 0.25)};
+  --fo-color-surface-dark: #{hsla(25deg 10% 5% / 0.125)};
+  --fo-color-surface-solid: #{hsla(240deg 10% 5% / 0.25)};
   --fo-color-surface-control: #{hsla(240deg 10% 5% / 0.25)};
   --fo-color-surface-primary: #{alpha(color("text-primary"), 0.0625)};
   --fo-color-surface-secondary: #{alpha(color("text-secondary"), 0.0625)};
