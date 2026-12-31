@@ -7,7 +7,7 @@ import remarkSupsub from "remark-supersub";
 import type {Pluggable} from "unified";
 import {create} from "/source/component/create";
 import {AdditionalProps} from "/source/module/data";
-import {remarkCustomFont} from "/source/util/markdown";
+import {remarkCustomFont, remarkIgnoreSpaceBreak} from "/source/util/markdown";
 import {MarkdownAnchor} from "./markdown-anchor";
 
 
@@ -42,7 +42,7 @@ export const Markdown = create(
           components={{a: MarkdownAnchor, ...components}}
           urlTransform={transformUrl}
           rehypePlugins={rehypePlugins}
-          remarkPlugins={[[remarkGfm, {singleTilde: false}], remarkSupsub, remarkCustomFont, ...remarkPlugins]}
+          remarkPlugins={[[remarkGfm, {singleTilde: false}], remarkIgnoreSpaceBreak, remarkSupsub, remarkCustomFont, ...remarkPlugins]}
         >
           {children}
         </ReactMarkdown>

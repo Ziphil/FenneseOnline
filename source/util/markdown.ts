@@ -3,6 +3,7 @@
 import type {Parent, Root, RootContent} from "mdast";
 import type {Data, Node} from "unist";
 import {CONTINUE, SKIP, visit} from "unist-util-visit";
+import type {VFile} from "vfile";
 import {data} from "/source/module/data";
 
 
@@ -16,6 +17,21 @@ export function remarkCustomFont(): (tree: Root) => void {
           node.children = wrapCustomSpan(node.children);
         }
         return CONTINUE;
+      }
+    });
+  };
+  return plugin;
+}
+
+/** 文末の空白による強制改行を、通常の改行として扱います。
+ * バックスラッシュによる強制改行はそのまま残します。*/
+export function remarkIgnoreSpaceBreak(): (tree: Root, file: VFile) => void {
+  const plugin = function (tree: Root, file: VFile): void {
+    const source = String(file.value);
+    visit(tree, "break", (node, index, parent) => {
+      const offset = node.position?.start.offset;
+      if (parent !== undefined && index !== undefined && offset !== undefined && source.charAt(offset) !== "\\") {
+        parent.children.splice(index, 1, {type: "text", value: "\n"});
       }
     });
   };
