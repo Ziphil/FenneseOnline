@@ -6,9 +6,9 @@
 .root {
   padding-block: 4rem;
   @include device("desktop") {
-    padding-inline: 4rem;
+    padding-inline: 3rem;
   }
-  @include device("mobile") {    padding-block: 2rem;
+  @include device("mobile") {
     padding-inline: 1rem;
   }
 }
