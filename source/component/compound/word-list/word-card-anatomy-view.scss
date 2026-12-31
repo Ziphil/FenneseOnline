@@ -82,7 +82,22 @@
 }
 
 .table {
+  overflow: hidden;
+  interpolate-size: allow-keywords;
+  transition: 0.1s height;
+  &:not([data-shown]) {
+    height: 0rem;
+  }
+  &[data-shown] {
+    height: auto;
+  }
+}
+
+.table-inner {
   padding-block-start: 1.5rem;
-  padding-block-end: 1.5rem;
-  border-block-end: 2px solid color("border-primary-muted");
+}
+
+.table-pane {
+  padding-block: 1.5rem;
+  background-color: color("surface-card-dark");
 }

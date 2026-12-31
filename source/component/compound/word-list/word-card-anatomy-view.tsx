@@ -8,6 +8,7 @@ import {InflectionView} from "/source/component/compound/inflection-view";
 import {WordLink} from "/source/component/compound/word-link";
 import {create} from "/source/component/create";
 import {useTrans} from "/source/hook/translation";
+import {data} from "/source/module/data";
 
 
 export const WordCardAnatomyView = create(
@@ -89,15 +90,21 @@ export const WordCardAnatomyView = create(
             ) : null}
           </div>
           <div styleName="control">
-            <button styleName="button" type="button" onClick={toggleShowInflection}>
-              {trans(`inflection.${showInflection ? "hide" : "show"}`)}
-              <FontAwesomeIcon icon={showInflection ? faAngleUp : faAngleDown}/>
-            </button>
+            {anatomy?.kind === "simplex" && (
+              <button styleName="button" type="button" onClick={toggleShowInflection}>
+                {trans(`inflection.${showInflection ? "hide" : "show"}`)}
+                <FontAwesomeIcon icon={showInflection ? faAngleUp : faAngleDown}/>
+              </button>
+            )}
           </div>
         </div>
         {anatomy?.kind === "simplex" && (
-          <div styleName="table">
-            <InflectionView anatomy={anatomy}/>
+          <div styleName="table" {...data({shown: showInflection})}>
+            <div styleName="table-inner">
+              <div styleName="table-pane">
+                <InflectionView anatomy={anatomy}/>
+              </div>
+            </div>
           </div>
         )}
       </div>

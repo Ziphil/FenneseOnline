@@ -7,10 +7,12 @@
 }
 
 .select {
+  padding-inline: 1.5rem;
 }
 
 .page-list {
   margin-block-start: 1.5rem;
+  padding-inline: 1.5rem;
   display: grid;
   grid-template-columns: 1fr;
   grid-template-rows: max-content;
