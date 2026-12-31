@@ -35,9 +35,19 @@
 
 ## CSS 値
 ### 寸法
-絶対的な寸法の指定には、`rem` 単位を利用してください。
-`px` 等は使用しないでください。
+絶対的な寸法の指定には、原則として `rpx` 単位を利用してください。
+`rpx` はルート要素のフォントサイズに相対的な 1px を表す独自の単位で (`1rpx` = `1/16rem`)、ビルド時に webpack のローダー (`loader/convert-unit.ts`) によって `rem` に変換されます。
 
 ```scss
-  margin-block-start: 1rem;
+margin-block-start: 16rpx;
 ```
+
+ただし、ボーダーやアウトラインなどの細い部分に限っては、`px` 単位を利用してください。
+
+```scss
+border: 1px solid color("border-gray-muted");
+outline: 2px solid color("ring");
+```
+
+`rpx` は SCSS の処理が終わった後に変換されるため、SCSS の演算で `rpx` と他の単位を混ぜることはできません。
+混ぜる必要がある場合は `calc()` を使ってください。

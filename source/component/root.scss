@@ -24,11 +24,11 @@ body {
   color: color("text");
   background-color: color("background");
   background-image:
-    repeating-linear-gradient(60deg, color("background-ornament") 0rem 1px, transparent 1px 3rem),
-    repeating-linear-gradient(-60deg, color("background-ornament") 0rem 1px, transparent 1px 3rem),
+    repeating-linear-gradient(60deg, color("background-ornament") 0rpx 1px, transparent 1px 48rpx),
+    repeating-linear-gradient(-60deg, color("background-ornament") 0rpx 1px, transparent 1px 48rpx),
     radial-gradient(circle at center, color("background") 20%, color("background-dark") 100%);
   background-attachment: fixed;
-  background-position: center, 1rem 1rem, 1rem 1rem;
+  background-position: center, 16rpx 16rpx, 16rpx 16rpx;
 }
 
 :global(#root) {

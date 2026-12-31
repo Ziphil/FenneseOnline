@@ -4,8 +4,8 @@
 
 
 .root {
-  padding-block: 0.125rem;
-  padding-inline: 0.75rem;
+  padding-block: 2rpx;
+  padding-inline: 12rpx;
   text-align: center;
   display: block;
   position: relative;
@@ -34,7 +34,7 @@
 }
 
 .input {
-  margin: 0rem;
+  margin: 0rpx;
   inset: 0;
   opacity: 0;
   position: absolute;

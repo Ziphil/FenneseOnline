@@ -50,6 +50,9 @@ const config = {
             options: {modules: {localIdentName: "[name]_[local]_[hash:base64:5]"}, url: {filter: (url: string) => url.startsWith("/source/")}}
           },
           {
+            loader: "./loader/convert-unit.ts"
+          },
+          {
             loader: "sass-loader",
             options: {
               api: "modern",

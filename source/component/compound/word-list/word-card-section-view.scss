@@ -12,7 +12,7 @@
 }
 
 .label {
-  font-size: 1.5rem;
+  font-size: 24rpx;
   color: color("text-primary");
   font-family: font-family("special");
   font-style: italic;
@@ -21,20 +21,20 @@
   grid-column: 1 / span 1;
   position: relative;
   @include device("desktop") {
-    padding-inline-end: 1rem;
-    translate: 0rem 0.25rem;
+    padding-inline-end: 16rpx;
+    translate: 0rpx 4rpx;
   }
   @include device("mobile") {
-    margin-inline-end: -0.5rem;
-    translate: 0rem 0.375rem;
+    margin-inline-end: -8rpx;
+    translate: 0rpx 6rpx;
   }
 }
 .label::before {
-  --ornament-size: 0.5rem;
+  --ornament-size: 8rpx;
   width: var(--ornament-size);
   height: var(--ornament-size);
-  inset-inline-end: calc(0rem - var(--ornament-size) / sqrt(2) + 1px);
-  inset-block-start: calc(0.5lh - var(--ornament-size) / 2 + 0.125rem);
+  inset-inline-end: calc(0rpx - var(--ornament-size) / sqrt(2) + 1px);
+  inset-block-start: calc(0.5lh - var(--ornament-size) / 2 + 2rpx);
   background-color: color("text-primary");
   rotate: 45deg;
   position: absolute;
@@ -45,7 +45,7 @@
 }
 
 .equivalent {
-  padding-inline-start: 1.25rem;
+  padding-inline-start: 20rpx;
   grid-column: 2 / span 1;
 }
 
@@ -54,21 +54,21 @@
 }
 
 .relation {
-  column-gap: 1rem;
+  column-gap: 16rpx;
   display: grid;
   grid-template-columns: max-content 1fr;
 }
 
 .separator {
-  inset-block-end: 0rem;
-  inset-inline-start: 0rem;
+  inset-block-end: 0rpx;
+  inset-inline-start: 0rpx;
   border-inline-start: 1px solid color("border-gray-muted");
   position: absolute;
   grid-column: 2 / span 1;
   @include device("desktop") {
-    inset-block-start: 1.5rem;
+    inset-block-start: 24rpx;
   }
   @include device("mobile") {
-    inset-block-start: 2.25rem;
+    inset-block-start: 36rpx;
   }
 }

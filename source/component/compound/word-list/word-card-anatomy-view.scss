@@ -9,7 +9,7 @@
 }
 
 .top {
-  font-size: 0.875rem;
+  font-size: 14rpx;
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
@@ -21,8 +21,8 @@
 }
 
 .label {
-  margin-inline-end: calc(0.75rem - 0.125em);
-  font-size: 0.75rem;
+  margin-inline-end: calc(12rpx - 0.125em);
+  font-size: 12rpx;
   letter-spacing: 0.125em;
   color: color("text-gray");
   flex: 0 0 auto;
@@ -51,20 +51,20 @@
 }
 
 .list-plus {
-  margin-inline: 0.25rem;
+  margin-inline: 4rpx;
   color: color("text-gray");
 }
 
 .radical-symbol {
-  margin-inline-end: 0.0625rem;
+  margin-inline-end: 1rpx;
 }
 
 .radical-separator {
-  margin-inline: 0.0625rem;
+  margin-inline: 1rpx;
 }
 
 .pattern-separator {
-  margin-inline: 0.125rem;
+  margin-inline: 2rpx;
 }
 
 .affix-mark {
@@ -86,7 +86,7 @@
   interpolate-size: allow-keywords;
   transition: 0.1s height;
   &:not([data-shown]) {
-    height: 0rem;
+    height: 0rpx;
   }
   &[data-shown] {
     height: auto;
@@ -94,7 +94,7 @@
 }
 
 .table-inner {
-  padding-block-start: 1.5rem;
+  padding-block-start: 24rpx;
 }
 
 .table-pane {

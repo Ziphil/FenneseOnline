@@ -4,7 +4,7 @@
 
 
 .root {
-  margin-block-start: 0.75rem;
+  margin-block-start: 12rpx;
   display: grid;
   grid-template-columns: subgrid;
   grid-column: 1 / -1;
@@ -12,26 +12,26 @@
 }
 
 .title {
-  font-size: 0.75rem;
+  font-size: 12rpx;
   letter-spacing: 0.25em;
   color: color("text-primary-muted");
   white-space: nowrap;
   position: relative;
   @include device("desktop") {
-    padding-inline-end: calc(1rem - 0.25em);
-    translate: 0rem 0.25rem;
+    padding-inline-end: calc(16rpx - 0.25em);
+    translate: 0rpx 4rpx;
     text-align: end;
     grid-column: 1 / span 1;
   }
   @include device("mobile") {
-    padding-inline-start: 1.25rem;
-    margin-block-end: 0.125rem;
+    padding-inline-start: 20rpx;
+    margin-block-end: 2rpx;
     text-align: start;
     grid-column: 2 / span 1;
   }
 }
 .title::before {
-  --ornament-size: 0.375rem;
+  --ornament-size: 6rpx;
   width: var(--ornament-size);
   height: var(--ornament-size);
   inset-block-start: calc(0.5lh - var(--ornament-size) / 2);
@@ -40,14 +40,14 @@
   position: absolute;
   content: "";
   @include device("desktop") {
-    inset-inline-end: calc(0rem - var(--ornament-size) / sqrt(2) + 1px);
+    inset-inline-end: calc(0rpx - var(--ornament-size) / sqrt(2) + 1px);
   }
   @include device("mobile") {
-    inset-inline-start: calc(0rem - var(--ornament-size) / sqrt(2) + 2px);
+    inset-inline-start: calc(0rpx - var(--ornament-size) / sqrt(2) + 2px);
   }
 }
 
 .content {
-  padding-inline-start: 1.25rem;
+  padding-inline-start: 20rpx;
   grid-column: 2 / span 1;
 }

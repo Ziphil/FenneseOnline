@@ -4,17 +4,17 @@
 
 
 .root {
-  padding-block: 4rem;
+  padding-block: 64rpx;
   @include device("desktop") {
-    padding-inline: 3rem;
+    padding-inline: 48rpx;
   }
   @include device("mobile") {
-    padding-inline: 1rem;
+    padding-inline: 16rpx;
   }
 }
 
 .inner {
-  max-width: 64rem;
+  max-width: 1024rpx;
   margin-inline: auto;
   display: flex;
   flex-direction: column;

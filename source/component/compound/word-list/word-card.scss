@@ -7,47 +7,47 @@
   display: grid;
   grid-template-rows: max-content max-content;
   border: 1px solid color("border-card");
-  box-shadow: 0rem 0rem 2rem 0rem color("shadow-card");
+  box-shadow: 0rpx 0rpx 32rpx 0rpx color("shadow-card");
   @include device("desktop") {
-    grid-template-columns: 5rem 1fr;
+    grid-template-columns: 80rpx 1fr;
   }
   @include device("mobile") {
-    margin-inline: -0.5rem;
-    grid-template-columns: 0.5rem 1fr;
+    margin-inline: -8rpx;
+    grid-template-columns: 8rpx 1fr;
   }
 }
 
 .spine {
-  padding-block: 1.5rem;
+  padding-block: 24rpx;
   background-color: color("surface-card-dark");
   display: grid;
   grid-row: 1 / -1;
   grid-template-rows: subgrid;
   @include device("desktop") {
-    padding-inline: 0.5rem;
+    padding-inline: 8rpx;
   }
   @include device("mobile") {
-    padding-inline: 0rem;
+    padding-inline: 0rpx;
   }
 }
 
 .cover {
-  padding-block-start: 2rem;
-  padding-block-end: 2rem;
+  padding-block-start: 32rpx;
+  padding-block-end: 32rpx;
   background-color: color("surface-card");
   display: grid;
   grid-row: 1 / -1;
   grid-template-rows: subgrid;
   @include device("desktop") {
-    padding-inline: 2rem;
+    padding-inline: 32rpx;
   }
   @include device("mobile") {
-    padding-inline: 1rem;
+    padding-inline: 16rpx;
   }
 }
 
 .kind {
-  font-size: 0.75rem;
+  font-size: 12rpx;
   letter-spacing: 0.25em;
   text-indent: 0.25em;
   color: color("border-primary");
@@ -60,8 +60,8 @@
 }
 
 .number {
-  padding-block-end: 0.75rem;
-  font-size: 0.75rem;
+  padding-block-end: 12rpx;
+  font-size: 12rpx;
   letter-spacing: 0.25em;
   text-indent: 0.25em;
   color: color("border-primary");
@@ -85,7 +85,7 @@
 }
 
 .top {
-  padding-block-end: 1rem;
+  padding-block-end: 16rpx;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -93,7 +93,7 @@
 }
 
 .spelling {
-  font-size: 2rem;
+  font-size: 32rpx;
   font-family: font-family("special");
   font-weight: 600;
   line-height: 1;
@@ -102,8 +102,8 @@
 }
 
 .alternative {
-  margin-block-start: 0.75rem;
-  font-size: 1.25rem;
+  margin-block-start: 12rpx;
+  font-size: 20rpx;
   line-height: 1;
 }
 
@@ -115,18 +115,18 @@
 }
 
 .anatomy {
-  margin-block-start: 0.375rem;
+  margin-block-start: 6rpx;
 }
 
 .content {
-  margin-block-start: 1.5rem;
-  row-gap: 1.25rem;
+  margin-block-start: 24rpx;
+  row-gap: 20rpx;
   display: grid;
   grid-auto-rows: max-content;
   @include device("desktop") {
-    grid-template-columns: 2.75rem 1fr;
+    grid-template-columns: 44rpx 1fr;
   }
   @include device("mobile") {
-    grid-template-columns: 0.5rem 1fr;
+    grid-template-columns: 8rpx 1fr;
   }
 }
