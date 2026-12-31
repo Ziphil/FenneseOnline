@@ -17,11 +17,12 @@ pagination:
 # compound
 inflectionView:
   substantCategory:
-    base: "名詞形"
+    base: "基本形"
     adjective: "形容詞形"
-  definiteness:
-    indefinite: "不定"
-    definite: "定"
+  varbantCategory:
+    base: "基本形"
+    noun: "動名詞形"
+    adjective: "動形容詞形"
   phoricity:
     verbophoric: "連用"
     substophoric: "連体"
@@ -35,6 +36,21 @@ inflectionView:
     ablative: "奪格"
     instrumental: "具格"
     locative: "処格"
+  definiteness:
+    indefinite: "不定"
+    definite: "定"
+  voice:
+    active: "能動態"
+    passive: "受動態"
+  tense:
+    present: "現在時制"
+    past: "過去時制"
+  person:
+    thirdDefinite: "三人称定"
+    thirdIndefinite: "三人称不定"
+    second: "二人称"
+    firstPlural: "一人称複数"
+    firstSingular: "一人称単数"
 wordModeSelect:
   label:
     spelling: "単語"

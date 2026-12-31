@@ -3,8 +3,8 @@
 import {Anatomy, getInflectionSort} from "ogorasso";
 import {ReactElement} from "react";
 import {create} from "/source/component/create";
-import {useTrans} from "/source/hook/translation";
 import {InflectionViewSubstantView} from "./inflection-view-substant-view";
+import {InflectionViewVerbantView} from "./inflection-view-verbant-view";
 
 
 export const InflectionView = create(
@@ -17,14 +17,14 @@ export const InflectionView = create(
     className?: string
   }): ReactElement {
 
-    const {trans} = useTrans("inflectionView");
-
     const inflectionSort = (anatomy !== null) ? getInflectionSort(anatomy) : null;
 
     return (
       <div styleName="root" {...rest}>
-        {inflectionSort === "substant" ? (
+        {(inflectionSort === "substant") ? (
           <InflectionViewSubstantView anatomy={anatomy}/>
+        ) : (inflectionSort === "verbant") ? (
+          <InflectionViewVerbantView anatomy={anatomy}/>
         ) : null}
       </div>
     );

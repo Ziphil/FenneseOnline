@@ -89,9 +89,10 @@
   color: color("text-gray");
   border-inline-end: 1px solid color("border-gray-muted");
   display: flex;
-  align-self: stretch;
   align-items: center;
   justify-content: center;
+  align-self: stretch;
+  text-align: center;
 }
 
 .label {
@@ -101,5 +102,6 @@
 }
 
 .form {
+  padding-inline: 0.75rem;
   font-family: font-family("sans");
 }
