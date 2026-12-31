@@ -5,7 +5,12 @@
 
 .root {
   padding-block: 4rem;
-  padding-inline: 4rem;
+  @include device("desktop") {
+    padding-inline: 4rem;
+  }
+  @include device("mobile") {    padding-block: 2rem;
+    padding-inline: 1rem;
+  }
 }
 
 .inner {

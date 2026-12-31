@@ -4,7 +4,6 @@
 
 
 html {
-  font-size: 16px;
   font-family: font-family("main");
   font-feature-settings: "lnum" 1, "palt" 1, "pkna" 1, "ss04" 1;
   line-height: line-height("normal");
@@ -13,6 +12,12 @@ html {
   text-underline-offset: 2px;
   color-scheme: dark;
   scrollbar-gutter: stable;
+  @include device("desktop") {
+    font-size: 16px;
+  }
+  @include device("mobile") {
+    font-size: 14px;
+  }
 }
 
 body {

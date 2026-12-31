@@ -16,3 +16,22 @@
 @function alpha($color, $alpha) {
   @return color-mix(in srgb, #{$color}, transparent calc((1 - #{$alpha}) * 100%));
 }
+
+
+@mixin locale($locale) {
+  html[lang="#{$locale}"] & {
+    @content;
+  }
+}
+
+@mixin device($device) {
+  @if $device == "desktop" {
+    @media (width >= 768px) {
+      @content;
+    }
+  } @else if $device == "mobile" {
+    @media (width <= 767px) {
+      @content;
+    }
+  }
+}

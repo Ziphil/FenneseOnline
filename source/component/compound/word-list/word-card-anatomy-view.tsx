@@ -29,7 +29,7 @@ export const WordCardAnatomyView = create(
         </div>
         {(anatomy?.kind === "simplex") ? (
           <div styleName="list">
-            <div styleName="list-item">
+            <span styleName="list-item">
               <span styleName="radical-symbol">√</span>
               {anatomy.root.map((radical, index) => (
                 <Fragment key={index}>
@@ -37,40 +37,40 @@ export const WordCardAnatomyView = create(
                   <span styleName="radical">{radical}</span>
                 </Fragment>
               ))}
-            </div>
-            <div styleName="list-plus">+</div>
-            <div styleName="list-item">
+            </span>
+            <span styleName="list-plus">+</span>
+            <span styleName="list-item">
               <span>{trans(`pattern.${anatomy.pattern.type}`)}</span>
               <span styleName="pattern-separator">-</span>
               <span styleName="theme">{anatomy.theme + "\u0302"}</span>
-            </div>
+            </span>
             {(["prefixal", "infixal", "suffixal", "terminal"] as const).map((type) => (
               anatomy.affixes[type].map((affix) => (
                 <Fragment key={affix}>
-                  <div styleName="list-plus">+</div>
-                  <div styleName="list-item" key={affix}>
+                  <span styleName="list-plus">+</span>
+                  <span styleName="list-item" key={affix}>
                     <span styleName="affix-mark">⁎</span>
                     <span styleName="affix">{affix}</span>
-                  </div>
+                  </span>
                 </Fragment>
               ))))}
           </div>
         ) : (anatomy?.kind === "exceptional") ? (
           <div styleName="list">
-            <div styleName="list-item">
+            <span styleName="list-item">
               <span styleName="spelling">{anatomy.spelling}</span>
-            </div>
+            </span>
           </div>
         ) : (anatomyRelation?.kind === "compound") ? (
           <div styleName="list">
             {anatomyRelation.constituents.map((constituent, index) => (
               <Fragment key={index}>
-                {(index > 0) && <div styleName="list-plus">+</div>}
-                <div styleName="list-item" key={index}>
+                {(index > 0) && <span styleName="list-plus">+</span>}
+                <span styleName="list-item" key={index}>
                   <WordLink word={constituent} variant="subtle">
                     {constituent.spelling}
                   </WordLink>
-                </div>
+                </span>
               </Fragment>
             ))}
           </div>

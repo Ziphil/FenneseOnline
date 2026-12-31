@@ -26,8 +26,12 @@ export const WordCard = create(
     return (
       <article styleName="root" {...rest}>
         <div styleName="spine" {...aria({hidden: true})}>
-          <div styleName="kind">{trans(`kind.${word.kind}`)}</div>
-          <div styleName="number">{word.number}</div>
+          <div styleName="kind">
+            <span styleName="kind-text">{trans(`kind.${word.kind}`)}</span>
+          </div>
+          <div styleName="number">
+            <span styleName="number-text">{word.number}</span>
+          </div>
         </div>
         <div styleName="cover">
           <hgroup styleName="top">
