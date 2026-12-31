@@ -4,7 +4,7 @@ import {Anatomy, getInflectionSort} from "ogorasso";
 import {ReactElement} from "react";
 import {create} from "/source/component/create";
 import {useTrans} from "/source/hook/translation";
-import {InflectionViewSubstantTable} from "./inflection-view-substant-table";
+import {InflectionViewSubstantView} from "./inflection-view-substant-view";
 
 
 export const InflectionView = create(
@@ -24,9 +24,7 @@ export const InflectionView = create(
     return (
       <div styleName="root" {...rest}>
         {inflectionSort === "substant" ? (
-          <div styleName="column">
-            <InflectionViewSubstantTable anatomy={anatomy} baseInflection={{sort: "substant", category: "base"}}/>
-          </div>
+          <InflectionViewSubstantView anatomy={anatomy}/>
         ) : null}
       </div>
     );

@@ -16,6 +16,9 @@ pagination:
 
 # compound
 inflectionView:
+  substantCategory:
+    base: "名詞形"
+    adjective: "形容詞形"
   definiteness:
     indefinite: "不定"
     definite: "定"

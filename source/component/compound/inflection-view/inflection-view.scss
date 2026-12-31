@@ -6,10 +6,30 @@
 .root {
 }
 
-.column {
+.select {
+}
+
+.page-list {
+  margin-block-start: 1.5rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: max-content;
+}
+
+.page {
   row-gap: 1.5rem;
   display: flex;
   flex-direction: column;
+  grid-row: 1 / -1;
+  grid-column: 1 / -1;
+  &[data-shown] {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  &:not([data-shown]) {
+    opacity: 0;
+    pointer-events: none;
+  }
 }
 
 .table {
