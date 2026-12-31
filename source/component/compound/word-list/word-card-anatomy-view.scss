@@ -90,9 +90,10 @@
 .table {
   overflow: hidden;
   interpolate-size: allow-keywords;
-  transition: 0.1s height;
+  transition: 0.1s height, 0.1s visibility;
   &:not([data-shown]) {
     height: 0rpx;
+    visibility: hidden;
   }
   &[data-shown] {
     height: auto;
