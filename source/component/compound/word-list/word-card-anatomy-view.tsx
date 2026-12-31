@@ -40,7 +40,8 @@ export const WordCardAnatomyView = create(
             </span>
             <span styleName="list-plus">+</span>
             <span styleName="list-item">
-              <span>{trans(`pattern.${anatomy.pattern.type}`)}</span>
+              <span>{trans(`patternSort.${anatomy.pattern.sort}`) + " "}</span>
+              <span>{trans(`patternType.${anatomy.pattern.type}`)}</span>
               <span styleName="pattern-separator">-</span>
               <span styleName="theme">{anatomy.theme + "\u0302"}</span>
             </span>

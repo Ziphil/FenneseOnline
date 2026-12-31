@@ -37,7 +37,10 @@ wordList:
     note: "備考"
     comparison: "比較"
     relation: "関連"
-  pattern:
+  patternSort:
+    verbant: "用言"
+    substant: "体言"
+  patternType:
     ground: "G"
     doubleMedial: "Dm"
     doubleFinal: "Df"
