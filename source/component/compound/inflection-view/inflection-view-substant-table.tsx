@@ -44,7 +44,7 @@ export const InflectionViewSubstantTable = create(
               <th styleName="label">{trans(`case.${caze}`)}</th>
               {TABLE_PHORICITIES.map((phoricity) => (
                 TABLE_GENDERS.map((gender) => (
-                  <td styleName="form" key={`${phoricity}-${gender}`}>
+                  <td styleName="form" className="sans" key={`${phoricity}-${gender}`}>
                     {getForm(anatomy, {...baseInflection, phoricity, gender, case: caze})}
                   </td>
                 ))

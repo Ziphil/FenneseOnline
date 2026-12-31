@@ -36,3 +36,14 @@ body {
   flex-direction: column;
   flex: 1 1 auto;
 }
+
+:global(.sans) {
+  font-family: font-family("sans");
+}
+
+:global(.mark) {
+  font-size: 75%;
+  vertical-align: 0.3906em;
+  line-height: 0;
+  color: color("text-gray");  
+}

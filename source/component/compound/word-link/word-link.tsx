@@ -22,7 +22,7 @@ export const WordLink = create(
   } & AnchorHTMLAttributes<HTMLAnchorElement> & ExtraProps): ReactElement {
 
     return (
-      <Link styleName="root" to={`/?kind=exact&number=${word.number}`} {...data({variant})} {...rest}>
+      <Link styleName="root" className="sans" to={`/?kind=exact&number=${word.number}`} {...data({variant})} {...rest}>
         {children}
       </Link>
     );

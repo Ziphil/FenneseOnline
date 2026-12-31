@@ -73,20 +73,6 @@
   margin-inline: 2rpx;
 }
 
-.affix-mark {
-  font-size: 75%;
-  vertical-align: 0.3906em;
-  line-height: 0;
-  color: color("text-gray");  
-}
-
-.radical,
-.affix,
-.theme,
-.spelling {
-  font-family: font-family("sans");
-}
-
 .table {
   overflow: hidden;
   interpolate-size: allow-keywords;

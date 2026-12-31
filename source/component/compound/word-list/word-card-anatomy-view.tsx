@@ -46,7 +46,7 @@ export const WordCardAnatomyView = create(
                   {anatomy.root.map((radical, index) => (
                     <Fragment key={index}>
                       {(index > 0) && <span styleName="radical-separator">‧</span>}
-                      <span styleName="radical">{radical}</span>
+                      <span styleName="radical" className="sans">{radical}</span>
                     </Fragment>
                   ))}
                 </span>
@@ -55,15 +55,15 @@ export const WordCardAnatomyView = create(
                   <span>{trans(`patternSort.${anatomy.pattern.sort}`) + " "}</span>
                   <span>{trans(`patternType.${anatomy.pattern.type}`)}</span>
                   <span styleName="pattern-separator">-</span>
-                  <span styleName="theme">{anatomy.theme + "\u0302"}</span>
+                  <span styleName="theme" className="sans">{anatomy.theme + "\u0302"}</span>
                 </span>
                 {(["prefixal", "infixal", "suffixal", "terminal"] as const).map((type) => (
                   anatomy.affixes[type].map((affix) => (
                     <Fragment key={affix}>
                       <span styleName="list-plus">{" + "}</span>
                       <span styleName="list-item" key={affix}>
-                        <span styleName="affix-mark">⁎</span>
-                        <span styleName="affix">{affix}</span>
+                        <span styleName="affix-mark" className="mark">⁎</span>
+                        <span styleName="affix" className="sans">{affix}</span>
                       </span>
                     </Fragment>
                   ))))}
@@ -71,7 +71,7 @@ export const WordCardAnatomyView = create(
             ) : (anatomy?.kind === "exceptional") ? (
               <div styleName="list">
                 <span styleName="list-item">
-                  <span styleName="spelling">{anatomy.spelling}</span>
+                  <span styleName="spelling" className="sans">{anatomy.spelling}</span>
                 </span>
               </div>
             ) : (anatomyRelation?.kind === "compound") ? (
@@ -80,9 +80,7 @@ export const WordCardAnatomyView = create(
                   <Fragment key={index}>
                     {(index > 0) && <span styleName="list-plus">{" + "}</span>}
                     <span styleName="list-item" key={index}>
-                      <WordLink word={constituent} variant="subtle">
-                        {constituent.spelling}
-                      </WordLink>
+                      <WordLink word={constituent} variant="subtle">{constituent.spelling}</WordLink>
                     </span>
                   </Fragment>
                 ))}

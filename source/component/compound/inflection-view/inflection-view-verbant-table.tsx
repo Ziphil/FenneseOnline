@@ -44,7 +44,7 @@ export const InflectionViewVerbantTable = create(
               <th styleName="label">{trans(`person.${person}`)}</th>
               {TABLE_TENSES.map((tense) => (
                 TABLE_GENDERS.map((gender) => (
-                  <td styleName="form" key={`${tense}-${gender}`}>
+                  <td styleName="form" className="sans" key={`${tense}-${gender}`}>
                     {getForm(anatomy, {...baseInflection, tense, person, gender})}
                   </td>
                 ))
