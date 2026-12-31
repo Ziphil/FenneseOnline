@@ -1,6 +1,6 @@
 //
 
-import {ReactElement, ReactNode} from "react";
+import {ReactElement, ReactNode, useCallback} from "react";
 import {Link} from "react-router";
 import {Logo} from "/source/component/atom/logo";
 import {create} from "/source/component/create";
@@ -17,11 +17,15 @@ export const Page = create(
     children?: ReactNode
   }): ReactElement {
 
+    const handleTitleClick = useCallback(function (): void {
+      window.scrollTo({top: 0});
+    }, []);
+
     return (
       <>
         {showHeader && (
           <header styleName="header">
-            <Link styleName="header-left" to="/">
+            <Link styleName="header-left" to="/" onClick={handleTitleClick}>
               <Logo styleName="logo" {...aria({hidden: true})}/>
               <h1 styleName="title">Легурашшо</h1>
             </Link>
