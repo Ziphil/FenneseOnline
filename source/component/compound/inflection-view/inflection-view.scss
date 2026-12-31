@@ -5,6 +5,7 @@
 
 .root {
   background-color: color("surface-card-dark");
+  border: 1px solid color("border-card");
   display: flex;
   flex-direction: column;
   @include device("desktop") {
