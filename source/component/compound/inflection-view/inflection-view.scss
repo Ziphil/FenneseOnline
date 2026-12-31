@@ -32,6 +32,7 @@
   row-gap: 24rpx;
   display: grid;
   grid-template-columns: minmax(max-content, 1fr);
+  align-content: start;
   grid-row: 1 / -1;
   grid-column: 1 / -1;
   overflow-x: auto;
