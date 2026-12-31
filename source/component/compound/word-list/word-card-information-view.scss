@@ -9,10 +9,12 @@
   }
 }
 
-.comparison-separator {
-  margin-inline: 4rpx;
-  font-size: 12rpx;
-  font-family: font-family("special");
+.comparison-bracket {
   color: color("text-gray");
-  font-variant: small-caps;
+  &[data-position="left"] {
+    margin-inline-end: 2rpx;
+  }
+  &[data-position="right"] {
+    margin-inline-start: 2rpx;
+  }
 }

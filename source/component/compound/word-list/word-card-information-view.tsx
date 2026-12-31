@@ -6,6 +6,7 @@ import {Markdown} from "/source/component/atom/markdown";
 import {WordLink} from "/source/component/compound/word-link";
 import {create} from "/source/component/create";
 import {useTrans} from "/source/hook/translation";
+import {data} from "/source/module/data";
 import {WordCardAnchor} from "./word-card-anchor";
 import {WordCardItem} from "./word-card-item";
 
@@ -28,14 +29,16 @@ export const WordCardInformationView = create(
       <WordCardItem title={(information.kind !== "other") ? trans(`information.${information.kind}`) : ""} {...rest}>
         {(information.kind === "comparison") && (
           <div styleName="comparison">
+            <span styleName="comparison-bracket" {...data({position: "left"})}>⟪</span>
             {information.comparedWords.map((word, index) => (
               <Fragment key={index}>
-                {(index > 0) && <span styleName="comparison-separator">or</span>}
+                {(index > 0) && <span styleName="comparison-separator">, </span>}
                 <WordLink word={word}>
                   {word.spelling}
                 </WordLink>
               </Fragment>
             ))}
+            <span styleName="comparison-bracket" {...data({position: "right"})}>⟫</span>
           </div>
         )}
         <Markdown styleName="content" components={{a: WordCardAnchor}}>

@@ -4,11 +4,20 @@
 
 
 .root {
+  background-color: color("surface-card-dark");
+  display: flex;
+  flex-direction: column;
+  @include device("desktop") {
+    --padding-inline: 24rpx;
+  }
+  @include device("mobile") {
+    --padding-inline: 16rpx;
+  }
 }
 
 .select {
   margin-block: 24rpx;
-  padding-inline: 24rpx;
+  padding-inline: var(--padding-inline);
 }
 
 .page-list {
@@ -18,8 +27,8 @@
 }
 
 .page {
-  padding-inline: 24rpx;
   padding-block-end: 24rpx;
+  padding-inline: var(--padding-inline);
   row-gap: 24rpx;
   display: grid;
   grid-template-columns: minmax(max-content, 1fr);

@@ -50,7 +50,7 @@ export const WordCardAnatomyView = create(
                     </Fragment>
                   ))}
                 </span>
-                <span styleName="list-plus">+</span>
+                <span styleName="list-plus">{" + "}</span>
                 <span styleName="list-item">
                   <span>{trans(`patternSort.${anatomy.pattern.sort}`) + " "}</span>
                   <span>{trans(`patternType.${anatomy.pattern.type}`)}</span>
@@ -60,7 +60,7 @@ export const WordCardAnatomyView = create(
                 {(["prefixal", "infixal", "suffixal", "terminal"] as const).map((type) => (
                   anatomy.affixes[type].map((affix) => (
                     <Fragment key={affix}>
-                      <span styleName="list-plus">+</span>
+                      <span styleName="list-plus">{" + "}</span>
                       <span styleName="list-item" key={affix}>
                         <span styleName="affix-mark">⁎</span>
                         <span styleName="affix">{affix}</span>
@@ -78,7 +78,7 @@ export const WordCardAnatomyView = create(
               <div styleName="list">
                 {anatomyRelation.constituents.map((constituent, index) => (
                   <Fragment key={index}>
-                    {(index > 0) && <span styleName="list-plus">+</span>}
+                    {(index > 0) && <span styleName="list-plus">{" + "}</span>}
                     <span styleName="list-item" key={index}>
                       <WordLink word={constituent} variant="subtle">
                         {constituent.spelling}
@@ -101,9 +101,7 @@ export const WordCardAnatomyView = create(
         {anatomy?.kind === "simplex" && (
           <div styleName="table" {...data({shown: showInflection})}>
             <div styleName="table-inner">
-              <div styleName="table-pane">
-                <InflectionView anatomy={anatomy}/>
-              </div>
+              <InflectionView anatomy={anatomy}/>
             </div>
           </div>
         )}

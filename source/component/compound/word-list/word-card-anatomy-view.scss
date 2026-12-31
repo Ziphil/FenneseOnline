@@ -9,22 +9,21 @@
 }
 
 .top {
+  column-gap: 16rpx;
   font-size: 14rpx;
+  line-height: line-height("narrowest");
   display: flex;
-  align-items: flex-end;
+  align-items: flex-start;
   justify-content: space-between;
 }
 
 .information {
   display: flex;
   align-items: baseline;
+  flex: 1 1 auto;
 }
 
-.label {
-  margin-inline-end: calc(12rpx - 0.125em);
-  font-size: 12rpx;
-  letter-spacing: 0.125em;
-  color: color("text-gray");
+.control {
   flex: 0 0 auto;
 }
 
@@ -43,6 +42,14 @@
   }
 }
 
+.label {
+  margin-inline-end: calc(12rpx - 0.125em);
+  font-size: 12rpx;
+  letter-spacing: 0.125em;
+  color: color("text-gray");
+  flex: 0 0 auto;
+}
+
 .list {
 }
 
@@ -51,7 +58,6 @@
 }
 
 .list-plus {
-  margin-inline: 4rpx;
   color: color("text-gray");
 }
 
@@ -95,10 +101,4 @@
 
 .table-inner {
   padding-block-start: 24rpx;
-}
-
-.table-pane {
-  background-color: color("surface-card-dark");
-  display: flex;
-  flex-direction: column;
 }
