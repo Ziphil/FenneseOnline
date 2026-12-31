@@ -1,6 +1,6 @@
 //
 
-import {Anatomy, Definiteness} from "ogorasso";
+import {Anatomy} from "ogorasso";
 import {Fragment, ReactElement, useState} from "react";
 import {Segment, SegmentGroup} from "/source/component/atom/segment-group";
 import {create} from "/source/component/create";
@@ -10,38 +10,51 @@ import {InflectionViewSubstantTable} from "./inflection-view-substant-table";
 
 
 export const InflectionViewSubstantView = create(
-  require("./inflection-view.scss"), "InflectionViewSubstantView",
+  require("./inflection-view-substant-view.scss"), "InflectionViewSubstantView",
   function ({
-    anatomy,
-    ...rest
+    anatomy
   }: {
-    anatomy: Anatomy,
-    className?: string
+    anatomy: Anatomy
   }): ReactElement {
 
     const {trans} = useTrans("inflectionView");
 
-    const [category, setCategory] = useState<"base" | "adjective">("base");
-    const [definiteness, setDefiniteness] = useState<Definiteness>("definite");
+    const [shownCategory, setShownCategory] = useState<(typeof SELECT_CATEGORIES)[number]>("base");
+    const [shownDefiniteness, setShowDefiniteness] = useState<(typeof SELECT_DEFINITENESS)[number]>("definite");
 
     return (
       <Fragment>
-        <div styleName="select">
-          <SegmentGroup value={category} onSet={setCategory}>
-            <Segment value="base">{trans("substantCategory.base")}</Segment>
-            <Segment value="adjective">{trans("substantCategory.adjective")}</Segment>
-          </SegmentGroup>
-        </div>
+        <dl styleName="select-table">
+          <dt styleName="select-label">{trans("substantCategory.label")}</dt>
+          <dd styleName="select-value">
+            <SegmentGroup value={shownCategory} onSet={setShownCategory}>
+              {SELECT_CATEGORIES.map((category) => (
+                <Segment value={category} key={category}>{trans(`substantCategory.${category}`)}</Segment>
+              ))}
+            </SegmentGroup>
+          </dd>
+          <dt styleName="select-label">{trans("definiteness.label")}</dt>
+          <dd styleName="select-value">
+            <SegmentGroup value={shownDefiniteness} onSet={setShowDefiniteness}>
+              {SELECT_DEFINITENESS.map((definiteness) => (
+                <Segment value={definiteness} key={definiteness}>{trans(`definiteness.${definiteness}`)}</Segment>
+              ))}
+            </SegmentGroup>
+          </dd>
+        </dl>
         <div styleName="page-list">
-          <div styleName="page" {...data({shown: category === "base"})}>
-            <InflectionViewSubstantTable anatomy={anatomy} baseInflection={{sort: "substant", category: "base", definiteness}}/>
-          </div>
-          <div styleName="page" {...data({shown: category === "adjective"})}>
-            <InflectionViewSubstantTable anatomy={anatomy} baseInflection={{sort: "substant", category: "adjective", definiteness}}/>
-          </div>
+          {SELECT_CATEGORIES.map((category) => SELECT_DEFINITENESS.map((definiteness) => (
+            <div styleName="page" key={`${category}-${definiteness}`} {...data({shown: category === shownCategory && definiteness === shownDefiniteness})}>
+              <InflectionViewSubstantTable anatomy={anatomy} baseInflection={{sort: "substant", category, definiteness}}/>
+            </div>
+          )))}
         </div>
       </Fragment>
     );
 
   }
 );
+
+
+const SELECT_CATEGORIES = ["base", "adjective"] as const;
+const SELECT_DEFINITENESS = ["definite", "indefinite"] as const;

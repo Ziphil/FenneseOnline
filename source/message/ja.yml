@@ -17,9 +17,11 @@ pagination:
 # compound
 inflectionView:
   substantCategory:
+    label: "屈折種別"
     base: "基本形"
     adjective: "形容詞形"
   varbantCategory:
+    label: "屈折種別"
     base: "基本形"
     noun: "動名詞形"
     adjective: "動形容詞形"
@@ -37,9 +39,11 @@ inflectionView:
     instrumental: "具格"
     locative: "処格"
   definiteness:
+    label: "定性"
     indefinite: "不定"
     definite: "定"
   voice:
+    label: "態"
     active: "能動態"
     passive: "受動態"
   tense:

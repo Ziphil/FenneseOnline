@@ -1,0 +1,51 @@
+@charset "utf-8";
+
+@use "/source/component/function.scss" as *;
+
+
+.select-table {
+  margin-block-start: 20rpx;
+  margin-block-end: 24rpx;
+  padding-inline: var(--padding-inline);
+  display: grid;
+  @include device("desktop") {
+    column-gap: 24rpx;
+    row-gap: 2rpx;
+    grid-template-rows: max-content 1fr;
+    grid-auto-columns: max-content;
+    grid-auto-flow: column;
+  }
+  @include device("mobile") {
+  }
+}
+
+.select-label {
+  font-size: 12rpx;
+  color: color("text-gray");
+}
+
+.page-list {
+  display: grid;
+  grid-template-columns: minmax(0rpx, 1fr);
+  grid-template-rows: max-content;
+}
+
+.page {
+  padding-block-end: 24rpx;
+  padding-inline: var(--padding-inline);
+  row-gap: 24rpx;
+  display: grid;
+  grid-template-columns: minmax(max-content, 1fr);
+  align-content: start;
+  grid-row: 1 / -1;
+  grid-column: 1 / -1;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  &[data-shown] {
+    opacity: 1;
+  }
+  &:not([data-shown]) {
+    visibility: hidden;
+    opacity: 0;
+  }
+}

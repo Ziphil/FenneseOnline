@@ -1,0 +1,65 @@
+@charset "utf-8";
+
+@use "/source/component/function.scss" as *;
+
+
+.table {
+  border-block-start: 1px solid color("border-gray-muted");
+  border-block-end: 1px solid color("border-gray-muted");
+  display: grid;
+  grid-template-columns: 6rem repeat(4, 1fr);
+}
+
+.table thead,
+.table tbody {
+  display: contents;
+}
+
+.table tr {
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-column: 1 / -1;
+  align-items: center;
+}
+
+.table tr :is(th, td):first-child {
+  border-inline-end: 1px solid color("border-gray-muted");
+  align-self: stretch;
+}
+
+.table thead tr:last-child :is(th, td) {
+  border-block-end: 1px solid color("border-gray-muted");
+}
+
+.table :is(thead, tbody) tr:first-child :is(th, td) {
+  padding-block-start: 2rpx;
+}
+
+.table :is(thead, tbody) tr:last-child :is(th, td) {
+  padding-block-end: 2rpx;
+}
+
+.table th,
+.table td {
+  text-align: center;
+  &[colspan="2"] {
+    grid-column: span 2;
+  }
+}
+
+.label {
+  font-size: 12rpx;
+  letter-spacing: 0.125em;
+  color: color("text-gray");
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.form {
+  padding-inline: 12rpx;
+  font-family: font-family("sans");
+  white-space: nowrap;
+}

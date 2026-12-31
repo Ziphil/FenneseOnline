@@ -7,13 +7,13 @@ import {useTrans} from "/source/hook/translation";
 
 
 export const InflectionViewSubstantTable = create(
-  require("./inflection-view.scss"), "InflectionViewSubstantTable",
+  require("./inflection-view-substant-table.scss"), "InflectionViewSubstantTable",
   function ({
     anatomy,
     baseInflection
   }: {
     anatomy: Anatomy,
-    baseInflection: {sort: "substant", category: "base", definiteness: Definiteness} | {sort: "substant", category: "adjective", definiteness: Definiteness} | {sort: "verbant", category: "noun" | "adjective", voice: Voice, definiteness: Definiteness}
+    baseInflection: SubstantBaseInflection
   }): ReactElement {
 
     const {trans} = useTrans("inflectionView");
@@ -41,7 +41,7 @@ export const InflectionViewSubstantTable = create(
         <tbody>
           {TABLE_CASES.map((caze) => (
             <tr key={caze}>
-              <th styleName="side-label">{trans(`case.${caze}`)}</th>
+              <th styleName="label">{trans(`case.${caze}`)}</th>
               {TABLE_PHORICITIES.map((phoricity) => (
                 TABLE_GENDERS.map((gender) => (
                   <td styleName="form" key={`${phoricity}-${gender}`}>
@@ -58,6 +58,11 @@ export const InflectionViewSubstantTable = create(
   }
 );
 
+
+type SubstantBaseInflection =
+  {sort: "substant", category: "base", definiteness: Definiteness} |
+  {sort: "substant", category: "adjective", definiteness: Definiteness} |
+  {sort: "verbant", category: "noun" | "adjective", voice: Voice, definiteness: Definiteness};
 
 const TABLE_CASES = ["nominative", "accusative", "dative", "ablative", "instrumental", "locative"] as const;
 const TABLE_PHORICITIES = ["verbophoric", "substophoric"] as const;

@@ -1,67 +1,65 @@
 //
 
-import {Anatomy, getForm} from "ogorasso";
-import {Fragment, ReactElement} from "react";
+import {Anatomy, Voice, getForm} from "ogorasso";
+import {ReactElement} from "react";
 import {create} from "/source/component/create";
 import {useTrans} from "/source/hook/translation";
 
 
 export const InflectionViewVerbantTable = create(
-  require("./inflection-view.scss"), "InflectionViewVerbantTable",
+  require("./inflection-view-substant-table.scss"), "InflectionViewVerbantTable",
   function ({
     anatomy,
     baseInflection
   }: {
     anatomy: Anatomy,
-    baseInflection: {sort: "verbant", category: "base"}
+    baseInflection: VerbantBaseInflection
   }): ReactElement {
 
     const {trans} = useTrans("inflectionView");
 
     return (
-      <Fragment>
-        {TABLE_VOICES.map((voice) => (
-          <table styleName="table" key={voice}>
-            <thead>
-              <tr styleName="header">
-                <td styleName="corner"/>
-                {TABLE_TENSES.map((tense) => (
-                  <th styleName="label" colSpan={2} key={tense}>
-                    {trans(`tense.${tense}`)}
-                  </th>
-                ))}
-              </tr>
-              <tr styleName="header">
-                <td styleName="corner"/>
-                {TABLE_TENSES.map((tense) => TABLE_GENDERS.map((gender) => (
-                  <th styleName="label" key={gender}>
-                    {trans(`gender.${gender}`)}
-                  </th>
-                )))}
-              </tr>
-            </thead>
-            <tbody>
-              {TABLE_PERSONS.map((person) => (
-                <tr key={person}>
-                  <th styleName="side-label">{trans(`person.${person}`)}</th>
-                  {TABLE_TENSES.map((tense) => (
-                    TABLE_GENDERS.map((gender) => (
-                      <td styleName="form" key={`${tense}-${gender}`}>
-                        {getForm(anatomy, {...baseInflection, voice, tense, person, gender})}
-                      </td>
-                    ))
-                  ))}
-                </tr>
+      <table styleName="table">
+        <thead>
+          <tr styleName="header">
+            <td styleName="corner"/>
+            {TABLE_TENSES.map((tense) => (
+              <th styleName="label" colSpan={2} key={tense}>
+                {trans(`tense.${tense}`)}
+              </th>
+            ))}
+          </tr>
+          <tr styleName="header">
+            <td styleName="corner"/>
+            {TABLE_TENSES.map((tense) => TABLE_GENDERS.map((gender) => (
+              <th styleName="label" key={gender}>
+                {trans(`gender.${gender}`)}
+              </th>
+            )))}
+          </tr>
+        </thead>
+        <tbody>
+          {TABLE_PERSONS.map((person) => (
+            <tr key={person}>
+              <th styleName="label">{trans(`person.${person}`)}</th>
+              {TABLE_TENSES.map((tense) => (
+                TABLE_GENDERS.map((gender) => (
+                  <td styleName="form" key={`${tense}-${gender}`}>
+                    {getForm(anatomy, {...baseInflection, tense, person, gender})}
+                  </td>
+                ))
               ))}
-            </tbody>
-          </table>
-        ))}
-      </Fragment>
+            </tr>
+          ))}
+        </tbody>
+      </table>
     );
 
   }
 );
 
+
+type VerbantBaseInflection = {sort: "verbant", category: "base", voice: Voice};
 
 const TABLE_VOICES = ["active", "passive"] as const;
 const TABLE_TENSES = ["present", "past"] as const;
