@@ -3,7 +3,7 @@
 import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
 import {faKeyboard} from "@fortawesome/sharp-light-svg-icons";
 import {NormalWordParameter, WordMode, WordParameter, WordType} from "ogorasso";
-import {ReactElement, useCallback, useState} from "react";
+import {ReactElement, useCallback, useRef, useState} from "react";
 import {Controller} from "react-hook-form";
 import {Input} from "/source/component/atom/input";
 import {KeyboardPane} from "/source/component/compound/keyboard-pane";
@@ -15,6 +15,7 @@ import {useTrans} from "/source/hook/translation";
 import {AdditionalProps, aria, data} from "/source/module/data";
 import {DEFAULT_WORD_IGNORE_OPTIONS, toNormalWordParameter} from "/source/module/word-parameter";
 import {preventDefault} from "/source/util/form";
+import {mergeRefs} from "/source/util/ref";
 
 
 export const SearchWordForm = create(
@@ -33,9 +34,11 @@ export const SearchWordForm = create(
 
     const {form} = useSearchForm({parameter, debouncedNames: ["text"], toFormValue, fromFormValue, onCommit: onParameterCommit});
     const {register, control} = form;
+    const {ref: textRef, ...textField} = register("text");
+
+    const inputRef = useRef<HTMLInputElement>(null);
 
     const [showKeyboard, setShowKeyboard] = useState(false);
-
     const toggleShowKeyboard = useCallback(function (): void {
       setShowKeyboard((showKeyboard) => !showKeyboard);
     }, []);
@@ -43,7 +46,7 @@ export const SearchWordForm = create(
     return (
       <form styleName="root" onSubmit={preventDefault} {...rest}>
         <div styleName="input-container">
-          <Input styleName="input" type="search" {...register("text")}/>
+          <Input styleName="input" type="search" ref={mergeRefs(textRef, inputRef)} {...textField}/>
           <button
             styleName="input-button"
             type="button"
@@ -55,7 +58,7 @@ export const SearchWordForm = create(
         </div>
         <div styleName="keyboard" {...data({shown: showKeyboard})}>
           <div styleName="keyboard-inner">
-            <KeyboardPane/>
+            <KeyboardPane targetRef={inputRef}/>
           </div>
         </div>
         <div styleName="select">

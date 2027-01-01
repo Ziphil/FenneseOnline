@@ -1,8 +1,9 @@
 /* eslint-disable react/jsx-closing-bracket-location */
 
-import {ReactElement} from "react";
+import {ReactElement, useCallback} from "react";
 import {create} from "/source/component/create";
 import {AdditionalProps} from "/source/module/data";
+import {preventDefault} from "/source/util/form";
 
 
 export const KeyboardPaneButton = create(
@@ -10,15 +11,21 @@ export const KeyboardPaneButton = create(
   function ({
     char,
     diacritic = false,
+    onInsert,
     ...rest
   }: {
     char: string,
     diacritic?: boolean,
+    onInsert?: (char: string) => unknown,
     className?: string
   } & AdditionalProps): ReactElement {
 
+    const handleClick = useCallback(function (): void {
+      onInsert?.(char);
+    }, [char, onInsert]);
+
     return (
-      <button styleName="root" type="button" {...rest}>
+      <button styleName="root" type="button" onMouseDown={preventDefault} onClick={handleClick} {...rest}>
         {(diacritic) ? (
           <span styleName="stack">
             <span styleName="base">{"\u25CC"}</span>
