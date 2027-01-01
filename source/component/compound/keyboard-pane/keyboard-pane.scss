@@ -1,0 +1,20 @@
+@charset "utf-8";
+
+@use "/source/component/function.scss" as *;
+
+
+.root {
+  padding-block: 16rpx;
+  padding-inline: 16rpx;
+  row-gap: 8rpx;
+  column-gap: 8rpx;
+  background-color: color("surface-dark");
+  border: 1px solid color("border-card");
+  border-block-start: none;
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+}
+
+.root *[data-leftmost] {
+  grid-column: 1;
+}

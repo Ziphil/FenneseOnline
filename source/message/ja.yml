@@ -55,6 +55,10 @@ inflectionView:
     second: "二人称"
     firstPlural: "一人称複数"
     firstSingular: "一人称単数"
+searchWordForm:
+  keyboard:
+    show: "キーボードを表示"
+    hide: "キーボードを非表示"
 wordModeSelect:
   label:
     spelling: "単語"

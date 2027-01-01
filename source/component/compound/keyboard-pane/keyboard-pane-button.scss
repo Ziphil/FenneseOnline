@@ -1,0 +1,44 @@
+@charset "utf-8";
+
+@use "/source/component/function.scss" as *;
+
+
+.root {
+  padding-block: 4rpx;
+  font-size: 16rpx;
+  color: color("text");
+  border: 1px solid color("border-gray");
+  font-family: font-family("sans");
+  text-align: center;
+  display: block;
+  flex: 0 0 auto;
+  cursor: pointer;
+  transition: 0.1s color, 0.1s border-color, 0.1s background-color;
+  &:hover {
+    background-color: color("surface-gray");
+  }
+  &:focus-visible {
+    outline: 2px solid color("ring");
+    outline-offset: 0px;
+    z-index: 1;
+  }
+}
+
+.stack {
+  display: inline-grid;
+  justify-items: center;
+  position: relative;
+}
+
+.diacritic {
+  font-size: 24rpx;
+  grid-area: 1 / 1;
+  position: absolute;
+  translate: 0rpx -4rpx;
+}
+
+.base {
+  color: color("text-gray");
+  grid-area: 1 / 1;
+  translate: 0rpx 3rpx;
+}

@@ -11,6 +11,46 @@
   align-self: center;
 }
 
+.input-container {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.input-button {
+  inset-block: 0rpx;
+  inset-inline-end: 0rpx;
+  aspect-ratio: 1 / 1;
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  &:not(:hover) {
+    color: color("text-secondary");
+  }
+  &:hover {
+    color: color("text-secondary-hover");
+  }
+}
+
+.keyboard {
+  overflow: hidden;
+  interpolate-size: allow-keywords;
+  transition: 0.1s height, 0.1s visibility;
+  &:not([data-shown]) {
+    height: 0rpx;
+    visibility: hidden;
+  }
+  &[data-shown] {
+    height: auto;
+  }
+}
+
+.keyboard-inner {
+  padding-block-start: 0rpx;
+}
+
 .select {
   margin-block-start: 12rpx;
   row-gap: 0rpx;

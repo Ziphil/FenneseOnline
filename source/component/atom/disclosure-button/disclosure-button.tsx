@@ -23,7 +23,7 @@ export const DisclosureButton = create(
     className?: string
   } & AdditionalProps): ReactElement {
 
-    const handleClick = useCallback(() => {
+    const handleClick = useCallback(function (): void {
       setOpen(!open);
     }, [open, setOpen]);
 
