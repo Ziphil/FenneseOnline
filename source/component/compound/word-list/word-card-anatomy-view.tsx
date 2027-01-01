@@ -3,7 +3,7 @@
 import {Word} from "ogorasso";
 import {Fragment, ReactElement, useState} from "react";
 import {DisclosureButton} from "/source/component/atom/disclosure-button";
-import {InflectionView} from "/source/component/compound/inflection-view";
+import {InflectionPane} from "/source/component/compound/inflection-pane";
 import {WordLink} from "/source/component/compound/word-link";
 import {create} from "/source/component/create";
 import {useTrans} from "/source/hook/translation";
@@ -96,7 +96,7 @@ export const WordCardAnatomyView = create(
         {anatomy?.kind === "simplex" && (
           <div styleName="table" {...data({shown: showInflection})}>
             <div styleName="table-inner">
-              <InflectionView anatomy={anatomy}/>
+              <InflectionPane anatomy={anatomy}/>
             </div>
           </div>
         )}

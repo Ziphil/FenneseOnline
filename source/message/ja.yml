@@ -15,7 +15,7 @@ pagination:
   page: "ページ {number, number}"
 
 # compound
-inflectionView:
+inflectionPane:
   substantCategory:
     label: "屈折種別"
     base: "基本形"

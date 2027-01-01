@@ -6,8 +6,8 @@ import {create} from "/source/component/create";
 import {useTrans} from "/source/hook/translation";
 
 
-export const InflectionViewVerbantTable = create(
-  require("./inflection-view-substant-table.scss"), "InflectionViewVerbantTable",
+export const InflectionPaneVerbantTable = create(
+  require("./inflection-pane-substant-table.scss"), "InflectionPaneVerbantTable",
   function ({
     anatomy,
     baseInflection
@@ -16,7 +16,7 @@ export const InflectionViewVerbantTable = create(
     baseInflection: VerbantBaseInflection
   }): ReactElement {
 
-    const {trans} = useTrans("inflectionView");
+    const {trans} = useTrans("inflectionPane");
 
     return (
       <table styleName="root">
