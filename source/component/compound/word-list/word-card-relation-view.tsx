@@ -10,13 +10,13 @@ import {useTrans} from "/source/hook/translation";
 export const WordCardRelationView = create(
   require("./word-card-relation-view.scss"), "WordCardRelationView",
   function ({
-    title,
+    type,
     relations,
     index,
     ...rest
   }: {
-    title: string,
-    relations: Array<Relation>,
+    type: Relation<"word">["type"],
+    relations: Array<Relation<"word">>,
     index: number,
     className?: string
   }): ReactElement {
@@ -25,7 +25,9 @@ export const WordCardRelationView = create(
 
     return (
       <div styleName="root" {...rest}>
-        <dt styleName="title">{title}</dt>
+        <dt styleName="title">
+          {trans(`relationType.${type}`)}
+        </dt>
         <dd styleName="content">
           {relations.map((relation, index) => (
             <Fragment key={index}>

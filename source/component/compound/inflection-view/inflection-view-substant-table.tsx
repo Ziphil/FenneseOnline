@@ -45,7 +45,7 @@ export const InflectionViewSubstantTable = create(
               {TABLE_PHORICITIES.map((phoricity) => (
                 TABLE_GENDERS.map((gender) => (
                   <td styleName="form" className="sans" key={`${phoricity}-${gender}`}>
-                    {getForm(anatomy, {...baseInflection, phoricity, gender, case: caze})}
+                    {getForm(anatomy, {...baseInflection, phoricity, gender, case: caze}) ?? "—"}
                   </td>
                 ))
               ))}
@@ -60,7 +60,7 @@ export const InflectionViewSubstantTable = create(
 
 
 type SubstantBaseInflection =
-  {sort: "substant", category: "base", definiteness: Definiteness} |
+  {sort: "substant", category: "base", definiteness: Definiteness, short?: boolean} |
   {sort: "substant", category: "adjective", definiteness: Definiteness} |
   {sort: "verbant", category: "noun" | "adjective", voice: Voice, definiteness: Definiteness};
 

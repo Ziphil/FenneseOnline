@@ -19,7 +19,7 @@ export const WordCardSectionView = create(
     index,
     ...rest
   }: {
-    section: Section,
+    section: Section<"word">,
     index: number,
     className?: string
   }): ReactElement {
@@ -43,8 +43,8 @@ export const WordCardSectionView = create(
         {groupedRelations.length > 0 && (
           <WordCardItem title={trans("information.relation")}>
             <dl styleName="relation">
-              {groupedRelations.map(([title, relations], index) => (
-                <WordCardRelationView key={title} title={title} relations={relations} index={index}/>
+              {groupedRelations.map(([type, relations], index) => (
+                <WordCardRelationView key={type} type={type} relations={relations} index={index}/>
               ))}
             </dl>
           </WordCardItem>
@@ -57,14 +57,14 @@ export const WordCardSectionView = create(
 );
 
 
-function getGroupedRelations(section: Section): Array<[string, Array<Relation>]> {
-  const groupedRelations = new Map<string, Array<Relation>>();
+function getGroupedRelations(section: Section<"word">): Array<[Relation<"word">["type"], Array<Relation<"word">>]> {
+  const groupedRelations = new Map<Relation<"word">["type"], Array<Relation<"word">>>();
   for (const relation of section.relations) {
-    const title = relation.title;
-    if (groupedRelations.get(title) === undefined) {
-      groupedRelations.set(title, []);
+    const type = relation.type;
+    if (groupedRelations.get(type) === undefined) {
+      groupedRelations.set(type, []);
     }
-    groupedRelations.get(title)!.push(relation);
+    groupedRelations.get(type)!.push(relation);
   }
   return Array.from(groupedRelations);
 }

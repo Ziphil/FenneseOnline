@@ -13,18 +13,26 @@ export const WordCardEquivalentView = create(
     index,
     ...rest
   }: {
-    equivalent: Equivalent,
+    equivalent: Equivalent<"word">,
     index: number,
     className?: string
   }): ReactElement {
 
     const {trans} = useTrans("wordList");
 
+    const [category, subcategory] = equivalent.type;
+
     return (
       <div styleName="root" {...rest}>
-        {equivalent.titles.map((title) => (
-          <span styleName="category" key={title}>{title}</span>
-        ))}
+        {(category) && (
+          <span styleName="category">{trans(`category.${category}`)}</span>
+        )}
+        {(subcategory) && (
+          <span styleName="category">{trans(`subcategory.${subcategory}`)}</span>
+        )}
+        {(equivalent.genre) && (
+          <span styleName="genre">{equivalent.genre}</span>
+        )}
         {useMemo(() => createTermNode(equivalent.termString), [equivalent.termString])}
       </div>
     );
@@ -35,7 +43,7 @@ export const WordCardEquivalentView = create(
 
 function createTermNode(termString: string): ReactNode {
   try {
-    const regexp = new RegExp(/\[(.*?)\]\s*|⟨(.*?)⟩\s*|\((.*?)\)|～/, "g");
+    const regexp = new RegExp(/\[(.*?)\]\s*|\((.*?)\)|～/, "g");
     const nodes = [];
     let index = 0;
     let matchCount = 0;
@@ -49,11 +57,9 @@ function createTermNode(termString: string): ReactNode {
       if (match[0].startsWith("[")) {
         const structureNode = createStructureTermNode(match[0]);
         nodes.push(<span styleName="structure" key={nodes.length}>{structureNode}</span>);
-      } else if (match[0].startsWith("⟨")) {
-        nodes.push(<span styleName="field" key={nodes.length}>{match[2]}</span>);
       } else if (match[0].startsWith("(")) {
         nodes.push(<span styleName="paren" key={nodes.length}>{match[0]}</span>);
-      } else {
+      } else if (match[0] === "～") {
         nodes.push(<span styleName="wave" key={nodes.length}>{match[0]}</span>);
       }
       index = end;
