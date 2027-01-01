@@ -1,14 +1,13 @@
 //
 
-import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
-import {faAngleDown, faAngleUp} from "@fortawesome/sharp-light-svg-icons";
 import {Word} from "ogorasso";
-import {Fragment, ReactElement, useCallback, useState} from "react";
+import {Fragment, ReactElement, useState} from "react";
+import {DisclosureButton} from "/source/component/atom/disclosure-button";
 import {InflectionView} from "/source/component/compound/inflection-view";
 import {WordLink} from "/source/component/compound/word-link";
 import {create} from "/source/component/create";
 import {useTrans} from "/source/hook/translation";
-import {aria, data} from "/source/module/data";
+import {data} from "/source/module/data";
 
 
 export const WordCardAnatomyView = create(
@@ -24,10 +23,6 @@ export const WordCardAnatomyView = create(
     const {trans} = useTrans("wordList");
 
     const [showInflection, setShowInflection] = useState(false);
-
-    const toggleShowInflection = useCallback(() => {
-      setShowInflection((showInflection) => !showInflection);
-    }, []);
 
     const anatomyRelation = word.anatomy;
     const anatomy = word.anatomy?.toPlain() ?? null;
@@ -89,10 +84,12 @@ export const WordCardAnatomyView = create(
           </div>
           <div styleName="control">
             {anatomy?.kind === "simplex" && (
-              <button styleName="button" type="button" onClick={toggleShowInflection} {...aria({expanded: showInflection})}>
-                {trans(`inflection.${showInflection ? "hide" : "show"}`)}
-                <FontAwesomeIcon icon={showInflection ? faAngleUp : faAngleDown}/>
-              </button>
+              <DisclosureButton
+                open={showInflection}
+                setOpen={setShowInflection}
+                showLabel={trans("inflection.show")}
+                hideLabel={trans("inflection.hide")}
+              />
             )}
           </div>
         </div>

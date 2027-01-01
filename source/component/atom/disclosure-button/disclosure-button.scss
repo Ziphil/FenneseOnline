@@ -1,0 +1,43 @@
+@charset "utf-8";
+
+@use "/source/component/function.scss" as *;
+
+
+.root {
+  column-gap: 4rpx;
+  display: inline-grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  cursor: pointer;
+  transition: 0.1s color;
+  &[aria-expanded="true"] {
+    --icon-rotate: 180deg;
+  }
+  &[aria-expanded="false"] {
+    --icon-rotate: 0deg;
+  }
+  &:not(:hover) {
+    color: color("text-secondary-muted");
+  }
+  &:hover {
+    color: color("text-secondary-muted-hover");
+  }
+  &:focus-visible {
+    outline: 2px solid color("ring");
+    outline-offset: 0px;
+  }
+}
+
+.label {
+  grid-area: 1 / 1;
+  justify-self: end;
+  &:not([data-shown]) {
+    visibility: hidden;
+  }
+}
+
+.icon {
+  grid-area: 1 / 2;
+  rotate: var(--icon-rotate);
+  transition: 0.1s rotate;
+}
