@@ -92,9 +92,10 @@ wordList:
   anatomy:
     simplex: "単純語形成"
     compound: "複合語形成"
+    loan: "借用語幹"
     exceptional: "例外語幹"
-    preposition: "離辞語幹"
-    particle: "離辞語幹"
+    preposition: "前置辞語幹"
+    particle: "小辞語幹"
     unknown: "例外語幹"
   category:
     noun: "名詞"
