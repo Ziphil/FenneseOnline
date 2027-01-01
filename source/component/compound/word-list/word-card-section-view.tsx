@@ -33,14 +33,14 @@ export const WordCardSectionView = create(
         <h3 styleName="label">{toLatinNumeral(index + 1)}</h3>
         <section styleName="equivalent">
           <h4 styleName="equivalent-title" {...aria({hidden: true})}>{trans("section.equivalent")}</h4>
-          {section.equivalents.map((equivalent, index) => !equivalent.hidden && (
+          {section.equivalents.map((equivalent, index) => (!equivalent.hidden) && (
             <WordCardEquivalentView key={index} equivalent={equivalent} index={index}/>
           ))}
         </section>
-        {section.informations.map((information, index) => !information.hidden && (
+        {section.informations.map((information, index) => (!information.hidden) && (
           <WordCardInformationView key={index} information={information} index={index}/>
         ))}
-        {groupedRelations.length > 0 && (
+        {(groupedRelations.length > 0) && (
           <WordCardItem title={trans("information.relation")}>
             <dl styleName="relation">
               {groupedRelations.map(([type, relations], index) => (
