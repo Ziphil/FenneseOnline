@@ -33,7 +33,7 @@
   --ornament-size: 8rpx;
   width: var(--ornament-size);
   height: var(--ornament-size);
-  inset-inline-end: calc(0rpx - var(--ornament-size) / sqrt(2) + 1px);
+  inset-inline-end: calc(-0.5px - var(--ornament-size) / 2);
   inset-block-start: calc(0.5lh - var(--ornament-size) / 2 + 2px);
   background-color: color("text-primary");
   rotate: 45deg;
@@ -66,7 +66,7 @@
   position: absolute;
   grid-column: 2 / span 1;
   @include device("desktop") {
-    inset-block-start: 24rpx;
+    inset-block-start: 16rpx;
   }
   @include device("mobile") {
     inset-block-start: 36rpx;

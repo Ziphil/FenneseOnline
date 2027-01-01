@@ -40,10 +40,10 @@
   position: absolute;
   content: "";
   @include device("desktop") {
-    inset-inline-end: calc(0rpx - var(--ornament-size) / sqrt(2) + 1px);
+    inset-inline-end: calc(-0.5px - var(--ornament-size) / 2);
   }
   @include device("mobile") {
-    inset-inline-start: calc(0rpx - var(--ornament-size) / sqrt(2) + 2px);
+    inset-inline-start: calc(0.5px - var(--ornament-size) / 2);
   }
 }
 
