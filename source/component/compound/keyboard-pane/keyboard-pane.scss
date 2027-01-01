@@ -14,7 +14,3 @@
   display: grid;
   grid-template-columns: repeat(8, 1fr);
 }
-
-.root *[data-leftmost] {
-  grid-column: 1;
-}

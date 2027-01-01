@@ -31,14 +31,14 @@
 }
 
 .diacritic {
-  font-size: 24rpx;
+  font-size: 20rpx;
   grid-area: 1 / 1;
   position: absolute;
-  translate: 0rpx -4rpx;
+  translate: 0rpx -2rpx;
 }
 
 .base {
   color: color("text-gray");
   grid-area: 1 / 1;
-  translate: 0rpx 3rpx;
+  translate: 0rpx 2rpx;
 }
