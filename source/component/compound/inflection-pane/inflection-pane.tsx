@@ -3,12 +3,12 @@
 import {Anatomy, getInflectionSort} from "ogorasso";
 import {ReactElement} from "react";
 import {create} from "/source/component/create";
-import {InflectionViewSubstantView} from "./inflection-view-substant-view";
-import {InflectionViewVerbantView} from "./inflection-view-verbant-view";
+import {InflectionPaneSubstantView} from "./inflection-pane-substant-view";
+import {InflectionPaneVerbantView} from "./inflection-pane-verbant-view";
 
 
-export const InflectionView = create(
-  require("./inflection-view.scss"), "InflectionView",
+export const InflectionPane = create(
+  require("./inflection-pane.scss"), "InflectionPane",
   function ({
     anatomy,
     ...rest
@@ -22,9 +22,9 @@ export const InflectionView = create(
     return (
       <div styleName="root" {...rest}>
         {(inflectionSort === "substant") ? (
-          <InflectionViewSubstantView anatomy={anatomy}/>
+          <InflectionPaneSubstantView anatomy={anatomy}/>
         ) : (inflectionSort === "verbant") ? (
-          <InflectionViewVerbantView anatomy={anatomy}/>
+          <InflectionPaneVerbantView anatomy={anatomy}/>
         ) : null}
       </div>
     );

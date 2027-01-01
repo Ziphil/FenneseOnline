@@ -1,14 +1,13 @@
 //
 
-import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
-import {faAngleDown, faAngleUp} from "@fortawesome/sharp-light-svg-icons";
 import {Word} from "ogorasso";
-import {Fragment, ReactElement, useCallback, useState} from "react";
-import {InflectionView} from "/source/component/compound/inflection-view";
+import {Fragment, ReactElement, useState} from "react";
+import {DisclosureButton} from "/source/component/atom/disclosure-button";
+import {InflectionPane} from "/source/component/compound/inflection-pane";
 import {WordLink} from "/source/component/compound/word-link";
 import {create} from "/source/component/create";
 import {useTrans} from "/source/hook/translation";
-import {aria, data} from "/source/module/data";
+import {data} from "/source/module/data";
 
 
 export const WordCardAnatomyView = create(
@@ -25,12 +24,10 @@ export const WordCardAnatomyView = create(
 
     const [showInflection, setShowInflection] = useState(false);
 
-    const toggleShowInflection = useCallback(() => {
-      setShowInflection((showInflection) => !showInflection);
-    }, []);
-
     const anatomyRelation = word.anatomy;
     const anatomy = word.anatomy?.toPlain() ?? null;
+
+    const canShowInflection = anatomy?.kind === "simplex";
 
     return (
       <div styleName="root" {...rest}>
@@ -87,19 +84,21 @@ export const WordCardAnatomyView = create(
               </div>
             ) : null}
           </div>
-          <div styleName="control">
-            {anatomy?.kind === "simplex" && (
-              <button styleName="button" type="button" onClick={toggleShowInflection} {...aria({expanded: showInflection})}>
-                {trans(`inflection.${showInflection ? "hide" : "show"}`)}
-                <FontAwesomeIcon icon={showInflection ? faAngleUp : faAngleDown}/>
-              </button>
-            )}
-          </div>
+          {(canShowInflection) && (
+            <div styleName="control">
+              <DisclosureButton
+                open={showInflection}
+                setOpen={setShowInflection}
+                showLabel={trans("inflection.show")}
+                hideLabel={trans("inflection.hide")}
+              />
+            </div>
+          )}
         </div>
-        {anatomy?.kind === "simplex" && (
-          <div styleName="table" {...data({shown: showInflection})}>
-            <div styleName="table-inner">
-              <InflectionView anatomy={anatomy}/>
+        {(canShowInflection) && (
+          <div styleName="pane" {...data({shown: showInflection})}>
+            <div styleName="pane-inner">
+              <InflectionPane anatomy={anatomy}/>
             </div>
           </div>
         )}

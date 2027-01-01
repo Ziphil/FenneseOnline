@@ -6,8 +6,8 @@ import {create} from "/source/component/create";
 import {useTrans} from "/source/hook/translation";
 
 
-export const InflectionViewSubstantTable = create(
-  require("./inflection-view-substant-table.scss"), "InflectionViewSubstantTable",
+export const InflectionPaneSubstantTable = create(
+  require("./inflection-pane-substant-table.scss"), "InflectionPaneSubstantTable",
   function ({
     anatomy,
     baseInflection
@@ -16,7 +16,7 @@ export const InflectionViewSubstantTable = create(
     baseInflection: SubstantBaseInflection
   }): ReactElement {
 
-    const {trans} = useTrans("inflectionView");
+    const {trans} = useTrans("inflectionPane");
 
     return (
       <table styleName="root">
@@ -45,7 +45,7 @@ export const InflectionViewSubstantTable = create(
               {TABLE_PHORICITIES.map((phoricity) => (
                 TABLE_GENDERS.map((gender) => (
                   <td styleName="form" className="sans" key={`${phoricity}-${gender}`}>
-                    {getForm(anatomy, {...baseInflection, phoricity, gender, case: caze})}
+                    {getForm(anatomy, {...baseInflection, phoricity, gender, case: caze}) ?? "—"}
                   </td>
                 ))
               ))}
@@ -60,7 +60,7 @@ export const InflectionViewSubstantTable = create(
 
 
 type SubstantBaseInflection =
-  {sort: "substant", category: "base", definiteness: Definiteness} |
+  {sort: "substant", category: "base", definiteness: Definiteness, short?: boolean} |
   {sort: "substant", category: "adjective", definiteness: Definiteness} |
   {sort: "verbant", category: "noun" | "adjective", voice: Voice, definiteness: Definiteness};
 

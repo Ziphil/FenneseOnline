@@ -6,19 +6,19 @@ import {Segment, SegmentGroup} from "/source/component/atom/segment-group";
 import {create} from "/source/component/create";
 import {useTrans} from "/source/hook/translation";
 import {data} from "/source/module/data";
-import {InflectionViewSubstantTable} from "./inflection-view-substant-table";
-import {InflectionViewVerbantTable} from "./inflection-view-verbant-table";
+import {InflectionPaneSubstantTable} from "./inflection-pane-substant-table";
+import {InflectionPaneVerbantTable} from "./inflection-pane-verbant-table";
 
 
-export const InflectionViewVerbantView = create(
-  require("./inflection-view-substant-view.scss"), "InflectionViewVerbantView",
+export const InflectionPaneVerbantView = create(
+  require("./inflection-pane-substant-view.scss"), "InflectionPaneVerbantView",
   function ({
     anatomy
   }: {
     anatomy: Anatomy
   }): ReactElement {
 
-    const {trans} = useTrans("inflectionView");
+    const {trans} = useTrans("inflectionPane");
 
     const [shownCategory, setShownCategory] = useState<(typeof SELECT_CATEGORIES)[number]>("base");
     const [shownVoice, setShownVoice] = useState<(typeof SELECT_VOICES)[number]>("active");
@@ -60,11 +60,11 @@ export const InflectionViewVerbantView = create(
           {SELECT_CATEGORIES.map((category) => SELECT_VOICES.map((voice) => (
             (category === "base") ? (
               <div styleName="page" key={`${category}-${voice}`} {...data({shown: category === shownCategory && voice === shownVoice})}>
-                <InflectionViewVerbantTable anatomy={anatomy} baseInflection={{sort: "verbant", category: "base", voice}}/>
+                <InflectionPaneVerbantTable anatomy={anatomy} baseInflection={{sort: "verbant", category: "base", voice}}/>
               </div>
             ) : SELECT_DEFINITENESSES.map((definiteness) => (
               <div styleName="page" key={`${category}-${voice}-${definiteness}`} {...data({shown: category === shownCategory && voice === shownVoice && definiteness === shownDefiniteness})}>
-                <InflectionViewSubstantTable anatomy={anatomy} baseInflection={{sort: "verbant", category, voice, definiteness}}/>
+                <InflectionPaneSubstantTable anatomy={anatomy} baseInflection={{sort: "verbant", category, voice, definiteness}}/>
               </div>
             ))
           )))}

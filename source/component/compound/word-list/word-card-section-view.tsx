@@ -19,7 +19,7 @@ export const WordCardSectionView = create(
     index,
     ...rest
   }: {
-    section: Section,
+    section: Section<"word">,
     index: number,
     className?: string
   }): ReactElement {
@@ -33,18 +33,18 @@ export const WordCardSectionView = create(
         <h3 styleName="label">{toLatinNumeral(index + 1)}</h3>
         <section styleName="equivalent">
           <h4 styleName="equivalent-title" {...aria({hidden: true})}>{trans("section.equivalent")}</h4>
-          {section.equivalents.map((equivalent, index) => !equivalent.hidden && (
+          {section.equivalents.map((equivalent, index) => (!equivalent.hidden) && (
             <WordCardEquivalentView key={index} equivalent={equivalent} index={index}/>
           ))}
         </section>
-        {section.informations.map((information, index) => !information.hidden && (
+        {section.informations.map((information, index) => (!information.hidden) && (
           <WordCardInformationView key={index} information={information} index={index}/>
         ))}
-        {groupedRelations.length > 0 && (
+        {(groupedRelations.length > 0) && (
           <WordCardItem title={trans("information.relation")}>
             <dl styleName="relation">
-              {groupedRelations.map(([title, relations], index) => (
-                <WordCardRelationView key={title} title={title} relations={relations} index={index}/>
+              {groupedRelations.map(([type, relations], index) => (
+                <WordCardRelationView key={type} type={type} relations={relations} index={index}/>
               ))}
             </dl>
           </WordCardItem>
@@ -57,14 +57,14 @@ export const WordCardSectionView = create(
 );
 
 
-function getGroupedRelations(section: Section): Array<[string, Array<Relation>]> {
-  const groupedRelations = new Map<string, Array<Relation>>();
+function getGroupedRelations(section: Section<"word">): Array<[Relation<"word">["type"], Array<Relation<"word">>]> {
+  const groupedRelations = new Map<Relation<"word">["type"], Array<Relation<"word">>>();
   for (const relation of section.relations) {
-    const title = relation.title;
-    if (groupedRelations.get(title) === undefined) {
-      groupedRelations.set(title, []);
+    const type = relation.type;
+    if (groupedRelations.get(type) === undefined) {
+      groupedRelations.set(type, []);
     }
-    groupedRelations.get(title)!.push(relation);
+    groupedRelations.get(type)!.push(relation);
   }
   return Array.from(groupedRelations);
 }

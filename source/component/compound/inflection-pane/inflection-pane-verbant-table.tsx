@@ -6,8 +6,8 @@ import {create} from "/source/component/create";
 import {useTrans} from "/source/hook/translation";
 
 
-export const InflectionViewVerbantTable = create(
-  require("./inflection-view-substant-table.scss"), "InflectionViewVerbantTable",
+export const InflectionPaneVerbantTable = create(
+  require("./inflection-pane-substant-table.scss"), "InflectionPaneVerbantTable",
   function ({
     anatomy,
     baseInflection
@@ -16,7 +16,7 @@ export const InflectionViewVerbantTable = create(
     baseInflection: VerbantBaseInflection
   }): ReactElement {
 
-    const {trans} = useTrans("inflectionView");
+    const {trans} = useTrans("inflectionPane");
 
     return (
       <table styleName="root">
@@ -45,7 +45,7 @@ export const InflectionViewVerbantTable = create(
               {TABLE_TENSES.map((tense) => (
                 TABLE_GENDERS.map((gender) => (
                   <td styleName="form" className="sans" key={`${tense}-${gender}`}>
-                    {getForm(anatomy, {...baseInflection, tense, person, gender})}
+                    {getForm(anatomy, {...baseInflection, tense, person, gender}) ?? "—"}
                   </td>
                 ))
               ))}
@@ -61,7 +61,6 @@ export const InflectionViewVerbantTable = create(
 
 type VerbantBaseInflection = {sort: "verbant", category: "base", voice: Voice};
 
-const TABLE_VOICES = ["active", "passive"] as const;
 const TABLE_TENSES = ["present", "past"] as const;
 const TABLE_PERSONS = ["thirdDefinite", "thirdIndefinite", "second", "firstPlural", "firstSingular"] as const;
 const TABLE_GENDERS = ["water", "fire"] as const;

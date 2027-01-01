@@ -27,21 +27,6 @@
   flex: 0 0 auto;
 }
 
-.button {
-  cursor: pointer;
-  transition: 0.1s color;
-  &:not(:hover) {
-    color: color("text-secondary-muted");
-  }
-  &:hover {
-    color: color("text-secondary-muted-hover");
-  }
-  &:focus-visible {
-    outline: 2px solid color("ring");
-    outline-offset: 0px;
-  }
-}
-
 .label {
   margin-inline-end: calc(12rpx - 0.125em);
   font-size: 12rpx;
@@ -73,7 +58,7 @@
   margin-inline: 2rpx;
 }
 
-.table {
+.pane {
   overflow: hidden;
   interpolate-size: allow-keywords;
   transition: 0.1s height, 0.1s visibility;
@@ -86,6 +71,6 @@
   }
 }
 
-.table-inner {
+.pane-inner {
   padding-block-start: 24rpx;
 }

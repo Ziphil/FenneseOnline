@@ -26,8 +26,8 @@ export const WordCardInformationView = create(
     const {trans} = useTrans("wordList");
 
     return (
-      <WordCardItem title={(information.kind !== "other") ? trans(`information.${information.kind}`) : ""} {...rest}>
-        {(information.kind === "comparison") && (
+      <WordCardItem title={(information.type !== "other") ? trans(`information.${information.type}`) : ""} {...rest}>
+        {(information.type === "comparison") && (
           <div styleName="comparison">
             <span styleName="comparison-bracket" {...data({position: "left"})}>⟪</span>
             {information.comparedWords.map((word, index) => (

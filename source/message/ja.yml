@@ -15,7 +15,7 @@ pagination:
   page: "ページ {number, number}"
 
 # compound
-inflectionView:
+inflectionPane:
   substantCategory:
     label: "屈折種別"
     base: "基本形"
@@ -55,6 +55,10 @@ inflectionView:
     second: "二人称"
     firstPlural: "一人称複数"
     firstSingular: "一人称単数"
+searchWordForm:
+  keyboard:
+    show: "キーボードを表示"
+    hide: "キーボードを非表示"
 wordModeSelect:
   label:
     spelling: "単語"
@@ -88,10 +92,34 @@ wordList:
   anatomy:
     simplex: "単純語形成"
     compound: "複合語形成"
+    loan: "借用語幹"
     exceptional: "例外語幹"
-    preposition: "離辞語幹"
-    particle: "離辞語幹"
+    preposition: "前置辞語幹"
+    particle: "小辞語幹"
     unknown: "例外語幹"
+  category:
+    noun: "名詞"
+    adjective: "形容詞"
+    adverb: "副詞"
+    adpredicative: "連述詞"
+    omnimodic: "汎詞"
+    verb: "動詞"
+    interjection: "間投詞"
+    preposition: "前置辞"
+    particle: "小辞"
+    conjunction: "連結辞"
+    functional: "機能辞"
+  subcategory:
+    water: "水類"
+    fire: "火類"
+    biclass: "両類"
+    simple: "単純型"
+    k: "K 型"
+  relationType:
+    synonymous: "類義語素"
+    antonymous: "対義語素"
+    interchangeable: "同義語素"
+    other: "その他"
   inflection: 
     show: "屈折表を見る"
     hide: "屈折表を隠す"

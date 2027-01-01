@@ -6,18 +6,18 @@ import {Segment, SegmentGroup} from "/source/component/atom/segment-group";
 import {create} from "/source/component/create";
 import {useTrans} from "/source/hook/translation";
 import {data} from "/source/module/data";
-import {InflectionViewSubstantTable} from "./inflection-view-substant-table";
+import {InflectionPaneSubstantTable} from "./inflection-pane-substant-table";
 
 
-export const InflectionViewSubstantView = create(
-  require("./inflection-view-substant-view.scss"), "InflectionViewSubstantView",
+export const InflectionPaneSubstantView = create(
+  require("./inflection-pane-substant-view.scss"), "InflectionPaneSubstantView",
   function ({
     anatomy
   }: {
     anatomy: Anatomy
   }): ReactElement {
 
-    const {trans} = useTrans("inflectionView");
+    const {trans} = useTrans("inflectionPane");
 
     const [shownCategory, setShownCategory] = useState<(typeof SELECT_CATEGORIES)[number]>("base");
     const [shownDefiniteness, setShowDefiniteness] = useState<(typeof SELECT_DEFINITENESSES)[number]>("indefinite");
@@ -45,7 +45,7 @@ export const InflectionViewSubstantView = create(
         <div styleName="page-list">
           {SELECT_CATEGORIES.map((category) => SELECT_DEFINITENESSES.map((definiteness) => (
             <div styleName="page" key={`${category}-${definiteness}`} {...data({shown: category === shownCategory && definiteness === shownDefiniteness})}>
-              <InflectionViewSubstantTable anatomy={anatomy} baseInflection={{sort: "substant", category, definiteness}}/>
+              <InflectionPaneSubstantTable anatomy={anatomy} baseInflection={{sort: "substant", category, definiteness}}/>
             </div>
           )))}
         </div>
