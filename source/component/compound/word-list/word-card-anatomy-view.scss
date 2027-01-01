@@ -58,7 +58,7 @@
   margin-inline: 2rpx;
 }
 
-.table {
+.pane {
   overflow: hidden;
   interpolate-size: allow-keywords;
   transition: 0.1s height, 0.1s visibility;
@@ -71,6 +71,6 @@
   }
 }
 
-.table-inner {
+.pane-inner {
   padding-block-start: 24rpx;
 }

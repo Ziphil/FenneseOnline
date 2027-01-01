@@ -27,6 +27,8 @@ export const WordCardAnatomyView = create(
     const anatomyRelation = word.anatomy;
     const anatomy = word.anatomy?.toPlain() ?? null;
 
+    const canShowInflection = anatomy?.kind === "simplex";
+
     return (
       <div styleName="root" {...rest}>
         <div styleName="top">
@@ -82,20 +84,20 @@ export const WordCardAnatomyView = create(
               </div>
             ) : null}
           </div>
-          <div styleName="control">
-            {anatomy?.kind === "simplex" && (
+          {(canShowInflection) && (
+            <div styleName="control">
               <DisclosureButton
                 open={showInflection}
                 setOpen={setShowInflection}
                 showLabel={trans("inflection.show")}
                 hideLabel={trans("inflection.hide")}
               />
-            )}
-          </div>
+            </div>
+          )}
         </div>
-        {anatomy?.kind === "simplex" && (
-          <div styleName="table" {...data({shown: showInflection})}>
-            <div styleName="table-inner">
+        {(canShowInflection) && (
+          <div styleName="pane" {...data({shown: showInflection})}>
+            <div styleName="pane-inner">
               <InflectionPane anatomy={anatomy}/>
             </div>
           </div>
