@@ -1,7 +1,7 @@
 //
 
-import {Anatomy} from "ogorasso";
-import {Fragment, ReactElement, useState} from "react";
+import {Anatomy, Definiteness, Voice, isInflectionPossible} from "ogorasso";
+import {Fragment, ReactElement, useMemo, useState} from "react";
 import {Segment, SegmentGroup} from "/source/component/atom/segment-group";
 import {create} from "/source/component/create";
 import {useTrans} from "/source/hook/translation";
@@ -20,29 +20,42 @@ export const InflectionPaneVerbantView = create(
 
     const {trans} = useTrans("inflectionPane");
 
-    const [shownCategory, setShownCategory] = useState<(typeof SELECT_CATEGORIES)[number]>("base");
-    const [shownVoice, setShownVoice] = useState<(typeof SELECT_VOICES)[number]>("active");
-    const [shownDefiniteness, setShowDefiniteness] = useState<(typeof SELECT_DEFINITENESSES)[number]>("indefinite");
+    const [shownCategory, setShownCategory] = useState<VerbantInflectionCategory>(SELECT_CATEGORIES[0]);
+    const [shownVoice, setShownVoice] = useState<Voice>(SELECT_VOICES[0]);
+    const [shownDefiniteness, setShowDefiniteness] = useState<Definiteness>(SELECT_DEFINITENESSES[0]);
+
+    const possibleVoices = useMemo(() => new Set<Voice>([
+      "active",
+      ...((isInflectionPossible(anatomy, {sort: "verbant", voice: "passive"})) ? ["passive"] as const : [])
+    ]), [anatomy]);
 
     return (
       <Fragment>
         <dl styleName="select-table">
-          <dt styleName="select-label">{trans("varbantCategory.label")}</dt>
-          <dd>
-            <SegmentGroup value={shownCategory} onSet={setShownCategory}>
-              {SELECT_CATEGORIES.map((category) => (
-                <Segment value={category} key={category}>{trans(`varbantCategory.${category}`)}</Segment>
-              ))}
-            </SegmentGroup>
-          </dd>
-          <dt styleName="select-label">{trans("voice.label")}</dt>
-          <dd>
-            <SegmentGroup value={shownVoice} onSet={setShownVoice}>
-              {SELECT_VOICES.map((voice) => (
-                <Segment value={voice} key={voice}>{trans(`voice.${voice}`)}</Segment>
-              ))}
-            </SegmentGroup>
-          </dd>
+          {(true) && (
+            <>
+              <dt styleName="select-label">{trans("varbantCategory.label")}</dt>
+              <dd>
+                <SegmentGroup value={shownCategory} onSet={setShownCategory}>
+                  {SELECT_CATEGORIES.map((category) => (
+                    <Segment value={category} key={category}>{trans(`varbantCategory.${category}`)}</Segment>
+                  ))}
+                </SegmentGroup>
+              </dd>
+            </>
+          )}
+          {(possibleVoices.size > 1) && (
+            <>
+              <dt styleName="select-label">{trans("voice.label")}</dt>
+              <dd>
+                <SegmentGroup value={shownVoice} onSet={setShownVoice}>
+                  {SELECT_VOICES.map((voice) => (possibleVoices.has(voice)) && (
+                    <Segment value={voice} key={voice}>{trans(`voice.${voice}`)}</Segment>
+                  ))}
+                </SegmentGroup>
+              </dd>
+            </>
+          )}
           {(shownCategory !== "base") && (
             <>
               <dt styleName="select-label">{trans("definiteness.label")}</dt>
@@ -79,3 +92,5 @@ export const InflectionPaneVerbantView = create(
 const SELECT_CATEGORIES = ["base", "noun", "adjective"] as const;
 const SELECT_VOICES = ["active", "passive"] as const;
 const SELECT_DEFINITENESSES = ["indefinite", "definite"] as const;
+
+type VerbantInflectionCategory = (typeof SELECT_CATEGORIES)[number];

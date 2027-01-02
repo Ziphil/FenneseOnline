@@ -27,7 +27,7 @@ export const WordCardAnatomyView = create(
     const anatomyRelation = word.anatomy;
     const anatomy = word.anatomy?.toPlain() ?? null;
 
-    const canShowInflection = anatomy?.kind === "simplex";
+    const canShowInflection = anatomy !== null && (anatomy.kind === "simplex" || anatomy.kind === "exceptional");
 
     return (
       <div styleName="root" {...rest}>
