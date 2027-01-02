@@ -22,11 +22,13 @@ export const InflectionPaneSubstantView = create(
 
     const {trans} = useTrans("inflectionPane");
 
+    const short = isSubstantBaseFormShort(anatomy);
+
     const {possibleCategories, possibleDefinitenesses, isAdverbPossible, isPrepositionalPossible} = useMemo(() => {
       const possibleCategories = [] as Array<SubstantInflectionCategory>;
       const possibleDefinitenesses = [] as Array<Definiteness>;
-      const isBaseIndefinitePossible = isInflectionPossible(anatomy, {sort: "substant", category: "base", definiteness: "indefinite"});
-      const isBaseDefinitePossible = isInflectionPossible(anatomy, {sort: "substant", category: "base", definiteness: "definite"});
+      const isBaseIndefinitePossible = isInflectionPossible(anatomy, {sort: "substant", category: "base", definiteness: "indefinite", short});
+      const isBaseDefinitePossible = isInflectionPossible(anatomy, {sort: "substant", category: "base", definiteness: "definite", short});
       const isAdjectivePossible = isInflectionPossible(anatomy, {sort: "substant", category: "adjective"});
       const isAdverbPossible = isInflectionPossible(anatomy, {sort: "substant", category: "adverb"});
       const isPrepositionalPossible = isInflectionPossible(anatomy, {sort: "substant", category: "prepositional"});
@@ -49,12 +51,10 @@ export const InflectionPaneSubstantView = create(
         possibleDefinitenesses.push("definite");
       }
       return {possibleCategories, possibleDefinitenesses, isAdverbPossible, isPrepositionalPossible};
-    }, [anatomy]);
+    }, [anatomy, short]);
 
     const [shownCategory, setShownCategory] = useState<SubstantInflectionCategory>(possibleCategories[0]);
     const [shownDefiniteness, setShowDefiniteness] = useState<Definiteness>(possibleDefinitenesses[0]);
-
-    const short = isSubstantBaseFormShort(anatomy);
 
     return (
       <Fragment>

@@ -79,7 +79,7 @@ export const InflectionPaneSubstantTable = create(
 
 
 type SubstantBaseInflection =
-  {sort: "substant", category: "base", definiteness: Definiteness, short?: boolean} |
+  {sort: "substant", category: "base", definiteness: Definiteness, short: boolean} |
   {sort: "substant", category: "adjective", definiteness: Definiteness} |
   {sort: "verbant", category: "noun" | "adjective", voice: Voice, definiteness: Definiteness};
 
