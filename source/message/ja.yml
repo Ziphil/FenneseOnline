@@ -20,6 +20,9 @@ inflectionPane:
     label: "屈折種別"
     base: "基本形"
     adjective: "形容詞形"
+    adverb: "副詞形"
+    prepositional: "前置形"
+    other: "その他"
   varbantCategory:
     label: "屈折種別"
     base: "基本形"
@@ -38,6 +41,9 @@ inflectionPane:
     ablative: "奪格"
     instrumental: "具格"
     locative: "処格"
+  adverbType:
+    simple: "単純型"
+    k: "K 型"
   definiteness:
     label: "定性"
     indefinite: "不定"

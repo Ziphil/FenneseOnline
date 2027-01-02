@@ -1,37 +1,54 @@
 //
 
-import {Anatomy, Definiteness, Voice, getForm} from "ogorasso";
-import {ReactElement} from "react";
+import {Anatomy, Definiteness, InflectionForActuality, Voice, Word, isInflectionActual} from "ogorasso";
+import {ReactElement, useMemo} from "react";
 import {create} from "/source/component/create";
 import {useTrans} from "/source/hook/translation";
+import {data} from "/source/module/data";
+import {InflectionPaneFormView} from "./inflection-pane-form-view";
 
 
 export const InflectionPaneSubstantTable = create(
   require("./inflection-pane-substant-table.scss"), "InflectionPaneSubstantTable",
   function ({
+    word,
     anatomy,
-    baseInflection
+    baseInflection,
+    isWaterPossible = true
   }: {
+    word: Word,
     anatomy: Anatomy,
-    baseInflection: SubstantBaseInflection
+    baseInflection: SubstantBaseInflection,
+    isWaterPossible?: boolean
   }): ReactElement {
 
     const {trans} = useTrans("inflectionPane");
 
+    const {isWaterActual, isFireActual} = useMemo(() => {
+      const equivalentTypes = word.sections.flatMap((section) => section.equivalents.map((equivalent) => equivalent.type));
+      if (baseInflection.sort === "substant") {
+        const isWaterActual = isInflectionActual(equivalentTypes, {...baseInflection, gender: "water"} as InflectionForActuality);
+        const isFireActual = isInflectionActual(equivalentTypes, {...baseInflection, gender: "fire"} as InflectionForActuality);
+        return {isWaterActual, isFireActual};
+      } else {
+        return {isWaterActual: true, isFireActual: true};
+      }
+    }, [word, baseInflection]);
+
     return (
-      <table styleName="root">
+      <table styleName="root" {...data({size: (isWaterPossible) ? 4 : 2})}>
         <thead>
           <tr>
             <td/>
             {TABLE_PHORICITIES.map((phoricity) => (
-              <th styleName="label" colSpan={2} key={phoricity}>
+              <th styleName="label" colSpan={(isWaterPossible) ? 2 : 1} key={phoricity}>
                 {trans(`phoricity.${phoricity}`)}
               </th>
             ))}
           </tr>
           <tr>
             <td/>
-            {TABLE_PHORICITIES.map((phoricity) => TABLE_GENDERS.map((gender) => (
+            {TABLE_PHORICITIES.map((phoricity) => TABLE_GENDERS.map((gender) => (gender !== "water" || isWaterPossible) && (
               <th styleName="label" key={gender}>
                 {trans(`gender.${gender}`)}
               </th>
@@ -43,9 +60,11 @@ export const InflectionPaneSubstantTable = create(
             <tr key={caze}>
               <th styleName="label">{trans(`case.${caze}`)}</th>
               {TABLE_PHORICITIES.map((phoricity) => (
-                TABLE_GENDERS.map((gender) => (
-                  <td styleName="form" className="sans" key={`${phoricity}-${gender}`}>
-                    {getForm(anatomy, {...baseInflection, phoricity, gender, case: caze}) ?? "—"}
+                TABLE_GENDERS.map((gender) => (gender !== "water" || isWaterPossible) && (
+                  <td styleName="form" key={`${phoricity}-${gender}`}>
+                    <InflectionPaneFormView actual={(gender === "water") ? isWaterActual : isFireActual}>
+                      {word.getForm({...baseInflection, phoricity, gender, case: caze})}
+                    </InflectionPaneFormView>
                   </td>
                 ))
               ))}
@@ -60,7 +79,7 @@ export const InflectionPaneSubstantTable = create(
 
 
 type SubstantBaseInflection =
-  {sort: "substant", category: "base", definiteness: Definiteness, short?: boolean} |
+  {sort: "substant", category: "base", definiteness: Definiteness, short: boolean} |
   {sort: "substant", category: "adjective", definiteness: Definiteness} |
   {sort: "verbant", category: "noun" | "adjective", voice: Voice, definiteness: Definiteness};
 

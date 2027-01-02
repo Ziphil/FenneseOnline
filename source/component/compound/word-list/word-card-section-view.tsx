@@ -1,6 +1,6 @@
 //
 
-import {Relation, Section} from "ogorasso";
+import {Relation, RelationTypeOf, Section} from "ogorasso";
 import {ReactElement, useMemo} from "react";
 import {create} from "/source/component/create";
 import {useTrans} from "/source/hook/translation";
@@ -57,8 +57,8 @@ export const WordCardSectionView = create(
 );
 
 
-function getGroupedRelations(section: Section<"word">): Array<[Relation<"word">["type"], Array<Relation<"word">>]> {
-  const groupedRelations = new Map<Relation<"word">["type"], Array<Relation<"word">>>();
+function getGroupedRelations(section: Section<"word">): Array<[RelationTypeOf["word"], Array<Relation<"word">>]> {
+  const groupedRelations = new Map<RelationTypeOf["word"], Array<Relation<"word">>>();
   for (const relation of section.relations) {
     const type = relation.type;
     if (groupedRelations.get(type) === undefined) {

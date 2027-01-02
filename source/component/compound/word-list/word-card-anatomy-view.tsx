@@ -27,7 +27,7 @@ export const WordCardAnatomyView = create(
     const anatomyRelation = word.anatomy;
     const anatomy = word.anatomy?.toPlain() ?? null;
 
-    const canShowInflection = anatomy?.kind === "simplex";
+    const canShowInflection = anatomy !== null && (anatomy.kind === "simplex" || anatomy.kind === "exceptional");
 
     return (
       <div styleName="root" {...rest}>
@@ -65,12 +65,6 @@ export const WordCardAnatomyView = create(
                     </Fragment>
                   ))))}
               </div>
-            ) : (anatomy?.kind === "exceptional") ? (
-              <div styleName="list">
-                <span styleName="list-item">
-                  <span styleName="spelling" className="sans">{anatomy.spelling}</span>
-                </span>
-              </div>
             ) : (anatomyRelation?.kind === "compound") ? (
               <div styleName="list">
                 {anatomyRelation.constituents.map((constituent, index) => (
@@ -98,7 +92,7 @@ export const WordCardAnatomyView = create(
         {(canShowInflection) && (
           <div styleName="pane" {...data({shown: showInflection})}>
             <div styleName="pane-inner">
-              <InflectionPane anatomy={anatomy}/>
+              <InflectionPane word={word}/>
             </div>
           </div>
         )}
