@@ -1,6 +1,6 @@
 //
 
-import {Relation} from "ogorasso";
+import {Relation, RelationTypeOf} from "ogorasso";
 import {Fragment, ReactElement} from "react";
 import {WordLink} from "/source/component/compound/word-link";
 import {create} from "/source/component/create";
@@ -15,7 +15,7 @@ export const WordCardRelationView = create(
     index,
     ...rest
   }: {
-    type: Relation<"word">["type"],
+    type: RelationTypeOf["word"],
     relations: Array<Relation<"word">>,
     index: number,
     className?: string
