@@ -65,12 +65,6 @@ export const WordCardAnatomyView = create(
                     </Fragment>
                   ))))}
               </div>
-            ) : (anatomy?.kind === "exceptional") ? (
-              <div styleName="list">
-                <span styleName="list-item">
-                  <span styleName="spelling" className="sans">{anatomy.spelling}</span>
-                </span>
-              </div>
             ) : (anatomyRelation?.kind === "compound") ? (
               <div styleName="list">
                 {anatomyRelation.constituents.map((constituent, index) => (

@@ -4,6 +4,7 @@ import {Anatomy, Definiteness, Voice, getForm} from "ogorasso";
 import {ReactElement} from "react";
 import {create} from "/source/component/create";
 import {useTrans} from "/source/hook/translation";
+import {InflectionPaneFormView} from "./inflection-pane-form-view";
 
 
 export const InflectionPaneSubstantTable = create(
@@ -44,8 +45,8 @@ export const InflectionPaneSubstantTable = create(
               <th styleName="label">{trans(`case.${caze}`)}</th>
               {TABLE_PHORICITIES.map((phoricity) => (
                 TABLE_GENDERS.map((gender) => (
-                  <td styleName="form" className="sans" key={`${phoricity}-${gender}`}>
-                    {getForm(anatomy, {...baseInflection, phoricity, gender, case: caze}) ?? "—"}
+                  <td styleName="form" key={`${phoricity}-${gender}`}>
+                    <InflectionPaneFormView>{getForm(anatomy, {...baseInflection, phoricity, gender, case: caze})}</InflectionPaneFormView>
                   </td>
                 ))
               ))}

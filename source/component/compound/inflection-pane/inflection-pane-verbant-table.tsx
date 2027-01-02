@@ -4,6 +4,7 @@ import {Anatomy, Voice, getForm} from "ogorasso";
 import {ReactElement} from "react";
 import {create} from "/source/component/create";
 import {useTrans} from "/source/hook/translation";
+import {InflectionPaneFormView} from "./inflection-pane-form-view";
 
 
 export const InflectionPaneVerbantTable = create(
@@ -44,8 +45,8 @@ export const InflectionPaneVerbantTable = create(
               <th styleName="label">{trans(`person.${person}`)}</th>
               {TABLE_TENSES.map((tense) => (
                 TABLE_GENDERS.map((gender) => (
-                  <td styleName="form" className="sans" key={`${tense}-${gender}`}>
-                    {getForm(anatomy, {...baseInflection, tense, person, gender}) ?? "—"}
+                  <td styleName="form" key={`${tense}-${gender}`}>
+                    <InflectionPaneFormView>{getForm(anatomy, {...baseInflection, tense, person, gender})}</InflectionPaneFormView>
                   </td>
                 ))
               ))}
