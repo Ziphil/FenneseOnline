@@ -24,8 +24,8 @@ export const InflectionPaneVerbantView = create(
 
     const {possibleVoices} = useMemo(() => {
       const possibleVoices = [] as Array<Voice>;
-      const isActivePossible = isInflectionPossible(anatomy, {sort: "verbant", voice: "active"});
-      const isPassivePossible = isInflectionPossible(anatomy, {sort: "verbant", voice: "passive"});
+      const isActivePossible = isInflectionPossible(anatomy, {sort: "verbant", category: "base", voice: "active"});
+      const isPassivePossible = isInflectionPossible(anatomy, {sort: "verbant", category: "base", voice: "passive"});
       if (isActivePossible) {
         possibleVoices.push("active");
       }
@@ -66,7 +66,7 @@ export const InflectionPaneVerbantView = create(
               </dd>
             </>
           )}
-          {(shownCategory === "noun" || shownCategory === "adjective") && (
+          {(shownCategory === "adjective") && (
             <>
               <dt styleName="select-label">{trans("definiteness.label")}</dt>
               <dd>
@@ -84,6 +84,10 @@ export const InflectionPaneVerbantView = create(
             (category === "base") ? (
               <div styleName="page" key={`${category}-${voice}`} {...data({shown: category === shownCategory && voice === shownVoice})}>
                 <InflectionPaneVerbantTable word={word} anatomy={anatomy} baseInflection={{sort: "verbant", category: "base", voice}}/>
+              </div>
+            ) : (category === "noun") ? (
+              <div styleName="page" key={`${category}-${voice}`} {...data({shown: category === shownCategory && voice === shownVoice})}>
+                <InflectionPaneSubstantTable word={word} anatomy={anatomy} baseInflection={{sort: "verbant", category, voice, definiteness: "indefinite"}} isWaterPossible={false}/>
               </div>
             ) : SELECT_DEFINITENESSES.map((definiteness) => (
               <div styleName="page" key={`${category}-${voice}-${definiteness}`} {...data({shown: category === shownCategory && voice === shownVoice && definiteness === shownDefiniteness})}>

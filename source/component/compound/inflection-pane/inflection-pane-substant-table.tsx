@@ -4,6 +4,7 @@ import {Anatomy, Definiteness, InflectionForActuality, Voice, Word, isInflection
 import {ReactElement, useMemo} from "react";
 import {create} from "/source/component/create";
 import {useTrans} from "/source/hook/translation";
+import {data} from "/source/module/data";
 import {InflectionPaneFormView} from "./inflection-pane-form-view";
 
 
@@ -12,11 +13,13 @@ export const InflectionPaneSubstantTable = create(
   function ({
     word,
     anatomy,
-    baseInflection
+    baseInflection,
+    isWaterPossible = true
   }: {
     word: Word,
     anatomy: Anatomy,
-    baseInflection: SubstantBaseInflection
+    baseInflection: SubstantBaseInflection,
+    isWaterPossible?: boolean
   }): ReactElement {
 
     const {trans} = useTrans("inflectionPane");
@@ -33,31 +36,33 @@ export const InflectionPaneSubstantTable = create(
     }, [word, baseInflection]);
 
     return (
-      <table styleName="root">
+      <table styleName="root" {...data({size: (isWaterPossible) ? 4 : 2})}>
         <thead>
           <tr>
             <td/>
             {TABLE_PHORICITIES.map((phoricity) => (
-              <th styleName="label" colSpan={2} key={phoricity}>
+              <th styleName="label" colSpan={(isWaterPossible) ? 2 : 1} key={phoricity}>
                 {trans(`phoricity.${phoricity}`)}
               </th>
             ))}
           </tr>
-          <tr>
-            <td/>
-            {TABLE_PHORICITIES.map((phoricity) => TABLE_GENDERS.map((gender) => (
-              <th styleName="label" key={gender}>
-                {trans(`gender.${gender}`)}
-              </th>
-            )))}
-          </tr>
+          {(isWaterPossible) && (
+            <tr>
+              <td/>
+              {TABLE_PHORICITIES.map((phoricity) => TABLE_GENDERS.map((gender) => (
+                <th styleName="label" key={gender}>
+                  {trans(`gender.${gender}`)}
+                </th>
+              )))}
+            </tr>
+          )}
         </thead>
         <tbody>
           {TABLE_CASES.map((caze) => (
             <tr key={caze}>
               <th styleName="label">{trans(`case.${caze}`)}</th>
               {TABLE_PHORICITIES.map((phoricity) => (
-                TABLE_GENDERS.map((gender) => (
+                TABLE_GENDERS.map((gender) => (gender !== "water" || isWaterPossible) && (
                   <td styleName="form" key={`${phoricity}-${gender}`}>
                     <InflectionPaneFormView actual={(gender === "water") ? isWaterActual : isFireActual}>
                       {word.getForm({...baseInflection, phoricity, gender, case: caze})}
