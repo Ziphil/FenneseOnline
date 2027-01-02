@@ -1,7 +1,7 @@
 //
 
-import {Anatomy, Definiteness, Voice, Word} from "ogorasso";
-import {ReactElement} from "react";
+import {Anatomy, Definiteness, InflectionForActuality, Voice, Word, isInflectionActual} from "ogorasso";
+import {ReactElement, useMemo} from "react";
 import {create} from "/source/component/create";
 import {useTrans} from "/source/hook/translation";
 import {InflectionPaneFormView} from "./inflection-pane-form-view";
@@ -20,6 +20,17 @@ export const InflectionPaneSubstantTable = create(
   }): ReactElement {
 
     const {trans} = useTrans("inflectionPane");
+
+    const {isWaterActual, isFireActual} = useMemo(() => {
+      const equivalentTypes = word.sections.flatMap((section) => section.equivalents.map((equivalent) => equivalent.type));
+      if (baseInflection.sort === "substant") {
+        const isWaterActual = isInflectionActual(equivalentTypes, {...baseInflection, gender: "water"} as InflectionForActuality);
+        const isFireActual = isInflectionActual(equivalentTypes, {...baseInflection, gender: "fire"} as InflectionForActuality);
+        return {isWaterActual, isFireActual};
+      } else {
+        return {isWaterActual: true, isFireActual: true};
+      }
+    }, [word, baseInflection]);
 
     return (
       <table styleName="root">
@@ -48,7 +59,9 @@ export const InflectionPaneSubstantTable = create(
               {TABLE_PHORICITIES.map((phoricity) => (
                 TABLE_GENDERS.map((gender) => (
                   <td styleName="form" key={`${phoricity}-${gender}`}>
-                    <InflectionPaneFormView>{word.getForm({...baseInflection, phoricity, gender, case: caze})}</InflectionPaneFormView>
+                    <InflectionPaneFormView actual={(gender === "water") ? isWaterActual : isFireActual}>
+                      {word.getForm({...baseInflection, phoricity, gender, case: caze})}
+                    </InflectionPaneFormView>
                   </td>
                 ))
               ))}

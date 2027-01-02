@@ -24,12 +24,12 @@ export const InflectionPaneVerbantView = create(
 
     const {possibleVoices} = useMemo(() => {
       const possibleVoices = [] as Array<Voice>;
-      const hasActive = isInflectionPossible(anatomy, {sort: "verbant", voice: "active"});
-      const hasPassive = isInflectionPossible(anatomy, {sort: "verbant", voice: "passive"});
-      if (hasActive) {
+      const isActivePossible = isInflectionPossible(anatomy, {sort: "verbant", voice: "active"});
+      const isPassivePossible = isInflectionPossible(anatomy, {sort: "verbant", voice: "passive"});
+      if (isActivePossible) {
         possibleVoices.push("active");
       }
-      if (hasPassive) {
+      if (isPassivePossible) {
         possibleVoices.push("passive");
       }
       return {possibleVoices};

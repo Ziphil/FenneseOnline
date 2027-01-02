@@ -22,33 +22,33 @@ export const InflectionPaneSubstantView = create(
 
     const {trans} = useTrans("inflectionPane");
 
-    const {possibleCategories, possibleDefinitenesses, hasAdverb, hasPrepositional} = useMemo(() => {
+    const {possibleCategories, possibleDefinitenesses, isAdverbPossible, isPrepositionalPossible} = useMemo(() => {
       const possibleCategories = [] as Array<SubstantInflectionCategory>;
       const possibleDefinitenesses = [] as Array<Definiteness>;
-      const hasBaseIndefinite = isInflectionPossible(anatomy, {sort: "substant", category: "base", definiteness: "indefinite"});
-      const hasBaseDefinite = isInflectionPossible(anatomy, {sort: "substant", category: "base", definiteness: "definite"});
-      const hasAdjective = isInflectionPossible(anatomy, {sort: "substant", category: "adjective"});
-      const hasAdverb = isInflectionPossible(anatomy, {sort: "substant", category: "adverb"});
-      const hasPrepositional = isInflectionPossible(anatomy, {sort: "substant", category: "prepositional"});
-      if (hasBaseIndefinite || hasBaseDefinite) {
+      const isBaseIndefinitePossible = isInflectionPossible(anatomy, {sort: "substant", category: "base", definiteness: "indefinite"});
+      const isBaseDefinitePossible = isInflectionPossible(anatomy, {sort: "substant", category: "base", definiteness: "definite"});
+      const isAdjectivePossible = isInflectionPossible(anatomy, {sort: "substant", category: "adjective"});
+      const isAdverbPossible = isInflectionPossible(anatomy, {sort: "substant", category: "adverb"});
+      const isPrepositionalPossible = isInflectionPossible(anatomy, {sort: "substant", category: "prepositional"});
+      if (isBaseIndefinitePossible || isBaseDefinitePossible) {
         possibleCategories.push("base");
       }
-      if (hasAdjective) {
+      if (isAdjectivePossible) {
         possibleCategories.push("adjective");
       }
-      if (hasAdverb) {
+      if (isAdverbPossible) {
         possibleCategories.push("other");
       }
-      if (hasPrepositional) {
+      if (isPrepositionalPossible) {
         possibleCategories.push("other");
       }
-      if (hasBaseIndefinite) {
+      if (isBaseIndefinitePossible) {
         possibleDefinitenesses.push("indefinite");
       }
-      if (hasBaseDefinite) {
+      if (isBaseDefinitePossible) {
         possibleDefinitenesses.push("definite");
       }
-      return {possibleCategories, possibleDefinitenesses, hasAdverb, hasPrepositional};
+      return {possibleCategories, possibleDefinitenesses, isAdverbPossible, isPrepositionalPossible};
     }, [anatomy]);
 
     const [shownCategory, setShownCategory] = useState<SubstantInflectionCategory>(possibleCategories[0]);
@@ -90,7 +90,7 @@ export const InflectionPaneSubstantView = create(
           {SELECT_CATEGORIES.map((category) => (
             (category === "other") ? (
               <div styleName="page" key={category} {...data({shown: category === shownCategory})}>
-                <InflectionPaneOtherTable word={word} anatomy={anatomy} hasAdverb={hasAdverb} hasPrepositional={hasPrepositional}/>
+                <InflectionPaneOtherTable word={word} anatomy={anatomy} isAdverbPossible={isAdverbPossible} isPrepositionalPossible={isPrepositionalPossible}/>
               </div>
             ) : SELECT_DEFINITENESSES.map((definiteness) => (
               <div styleName="page" key={`${category}-${definiteness}`} {...data({shown: category === shownCategory && definiteness === shownDefiniteness})}>

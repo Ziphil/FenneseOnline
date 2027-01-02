@@ -1,7 +1,7 @@
 //
 
-import {Anatomy, Word} from "ogorasso";
-import {ReactElement} from "react";
+import {Anatomy, Word, isInflectionActual} from "ogorasso";
+import {ReactElement, useMemo} from "react";
 import {create} from "/source/component/create";
 import {useTrans} from "/source/hook/translation";
 import {data} from "/source/module/data";
@@ -13,28 +13,36 @@ export const InflectionPaneOtherTable = create(
   function ({
     word,
     anatomy,
-    hasAdverb = true,
-    hasPrepositional = true
+    isAdverbPossible = true,
+    isPrepositionalPossible = true
   }: {
     word: Word,
     anatomy: Anatomy,
-    hasAdverb?: boolean,
-    hasPrepositional?: boolean
+    isAdverbPossible?: boolean,
+    isPrepositionalPossible?: boolean
   }): ReactElement {
 
     const {trans} = useTrans("inflectionPane");
 
+    const {isAdverbSimpleActual, isAdverbKActual, isPrepositionalActual} = useMemo(() => {
+      const equivalentTypes = word.sections.flatMap((section) => section.equivalents.map((equivalent) => equivalent.type));
+      const isAdverbSimpleActual = isInflectionActual(equivalentTypes, {sort: "substant", category: "adverb", type: "simple"});
+      const isAdverbKActual = isInflectionActual(equivalentTypes, {sort: "substant", category: "adverb", type: "k"});
+      const isPrepositionalActual = isInflectionActual(equivalentTypes, {sort: "substant", category: "prepositional"});
+      return {isAdverbSimpleActual, isAdverbKActual, isPrepositionalActual};
+    }, [word]);
+
     return (
-      <table styleName="root" {...data({size: (hasAdverb && hasPrepositional) ? 4 : 2})}>
+      <table styleName="root" {...data({size: (isAdverbPossible && isPrepositionalPossible) ? 4 : 2})}>
         <thead>
           <tr>
             <td/>
-            {(hasAdverb) && (
+            {(isAdverbPossible) && (
               <th styleName="label" colSpan={2}>
                 {trans("substantCategory.adverb")}
               </th>
             )}
-            {(hasPrepositional) && (
+            {(isPrepositionalPossible) && (
               <th styleName="label" colSpan={2}>
                 {trans("substantCategory.prepositional")}
               </th>
@@ -42,12 +50,12 @@ export const InflectionPaneOtherTable = create(
           </tr>
           <tr>
             <td/>
-            {(hasAdverb) && TABLE_ADVERB_TYPES.map((type) => (
+            {(isAdverbPossible) && TABLE_ADVERB_TYPES.map((type) => (
               <th styleName="label" key={type}>
                 {trans(`adverbType.${type}`)}
               </th>
             ))}
-            {(hasPrepositional) && TABLE_GENDERS.map((gender) => (
+            {(isPrepositionalPossible) && TABLE_GENDERS.map((gender) => (
               <th styleName="label" key={gender}>
                 {trans(`gender.${gender}`)}
               </th>
@@ -57,14 +65,18 @@ export const InflectionPaneOtherTable = create(
         <tbody>
           <tr>
             <th styleName="label">{trans("substantCategory.other")}</th>
-            {(hasAdverb) && TABLE_ADVERB_TYPES.map((type) => (
+            {(isAdverbPossible) && TABLE_ADVERB_TYPES.map((type) => (
               <td styleName="form" key={type}>
-                <InflectionPaneFormView>{word.getForm({sort: "substant", category: "adverb", type})}</InflectionPaneFormView>
+                <InflectionPaneFormView actual={(type === "simple") ? isAdverbSimpleActual : isAdverbKActual}>
+                  {word.getForm({sort: "substant", category: "adverb", type})}
+                </InflectionPaneFormView>
               </td>
             ))}
-            {(hasPrepositional) && TABLE_GENDERS.map((gender) => (
+            {(isPrepositionalPossible) && TABLE_GENDERS.map((gender) => (
               <td styleName="form" key={gender}>
-                <InflectionPaneFormView>{word.getForm({sort: "substant", category: "prepositional", gender})}</InflectionPaneFormView>
+                <InflectionPaneFormView actual={isPrepositionalActual}>
+                  {word.getForm({sort: "substant", category: "prepositional", gender})}
+                </InflectionPaneFormView>
               </td>
             ))}
           </tr>
