@@ -46,16 +46,14 @@ export const InflectionPaneSubstantTable = create(
               </th>
             ))}
           </tr>
-          {(isWaterPossible) && (
-            <tr>
-              <td/>
-              {TABLE_PHORICITIES.map((phoricity) => TABLE_GENDERS.map((gender) => (
-                <th styleName="label" key={gender}>
-                  {trans(`gender.${gender}`)}
-                </th>
-              )))}
-            </tr>
-          )}
+          <tr>
+            <td/>
+            {TABLE_PHORICITIES.map((phoricity) => TABLE_GENDERS.map((gender) => (gender !== "water" || isWaterPossible) && (
+              <th styleName="label" key={gender}>
+                {trans(`gender.${gender}`)}
+              </th>
+            )))}
+          </tr>
         </thead>
         <tbody>
           {TABLE_CASES.map((caze) => (
