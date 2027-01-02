@@ -1,6 +1,6 @@
 //
 
-import {Anatomy, Voice, getForm} from "ogorasso";
+import {Anatomy, Voice, Word} from "ogorasso";
 import {ReactElement} from "react";
 import {create} from "/source/component/create";
 import {useTrans} from "/source/hook/translation";
@@ -10,9 +10,11 @@ import {InflectionPaneFormView} from "./inflection-pane-form-view";
 export const InflectionPaneVerbantTable = create(
   require("./inflection-pane-substant-table.scss"), "InflectionPaneVerbantTable",
   function ({
+    word,
     anatomy,
     baseInflection
   }: {
+    word: Word,
     anatomy: Anatomy,
     baseInflection: VerbantBaseInflection
   }): ReactElement {
@@ -46,7 +48,7 @@ export const InflectionPaneVerbantTable = create(
               {TABLE_TENSES.map((tense) => (
                 TABLE_GENDERS.map((gender) => (
                   <td styleName="form" key={`${tense}-${gender}`}>
-                    <InflectionPaneFormView>{getForm(anatomy, {...baseInflection, tense, person, gender})}</InflectionPaneFormView>
+                    <InflectionPaneFormView>{word.getForm({...baseInflection, tense, person, gender})}</InflectionPaneFormView>
                   </td>
                 ))
               ))}

@@ -52,7 +52,7 @@
     opacity: 1;
   }
   &:not([data-shown]) {
-    visibility: hidden;
+    display: none;
     opacity: 0;
   }
 }

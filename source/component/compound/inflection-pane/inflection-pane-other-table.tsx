@@ -1,37 +1,40 @@
 //
 
-import {Anatomy, getForm} from "ogorasso";
+import {Anatomy, Word} from "ogorasso";
 import {ReactElement} from "react";
 import {create} from "/source/component/create";
 import {useTrans} from "/source/hook/translation";
+import {data} from "/source/module/data";
 import {InflectionPaneFormView} from "./inflection-pane-form-view";
 
 
 export const InflectionPaneOtherTable = create(
   require("./inflection-pane-substant-table.scss"), "InflectionPaneOtherTable",
   function ({
+    word,
     anatomy,
-    showAdverb = true,
-    showPrepositional = true
+    hasAdverb = true,
+    hasPrepositional = true
   }: {
+    word: Word,
     anatomy: Anatomy,
-    showAdverb?: boolean,
-    showPrepositional?: boolean
+    hasAdverb?: boolean,
+    hasPrepositional?: boolean
   }): ReactElement {
 
     const {trans} = useTrans("inflectionPane");
 
     return (
-      <table styleName="root">
+      <table styleName="root" {...data({size: (hasAdverb && hasPrepositional) ? 4 : 2})}>
         <thead>
           <tr>
             <td/>
-            {showAdverb && (
+            {(hasAdverb) && (
               <th styleName="label" colSpan={2}>
                 {trans("substantCategory.adverb")}
               </th>
             )}
-            {showPrepositional && (
+            {(hasPrepositional) && (
               <th styleName="label" colSpan={2}>
                 {trans("substantCategory.prepositional")}
               </th>
@@ -39,12 +42,12 @@ export const InflectionPaneOtherTable = create(
           </tr>
           <tr>
             <td/>
-            {(showAdverb) && TABLE_ADVERB_TYPES.map((type) => (
+            {(hasAdverb) && TABLE_ADVERB_TYPES.map((type) => (
               <th styleName="label" key={type}>
                 {trans(`adverbType.${type}`)}
               </th>
             ))}
-            {(showPrepositional) && TABLE_GENDERS.map((gender) => (
+            {(hasPrepositional) && TABLE_GENDERS.map((gender) => (
               <th styleName="label" key={gender}>
                 {trans(`gender.${gender}`)}
               </th>
@@ -54,14 +57,14 @@ export const InflectionPaneOtherTable = create(
         <tbody>
           <tr>
             <th styleName="label">{trans("substantCategory.other")}</th>
-            {(showAdverb) && TABLE_ADVERB_TYPES.map((type) => (
+            {(hasAdverb) && TABLE_ADVERB_TYPES.map((type) => (
               <td styleName="form" key={type}>
-                <InflectionPaneFormView>{getForm(anatomy, {sort: "substant", category: "adverb", type})}</InflectionPaneFormView>
+                <InflectionPaneFormView>{word.getForm({sort: "substant", category: "adverb", type})}</InflectionPaneFormView>
               </td>
             ))}
-            {(showPrepositional) && TABLE_GENDERS.map((gender) => (
+            {(hasPrepositional) && TABLE_GENDERS.map((gender) => (
               <td styleName="form" key={gender}>
-                <InflectionPaneFormView>{getForm(anatomy, {sort: "substant", category: "prepositional", gender})}</InflectionPaneFormView>
+                <InflectionPaneFormView>{word.getForm({sort: "substant", category: "prepositional", gender})}</InflectionPaneFormView>
               </td>
             ))}
           </tr>

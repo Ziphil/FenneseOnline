@@ -1,6 +1,6 @@
 //
 
-import {Anatomy, Definiteness, Voice, isInflectionPossible} from "ogorasso";
+import {Anatomy, Definiteness, Voice, Word, isInflectionPossible} from "ogorasso";
 import {Fragment, ReactElement, useMemo, useState} from "react";
 import {Segment, SegmentGroup} from "/source/component/atom/segment-group";
 import {create} from "/source/component/create";
@@ -13,22 +13,26 @@ import {InflectionPaneVerbantTable} from "./inflection-pane-verbant-table";
 export const InflectionPaneVerbantView = create(
   require("./inflection-pane-substant-view.scss"), "InflectionPaneVerbantView",
   function ({
+    word,
     anatomy
   }: {
+    word: Word,
     anatomy: Anatomy
   }): ReactElement {
 
     const {trans} = useTrans("inflectionPane");
 
-    const possibleVoices = useMemo(() => {
-      const voices = [] as Array<Voice>;
-      if (isInflectionPossible(anatomy, {sort: "verbant", voice: "active"})) {
-        voices.push("active");
+    const {possibleVoices} = useMemo(() => {
+      const possibleVoices = [] as Array<Voice>;
+      const hasActive = isInflectionPossible(anatomy, {sort: "verbant", voice: "active"});
+      const hasPassive = isInflectionPossible(anatomy, {sort: "verbant", voice: "passive"});
+      if (hasActive) {
+        possibleVoices.push("active");
       }
-      if (isInflectionPossible(anatomy, {sort: "verbant", voice: "passive"})) {
-        voices.push("passive");
+      if (hasPassive) {
+        possibleVoices.push("passive");
       }
-      return voices;
+      return {possibleVoices};
     }, [anatomy]);
 
     const [shownCategory, setShownCategory] = useState<VerbantInflectionCategory>(SELECT_CATEGORIES[0]);
@@ -79,11 +83,11 @@ export const InflectionPaneVerbantView = create(
           {SELECT_CATEGORIES.map((category) => SELECT_VOICES.map((voice) => (
             (category === "base") ? (
               <div styleName="page" key={`${category}-${voice}`} {...data({shown: category === shownCategory && voice === shownVoice})}>
-                <InflectionPaneVerbantTable anatomy={anatomy} baseInflection={{sort: "verbant", category: "base", voice}}/>
+                <InflectionPaneVerbantTable word={word} anatomy={anatomy} baseInflection={{sort: "verbant", category: "base", voice}}/>
               </div>
             ) : SELECT_DEFINITENESSES.map((definiteness) => (
               <div styleName="page" key={`${category}-${voice}-${definiteness}`} {...data({shown: category === shownCategory && voice === shownVoice && definiteness === shownDefiniteness})}>
-                <InflectionPaneSubstantTable anatomy={anatomy} baseInflection={{sort: "verbant", category, voice, definiteness}}/>
+                <InflectionPaneSubstantTable word={word} anatomy={anatomy} baseInflection={{sort: "verbant", category, voice, definiteness}}/>
               </div>
             ))
           )))}

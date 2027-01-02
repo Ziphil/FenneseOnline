@@ -1,6 +1,6 @@
 //
 
-import {Anatomy, Definiteness, isInflectionPossible, isSubstantBaseFormShort} from "ogorasso";
+import {Anatomy, Definiteness, Word, isInflectionPossible, isSubstantBaseFormShort} from "ogorasso";
 import {Fragment, ReactElement, useMemo, useState} from "react";
 import {Segment, SegmentGroup} from "/source/component/atom/segment-group";
 import {create} from "/source/component/create";
@@ -13,38 +13,42 @@ import {InflectionPaneSubstantTable} from "./inflection-pane-substant-table";
 export const InflectionPaneSubstantView = create(
   require("./inflection-pane-substant-view.scss"), "InflectionPaneSubstantView",
   function ({
+    word,
     anatomy
   }: {
+    word: Word,
     anatomy: Anatomy
   }): ReactElement {
 
     const {trans} = useTrans("inflectionPane");
 
-    const possibleCategories = useMemo(() => {
-      const categories = [] as Array<SubstantInflectionCategory>;
-      if (isInflectionPossible(anatomy, {sort: "substant", category: "base", definiteness: "indefinite"}) || isInflectionPossible(anatomy, {sort: "substant", category: "base", definiteness: "definite"})) {
-        categories.push("base");
+    const {possibleCategories, possibleDefinitenesses, hasAdverb, hasPrepositional} = useMemo(() => {
+      const possibleCategories = [] as Array<SubstantInflectionCategory>;
+      const possibleDefinitenesses = [] as Array<Definiteness>;
+      const hasBaseIndefinite = isInflectionPossible(anatomy, {sort: "substant", category: "base", definiteness: "indefinite"});
+      const hasBaseDefinite = isInflectionPossible(anatomy, {sort: "substant", category: "base", definiteness: "definite"});
+      const hasAdjective = isInflectionPossible(anatomy, {sort: "substant", category: "adjective"});
+      const hasAdverb = isInflectionPossible(anatomy, {sort: "substant", category: "adverb"});
+      const hasPrepositional = isInflectionPossible(anatomy, {sort: "substant", category: "prepositional"});
+      if (hasBaseIndefinite || hasBaseDefinite) {
+        possibleCategories.push("base");
       }
-      if (isInflectionPossible(anatomy, {sort: "substant", category: "adjective"})) {
-        categories.push("adjective");
+      if (hasAdjective) {
+        possibleCategories.push("adjective");
       }
-      if (isInflectionPossible(anatomy, {sort: "substant", category: "adverb"})) {
-        categories.push("other");
+      if (hasAdverb) {
+        possibleCategories.push("other");
       }
-      if (isInflectionPossible(anatomy, {sort: "substant", category: "prepositional"})) {
-        categories.push("other");
+      if (hasPrepositional) {
+        possibleCategories.push("other");
       }
-      return categories;
-    }, [anatomy]);
-    const possibleDefinitenesses = useMemo(() => {
-      const definitenesses = [] as Array<Definiteness>;
-      if (isInflectionPossible(anatomy, {sort: "substant", category: "base", definiteness: "indefinite"})) {
-        definitenesses.push("indefinite");
+      if (hasBaseIndefinite) {
+        possibleDefinitenesses.push("indefinite");
       }
-      if (isInflectionPossible(anatomy, {sort: "substant", category: "base", definiteness: "definite"})) {
-        definitenesses.push("definite");
+      if (hasBaseDefinite) {
+        possibleDefinitenesses.push("definite");
       }
-      return definitenesses;
+      return {possibleCategories, possibleDefinitenesses, hasAdverb, hasPrepositional};
     }, [anatomy]);
 
     const [shownCategory, setShownCategory] = useState<SubstantInflectionCategory>(possibleCategories[0]);
@@ -86,11 +90,11 @@ export const InflectionPaneSubstantView = create(
           {SELECT_CATEGORIES.map((category) => (
             (category === "other") ? (
               <div styleName="page" key={category} {...data({shown: category === shownCategory})}>
-                <InflectionPaneOtherTable anatomy={anatomy}/>
+                <InflectionPaneOtherTable word={word} anatomy={anatomy} hasAdverb={hasAdverb} hasPrepositional={hasPrepositional}/>
               </div>
             ) : SELECT_DEFINITENESSES.map((definiteness) => (
               <div styleName="page" key={`${category}-${definiteness}`} {...data({shown: category === shownCategory && definiteness === shownDefiniteness})}>
-                <InflectionPaneSubstantTable anatomy={anatomy} baseInflection={{sort: "substant", category, definiteness, short}}/>
+                <InflectionPaneSubstantTable word={word} anatomy={anatomy} baseInflection={{sort: "substant", category, definiteness, short}}/>
               </div>
             ))))}
         </div>

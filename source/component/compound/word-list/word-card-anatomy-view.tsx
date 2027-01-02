@@ -92,7 +92,7 @@ export const WordCardAnatomyView = create(
         {(canShowInflection) && (
           <div styleName="pane" {...data({shown: showInflection})}>
             <div styleName="pane-inner">
-              <InflectionPane anatomy={anatomy}/>
+              <InflectionPane word={word}/>
             </div>
           </div>
         )}
