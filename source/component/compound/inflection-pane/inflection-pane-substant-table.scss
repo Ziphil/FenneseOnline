@@ -4,8 +4,6 @@
 
 
 .root {
-  border-block-start: 1px solid color("border-gray-muted");
-  border-block-end: 1px solid color("border-gray-muted");
   display: grid;
   grid-template-columns: 5.5rem repeat(4, 1fr);
 }
@@ -33,6 +31,14 @@
 
 .root :is(thead, tbody) tr :is(th, td):not(:first-child):not(:last-child) {
   border-inline-end: 1px dashed alpha(color("border-gray-muted"), 0.5);
+}
+
+.root thead tr:first-child :is(th, td) {
+  border-block-start: 1px solid color("border-gray-muted");
+}
+
+.root tbody tr:last-child :is(th, td) {
+  border-block-end: 1px solid color("border-gray-muted");
 }
 
 .root :is(thead, tbody) tr:first-child :is(th, td) {

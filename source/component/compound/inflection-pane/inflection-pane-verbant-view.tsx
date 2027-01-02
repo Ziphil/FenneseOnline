@@ -20,14 +20,20 @@ export const InflectionPaneVerbantView = create(
 
     const {trans} = useTrans("inflectionPane");
 
-    const [shownCategory, setShownCategory] = useState<VerbantInflectionCategory>(SELECT_CATEGORIES[0]);
-    const [shownVoice, setShownVoice] = useState<Voice>(SELECT_VOICES[0]);
-    const [shownDefiniteness, setShowDefiniteness] = useState<Definiteness>(SELECT_DEFINITENESSES[0]);
+    const possibleVoices = useMemo(() => {
+      const voices = [] as Array<Voice>;
+      if (isInflectionPossible(anatomy, {sort: "verbant", voice: "active"})) {
+        voices.push("active");
+      }
+      if (isInflectionPossible(anatomy, {sort: "verbant", voice: "passive"})) {
+        voices.push("passive");
+      }
+      return voices;
+    }, [anatomy]);
 
-    const possibleVoices = useMemo(() => new Set<Voice>([
-      "active",
-      ...((isInflectionPossible(anatomy, {sort: "verbant", voice: "passive"})) ? ["passive"] as const : [])
-    ]), [anatomy]);
+    const [shownCategory, setShownCategory] = useState<VerbantInflectionCategory>(SELECT_CATEGORIES[0]);
+    const [shownVoice, setShownVoice] = useState<Voice>(possibleVoices[0]);
+    const [shownDefiniteness, setShowDefiniteness] = useState<Definiteness>(SELECT_DEFINITENESSES[0]);
 
     return (
       <Fragment>
@@ -44,19 +50,19 @@ export const InflectionPaneVerbantView = create(
               </dd>
             </>
           )}
-          {(possibleVoices.size > 1) && (
+          {(possibleVoices.length > 1) && (
             <>
               <dt styleName="select-label">{trans("voice.label")}</dt>
               <dd>
                 <SegmentGroup value={shownVoice} onSet={setShownVoice}>
-                  {SELECT_VOICES.map((voice) => (possibleVoices.has(voice)) && (
+                  {SELECT_VOICES.map((voice) => (possibleVoices.includes(voice)) && (
                     <Segment value={voice} key={voice}>{trans(`voice.${voice}`)}</Segment>
                   ))}
                 </SegmentGroup>
               </dd>
             </>
           )}
-          {(shownCategory !== "base") && (
+          {(shownCategory === "noun" || shownCategory === "adjective") && (
             <>
               <dt styleName="select-label">{trans("definiteness.label")}</dt>
               <dd>
